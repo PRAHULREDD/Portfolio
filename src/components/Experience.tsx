@@ -12,27 +12,30 @@ export default function Experience() {
     offset: ['start 70%', 'end 90%'],
   });
 
-  const beamScaleY = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 22,
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    mass: 0.5,
     restDelta: 0.001,
   });
 
-  // Traveling energy particle position
-  const energyY = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
-  const energyOpacity = useTransform(scrollYProgress, [0, 0.05, 0.9, 1], [0, 1, 1, 0]);
+  // Synchronized timeline beam, traveling particle, node activation, and completion badge
+  const beamScaleY = smoothProgress;
+  const energyY = useTransform(smoothProgress, [0, 1], ['0%', '100%']);
+  const energyOpacity = useTransform(smoothProgress, [0, 0.05, 0.9, 1], [0, 1, 1, 0]);
 
   // Node activation thresholds
-  const node1Opacity = useTransform(scrollYProgress, [0.1, 0.25], [0.3, 1]);
-  const node1Scale = useTransform(scrollYProgress, [0.1, 0.25], [0.6, 1]);
-  const node2Opacity = useTransform(scrollYProgress, [0.5, 0.65], [0.3, 1]);
-  const node2Scale = useTransform(scrollYProgress, [0.5, 0.65], [0.6, 1]);
+  const node1Opacity = useTransform(smoothProgress, [0.1, 0.25], [0.3, 1]);
+  const node1Scale = useTransform(smoothProgress, [0.1, 0.25], [0.6, 1]);
+  const node2Opacity = useTransform(smoothProgress, [0.5, 0.65], [0.3, 1]);
+  const node2Scale = useTransform(smoothProgress, [0.5, 0.65], [0.6, 1]);
+  const completionOpacity = useTransform(smoothProgress, [0.8, 1], [0, 1]);
 
   const experiences = [
     {
       company: 'RealMeds Technologies Pvt. Ltd.',
       logo: 'RM',
-      logoColor: 'bg-[#14b8a6] text-background',
+      logoColor: 'bg-[#2A2C30] text-[#F5F5F7]',
       role: 'AI / ML Intern',
       duration: 'Oct 2025 – Dec 2025 · 3 months',
       location: 'Thiruvananthapuram, Kerala',
@@ -51,7 +54,7 @@ export default function Experience() {
     {
       company: 'Pipra Solutions Pvt. Ltd.',
       logo: 'PS',
-      logoColor: 'bg-primary text-background',
+      logoColor: 'bg-primary text-[#1C1D20]',
       role: 'AI / ML Intern',
       duration: 'Jul 2025 – Oct 2025 · 4 months',
       location: 'Hyderabad, India',
@@ -78,7 +81,7 @@ export default function Experience() {
     <section className="section-padding bg-background relative overflow-hidden" id="experience" ref={containerRef}>
       {/* Oversized Background Typography */}
       <div className="absolute top-12 left-1/2 -translate-x-1/2 pointer-events-none z-0 select-none overflow-hidden opacity-[0.025]">
-        <span className="font-headline text-[16vw] font-black tracking-tighter text-primary whitespace-nowrap">
+        <span className="font-headline text-[16vw] font-bold tracking-tighter text-primary whitespace-nowrap">
           EXPERIENCE
         </span>
       </div>
@@ -86,17 +89,17 @@ export default function Experience() {
       <div className="container-custom max-w-5xl relative z-10">
         {/* Section Header */}
         <div className="mb-20 text-center">
-          <Reveal direction="up" distance={40}>
+          <Reveal direction="up" distance={20}>
             <span className="text-micro font-mono text-primary uppercase tracking-widest bg-primary/10 px-4 py-1.5 rounded-full border border-primary/30 mb-4 inline-block font-bold">
               CAREER TRACK
             </span>
           </Reveal>
-          <Reveal direction="up" delay={0.1} distance={50}>
-            <h2 className="text-section font-headline text-text-primary mb-4 tracking-tight font-black">
+          <Reveal direction="up" delay={0.06} distance={24}>
+            <h2 className="text-section font-headline text-text-primary mb-4 tracking-tight font-bold">
               Work Experience
             </h2>
           </Reveal>
-          <Reveal direction="up" delay={0.2} distance={50}>
+          <Reveal direction="up" delay={0.12} distance={24}>
             <p className="text-body-large text-primary font-extrabold text-xl">
               6 months · 2 internships · Production systems shipped
             </p>
@@ -108,16 +111,16 @@ export default function Experience() {
           {/* Timeline Background Track */}
           <div className="absolute left-4 md:left-[19px] top-8 bottom-8 w-1 bg-surface-raised rounded-full hidden md:block" />
 
-          {/* Scroll-Drawn Glowing Beam */}
+          {/* Scroll-Drawn Beam */}
           <motion.div
             style={{ scaleY: beamScaleY }}
-            className="absolute left-4 md:left-[19px] top-8 bottom-8 w-1 bg-gradient-to-b from-primary via-primary-hover to-secondary rounded-full origin-top hidden md:block shadow-[0_0_15px_#00D9C0]"
+            className="absolute left-4 md:left-[19px] top-8 bottom-8 w-1 bg-gradient-to-b from-primary via-primary-hover to-secondary rounded-full origin-top hidden md:block"
           />
 
           {/* Traveling Energy Particle */}
           <motion.div
             style={{ top: energyY, opacity: energyOpacity }}
-            className="absolute left-[15px] md:left-[15px] w-3 h-3 rounded-full bg-primary shadow-[0_0_12px_#00D9C0,0_0_25px_#00D9C080] hidden md:block z-20"
+            className="absolute left-[15px] md:left-[15px] w-3 h-3 rounded-full bg-primary shadow-sm hidden md:block z-20"
           />
 
           <div className="space-y-16">
@@ -128,9 +131,9 @@ export default function Experience() {
               return (
                 <Reveal
                   key={index}
-                  direction={index === 0 ? 'right' : 'left'}
-                  delay={index * 0.15}
-                  distance={70}
+                  direction="up"
+                  delay={0}
+                  distance={28}
                 >
                   <div className="relative md:pl-20">
                     {/* Animated Timeline Node */}
@@ -139,27 +142,22 @@ export default function Experience() {
                         style={{ opacity: nodeOpacity, scale: nodeScale }}
                         className="relative flex h-10 w-10 items-center justify-center"
                       >
-                        {/* Unified single pulse ring */}
-                        <motion.span
-                          animate={{ scale: [1, 1.8, 1], opacity: [0.5, 0, 0.5] }}
-                          transition={{ duration: 2.5, repeat: Infinity, delay: index * 0.4 }}
-                          className="absolute inline-flex h-full w-full rounded-full bg-primary/25"
-                        />
                         {/* Core dot */}
-                        <span className="relative inline-flex rounded-full h-5 w-5 bg-primary border-4 border-background shadow-[0_0_15px_#00D9C0]" />
+                        <span className="relative inline-flex rounded-full h-5 w-5 bg-primary border-4 border-background" />
                       </motion.div>
                     </div>
 
                     {/* Experience Card */}
-                    <SpotlightCard className="border-border/90 hover:border-primary/50 transform-gpu transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(0,217,192,0.12)] shadow-2xl relative overflow-hidden">
+                    <SpotlightCard
+                      hoverBorderClass="hover:border-[#3A3D44]"
+                      accentBorderOverlay={false}
+                      className="border-border/90 transform-gpu transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(255,255,255,0.06)] shadow-2xl relative overflow-hidden"
+                    >
                       {/* Top Track Telemetry Strip */}
                       <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-border/70 text-micro font-mono">
                         <span className="text-primary font-bold flex items-center gap-2">
-                          <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                          <span className="w-2 h-2 rounded-full bg-primary" />
                           TRACK // {index === 0 ? 'HEALTHCARE ML & DATA PIPELINES' : 'COMPUTER VISION & EDGE NPU SYSTEMS'}
-                        </span>
-                        <span className="text-text-tertiary">
-                          LOG: 0{index + 1} // VERIFIED PRODUCTION
                         </span>
                       </div>
 
@@ -167,12 +165,12 @@ export default function Experience() {
                       <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-6">
                         <div className="flex items-start gap-4">
                           <div
-                            className={`w-16 h-16 rounded-2xl flex items-center justify-center font-black text-2xl ${exp.logoColor} shrink-0 shadow-xl border border-white/10`}
+                            className={`w-16 h-16 rounded-2xl flex items-center justify-center font-bold text-2xl ${exp.logoColor} shrink-0 shadow-xl border border-white/10`}
                           >
                             {exp.logo}
                           </div>
                           <div>
-                            <h3 className="text-2xl md:text-3xl font-black text-text-primary font-headline tracking-tight mb-1">
+                            <h3 className="text-2xl md:text-3xl font-bold text-text-primary font-headline tracking-tight mb-1">
                               {exp.company}
                             </h3>
                             <div className="text-base md:text-lg text-primary font-bold mb-2 flex items-center gap-2 font-headline">
@@ -201,7 +199,7 @@ export default function Experience() {
                               <div className="text-[10px] text-primary font-mono mb-1 font-bold tracking-wider uppercase">
                                 {metric.label}
                               </div>
-                              <div className="text-3xl lg:text-4xl font-black text-text-primary font-headline tracking-tight">
+                              <div className="text-3xl lg:text-4xl font-bold text-text-primary font-headline tracking-tight">
                                 {metric.value}
                               </div>
                             </div>
@@ -214,9 +212,9 @@ export default function Experience() {
                         {exp.tags.map((tag, i) => (
                           <motion.span
                             key={i}
-                            whileHover={{ scale: 1.08, y: -2 }}
-                            transition={{ type: 'spring', stiffness: 400, damping: 18 }}
-                            className="text-micro font-semibold text-text-secondary bg-surface-raised px-3.5 py-1.5 rounded-xl border border-border/80 hover:border-primary/50 hover:text-text-primary transition-all cursor-default"
+                            whileHover={{ scale: 1.04, y: -1 }}
+                            transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+                            className="text-micro font-semibold text-text-secondary bg-surface-raised px-3.5 py-1.5 rounded-xl border border-border/80 hover:border-primary/50 hover:text-text-primary transition-colors cursor-default"
                           >
                             {tag}
                           </motion.span>
@@ -228,12 +226,9 @@ export default function Experience() {
                         {exp.achievements.map((achievement, i) => (
                           <div
                             key={i}
-                            className="p-4 rounded-xl bg-surface-raised/80 border border-border/80 hover:border-primary/40 transition-colors flex flex-col justify-start"
+                            className="p-4 rounded-xl bg-surface-raised/80 border border-border/80 hover:border-primary/40 transition-colors flex items-start gap-2.5"
                           >
-                            <div className="text-[10px] text-primary font-mono font-bold tracking-wider mb-2 flex items-center gap-1.5 uppercase">
-                              <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                              DELIVERABLE 0{i + 1}
-                            </div>
+                            <span className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0" />
                             <div className="text-xs text-text-secondary leading-relaxed font-body">
                               {achievement}
                             </div>
@@ -269,13 +264,13 @@ export default function Experience() {
 
           {/* ═══ TIMELINE COMPLETION BADGE ═══ */}
           <motion.div
-            style={{ opacity: useTransform(scrollYProgress, [0.8, 1], [0, 1]) }}
+            style={{ opacity: completionOpacity }}
             className="flex justify-center mt-12"
           >
             <div className="inline-flex items-center gap-4 px-8 py-4 bg-surface/90 border border-primary/40 rounded-2xl backdrop-blur-xl shadow-xl">
               <div className="flex items-center gap-2 text-primary">
-                <div className="w-3 h-3 rounded-full bg-primary shadow-[0_0_10px_#00D9C0]" />
-                <span className="text-xl font-headline font-black">6</span>
+                <div className="w-3 h-3 rounded-full bg-primary" />
+                <span className="text-xl font-headline font-bold">6</span>
               </div>
               <div className="w-px h-8 bg-border/50" />
               <div className="text-sm">

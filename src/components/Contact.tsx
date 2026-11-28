@@ -43,8 +43,8 @@ export default function Contact() {
         style={{ opacity: bgIntensity, scale: bgScale }}
         className="absolute inset-0 pointer-events-none z-0"
       >
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_50%,rgba(0,217,192,0.12),transparent_70%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_40%_40%_at_60%_60%,rgba(0,112,243,0.08),transparent_70%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_50%,rgba(255,95,0,0.07),transparent_70%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_40%_40%_at_60%_60%,rgba(138,143,152,0.05),transparent_70%)]" />
       </motion.div>
 
       {/* Pointer-Tracking Ambient Orb */}
@@ -57,7 +57,7 @@ export default function Contact() {
           height: '600px',
           transform: 'translate(-50%, -50%)',
           opacity: 0.3,
-          background: 'radial-gradient(circle, rgba(0, 217, 192, 0.3) 0%, rgba(0, 112, 243, 0.15) 40%, transparent 75%)',
+          background: 'radial-gradient(circle, rgba(255,95,0,0.12) 0%, rgba(255,255,255,0.04) 40%, transparent 75%)',
         }}
       />
 
@@ -69,7 +69,7 @@ export default function Contact() {
       </div>
 
       {/* Atmospheric grid */}
-      <div className="absolute inset-0 opacity-10 bg-[linear-gradient(to_right,#00D9C015_1px,transparent_1px),linear-gradient(to_bottom,#00D9C015_1px,transparent_1px)] bg-[size:36px_36px] pointer-events-none" />
+      <div className="absolute inset-0 opacity-10 bg-[linear-gradient(to_right,#FFFFFF08_1px,transparent_1px),linear-gradient(to_bottom,#FFFFFF08_1px,transparent_1px)] bg-[size:36px_36px] pointer-events-none" />
 
       <div className="container-custom max-w-4xl text-center relative z-10">
         {/* Section Header */}
@@ -81,7 +81,7 @@ export default function Contact() {
 
         <Reveal direction="up" delay={0.1} distance={50}>
           <h2 className="text-section font-headline text-text-primary mb-6 tracking-tight font-black">
-            Let's Connect & Build
+            Let's Connect &amp; Build
           </h2>
         </Reveal>
 
@@ -100,7 +100,7 @@ export default function Contact() {
                 href="mailto:rahulreddyp24@gmail.com"
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
-                className="btn-primary text-base sm:text-lg md:text-xl px-6 sm:px-10 md:px-12 py-4 sm:py-5 rounded-full flex items-center justify-center gap-3 sm:gap-4 shadow-2xl shadow-primary/30 hover:shadow-[0_0_40px_#00D9C050] border border-primary/40 group transition-all relative overflow-hidden max-w-full"
+                className="btn-primary text-base sm:text-lg md:text-xl px-6 sm:px-10 md:px-12 py-4 sm:py-5 rounded-full flex items-center justify-center gap-3 sm:gap-4 shadow-2xl shadow-primary/30 border border-primary/40 group transition-all relative overflow-hidden max-w-full"
               >
                 {/* Breathing glow pulse */}
                 <motion.div
@@ -115,7 +115,7 @@ export default function Contact() {
                   transition={{ type: 'spring', stiffness: 400, damping: 15 }}
                   className="w-8 h-8 rounded-full bg-background/20 flex items-center justify-center relative z-10"
                 >
-                  <ArrowUpRight className="w-5 h-5 text-background" />
+                  <ArrowUpRight className="w-5 h-5 text-[#1C1D20]" />
                 </motion.div>
               </motion.a>
             </MagneticButton>

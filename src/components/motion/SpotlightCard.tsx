@@ -6,6 +6,8 @@ interface SpotlightCardProps {
   className?: string;
   spotlightColor?: string;
   tiltAmount?: number;
+  hoverBorderClass?: string;
+  accentBorderOverlay?: boolean;
   onClick?: (e: React.MouseEvent) => void;
   onMouseEnter?: (e: React.MouseEvent) => void;
   onMouseLeave?: (e: React.MouseEvent) => void;
@@ -14,8 +16,10 @@ interface SpotlightCardProps {
 export default function SpotlightCard({
   children,
   className = '',
-  spotlightColor = 'rgba(0, 217, 192, 0.22)',
+  spotlightColor = 'rgba(255, 255, 255, 0.06)',
   tiltAmount = 12,
+  hoverBorderClass = 'hover:border-primary/60',
+  accentBorderOverlay = true,
   onClick,
   onMouseEnter,
   onMouseLeave,
@@ -70,7 +74,7 @@ export default function SpotlightCard({
   if (shouldReduceMotion) {
     return (
       <div
-        className={`relative bg-surface border border-border rounded-2xl p-6 md:p-8 hover:border-primary/30 transition-all ${className}`}
+        className={`relative bg-surface border border-border rounded-2xl p-6 md:p-8 ${hoverBorderClass} transition-all ${className}`}
         onClick={onClick}
         onMouseEnter={onMouseEnter}
         onMouseLeave={onMouseLeave}
@@ -94,7 +98,7 @@ export default function SpotlightCard({
         perspective: 1000,
       }}
       transition={{ type: 'spring', stiffness: 350, damping: 25 }}
-      className={`group relative bg-surface border border-border/90 rounded-2xl p-6 md:p-8 hover:border-primary/60 hover:shadow-[0_0_35px_rgba(0,217,192,0.25)] transition-all duration-300 overflow-hidden ${className}`}
+      className={`group relative bg-surface border border-border/90 rounded-2xl p-6 md:p-8 ${hoverBorderClass} hover:shadow-[0_0_30px_rgba(255,255,255,0.08)] transition-all duration-300 overflow-hidden ${className}`}
     >
       {/* Dynamic Cursor Spotlight Radial Glow */}
       <motion.div
@@ -105,7 +109,9 @@ export default function SpotlightCard({
       />
 
       {/* Outer Border Glow Highlight */}
-      <div className="pointer-events-none absolute inset-0 rounded-2xl border border-primary/0 group-hover:border-primary/40 transition-colors duration-300 z-10" />
+      {accentBorderOverlay && (
+        <div className="pointer-events-none absolute inset-0 rounded-2xl border border-primary/0 group-hover:border-primary/40 transition-colors duration-300 z-10" />
+      )}
 
       {/* Card Content with 3D Depth Layer Separation */}
       <div

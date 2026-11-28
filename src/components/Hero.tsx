@@ -60,8 +60,8 @@ export default function Hero({ onOpenResume }: { onOpenResume: () => void }) {
     >
       {/* ═══ Background Atmosphere ═══ */}
       <motion.div style={{ x: bg1X, y: bg1Y }} className="absolute inset-0 pointer-events-none z-0">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-20%,rgba(0,217,192,0.10),transparent_70%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_80%_80%,rgba(0,112,243,0.06),transparent_70%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-20%,rgba(255,95,0,0.07),transparent_70%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_80%_80%,rgba(138,143,152,0.05),transparent_70%)]" />
       </motion.div>
 
       {/* ═══ Technical Grid ═══ */}
@@ -69,10 +69,10 @@ export default function Hero({ onOpenResume }: { onOpenResume: () => void }) {
         style={{ translateY: gridY, opacity: gridOpacity }}
         className="absolute inset-0 pointer-events-none z-[1]"
       >
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#00D9C012_1px,transparent_1px),linear-gradient(to_bottom,#00D9C012_1px,transparent_1px)] bg-[size:48px_48px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#FFFFFF08_1px,transparent_1px),linear-gradient(to_bottom,#FFFFFF08_1px,transparent_1px)] bg-[size:48px_48px]" />
       </motion.div>
 
-      {/* Ambient Pulsing Orbs */}
+      {/* Ambient Orbs */}
       <motion.div
         style={{ scale: orbScale, opacity: orbOpacity }}
         className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-primary/10 rounded-full blur-[140px] pointer-events-none z-0"
@@ -102,8 +102,8 @@ export default function Hero({ onOpenResume }: { onOpenResume: () => void }) {
         >
           <div className="inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-2 px-6 py-2.5 rounded-full border border-primary/40 bg-surface/90 backdrop-blur-xl shadow-2xl shadow-primary/10 hover:border-primary transition-all">
             <div className="flex items-center gap-2">
+              {/* Status dot — solid indicator, no looping ping */}
               <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary" />
               </span>
               <span className="text-micro font-mono text-primary font-bold tracking-widest">
@@ -112,7 +112,7 @@ export default function Hero({ onOpenResume }: { onOpenResume: () => void }) {
             </div>
             <span className="text-border hidden sm:inline">|</span>
             <span className="text-micro font-mono text-text-secondary font-semibold">
-              EDGE AI & VISION ARCHITECT
+              EDGE AI &amp; VISION ARCHITECT
             </span>
             <span className="text-border hidden sm:inline">|</span>
             <span className="text-micro font-mono text-text-tertiary">
@@ -121,7 +121,7 @@ export default function Hero({ onOpenResume }: { onOpenResume: () => void }) {
           </div>
         </motion.div>
 
-        {/* Stage 0.30s — Name (Character-level TextReveal with engineering subhead) */}
+        {/* Stage 0.30s — Name */}
         <div className="mb-3">
           <div className="text-micro font-mono text-primary/70 tracking-[0.25em] uppercase mb-2">
             ENGINEERING PORTFOLIO // 2025–2026
@@ -129,7 +129,7 @@ export default function Hero({ onOpenResume }: { onOpenResume: () => void }) {
           <TextReveal
             text="P. Rahul Reddy"
             el="h1"
-            className="text-hero font-headline text-text-primary tracking-tight font-black justify-center drop-shadow-[0_4px_30px_rgba(0,0,0,0.8)]"
+            className="text-hero font-headline text-text-primary tracking-tight font-bold justify-center drop-shadow-[0_4px_30px_rgba(0,0,0,0.8)]"
             mode="character"
             delay={0.25}
             stagger={0.03}
@@ -143,8 +143,9 @@ export default function Hero({ onOpenResume }: { onOpenResume: () => void }) {
           transition={{ delay: 0.45, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="mb-6 space-y-3"
         >
-          <p className="text-subsection font-headline bg-gradient-to-r from-primary via-primary-hover to-secondary bg-clip-text text-transparent font-extrabold tracking-tight">
-            AI / ML & Computer Vision Engineer
+          {/* Solid orange — no gradient wash */}
+          <p className="text-subsection font-headline text-primary font-bold tracking-tight">
+            AI / ML &amp; Computer Vision Engineer
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-micro font-mono text-text-tertiary">
             <span className="px-2.5 py-1 rounded-md bg-surface-raised border border-border/80 text-text-secondary">
@@ -169,7 +170,7 @@ export default function Hero({ onOpenResume }: { onOpenResume: () => void }) {
           transition={{ delay: 0.6, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
           <p className="text-body-large text-text-secondary max-w-3xl mx-auto mb-12 leading-relaxed font-normal">
-            Deploying production machine learning & real-time computer vision on resource-constrained hardware.
+            Deploying production machine learning &amp; real-time computer vision on resource-constrained hardware.
             Specialized in <span className="text-text-primary font-semibold">SCRFD + FaceNet</span>,{' '}
             <span className="text-text-primary font-semibold">YOLOv8 INT8</span>, and{' '}
             <span className="text-primary font-bold">Hailo-8L NPU acceleration</span> under 5W power.
@@ -215,7 +216,7 @@ export default function Hero({ onOpenResume }: { onOpenResume: () => void }) {
                 animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
                 transition={{ delay: metric.delay, duration: 0.6, type: 'spring', damping: 18 }}
                 style={{ perspective: '600px' }}
-                whileHover={{ y: -4, scale: 1.02 }}
+                whileHover={{ y: -2 }}
                 onClick={() => {
                   const element = document.getElementById(metric.target);
                   if (element) {
@@ -226,7 +227,8 @@ export default function Hero({ onOpenResume }: { onOpenResume: () => void }) {
                 className="cursor-pointer"
               >
                 <SpotlightCard className="!p-5 text-center border-primary/30 hover:border-primary shadow-xl h-full flex flex-col justify-between group">
-                  <div className="text-4xl md:text-5xl font-black text-primary font-headline mb-1.5 tracking-tighter drop-shadow-[0_0_20px_rgba(0,217,192,0.35)] group-hover:scale-105 transition-transform">
+                  {/* Metric value — no drop-shadow glow, scale on hover preserved */}
+                  <div className="text-4xl md:text-5xl font-bold text-primary font-headline mb-1.5 tracking-tighter group-hover:scale-105 transition-transform">
                     {metric.value}
                   </div>
                   <div>
@@ -264,7 +266,7 @@ export default function Hero({ onOpenResume }: { onOpenResume: () => void }) {
               >
                 <span>View Projects</span>
                 <div className="w-7 h-7 rounded-full bg-background/20 flex items-center justify-center group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">
-                  <ExternalLink className="w-4 h-4 text-background" />
+                  <ExternalLink className="w-4 h-4 text-[#1C1D20]" />
                 </div>
               </button>
             </MagneticButton>
@@ -331,16 +333,14 @@ export default function Hero({ onOpenResume }: { onOpenResume: () => void }) {
           </div>
         </motion.div>
 
-        {/* Scroll Indicator */}
+        {/* Scroll Indicator — static cue, no looping bounce */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.2, duration: 0.5 }}
           className="mt-16 inline-block"
         >
-          <motion.a
-            animate={{ y: [0, 10, 0] }}
-            transition={{ repeat: Infinity, duration: 2.2, ease: 'easeInOut' }}
+          <a
             href="#projects"
             onClick={(e) => {
               e.preventDefault();
@@ -357,7 +357,7 @@ export default function Hero({ onOpenResume }: { onOpenResume: () => void }) {
               EXPLORE WORK
             </span>
             <ChevronDown className="w-5 h-5 text-primary" />
-          </motion.a>
+          </a>
         </motion.div>
       </motion.div>
 

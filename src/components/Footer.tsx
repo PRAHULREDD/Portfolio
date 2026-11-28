@@ -24,14 +24,14 @@ export default function Footer({ onOpenResume }: { onOpenResume: () => void }) {
             <p className="text-sm text-text-secondary">
               Edge AI & Computer Vision Engineer
             </p>
-            <p className="text-xs text-text-tertiary mt-2">
+            <p className="text-xs text-[#C5C8CE] mt-2">
               Deploying deep learning pipelines on resource-constrained hardware
             </p>
           </div>
 
           {/* Center - Quick Links */}
           <div>
-            <p className="text-caption text-text-tertiary font-mono mb-4">QUICK NAVIGATION</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-[#B5B5BD] font-mono mb-4">QUICK NAVIGATION</p>
             <div className="flex flex-col gap-2.5">
               <a href="#projects" className="text-sm text-text-secondary hover:text-primary transition-colors w-fit">
                 Projects
@@ -56,7 +56,7 @@ export default function Footer({ onOpenResume }: { onOpenResume: () => void }) {
 
           {/* Right - Social */}
           <div>
-            <p className="text-caption text-text-tertiary font-mono mb-4">CONNECT</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-[#B5B5BD] font-mono mb-4">CONNECT</p>
             <div className="flex gap-3">
               <MagneticButton intensity={30}>
                 <a
@@ -97,7 +97,7 @@ export default function Footer({ onOpenResume }: { onOpenResume: () => void }) {
 
         {/* Bottom Copyright */}
         <div className="pt-8 border-t border-border/80">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-mono text-text-tertiary">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-mono text-[#C5C8CE]">
             <div>
               © 2026 P. Rahul Reddy. Built with React + Vite + Motion.
             </div>

@@ -82,7 +82,7 @@ export default function ProjectFlowDiagram({ nodes }: ProjectFlowDiagramProps) {
                 style={{ opacity: allOpacities[i], scale: allScales[i] }}
                 className={`flex-shrink-0 border rounded-xl px-3 py-2.5 text-center transition-colors duration-300 min-w-[80px] ${
                   isLast
-                    ? 'bg-primary/15 border-primary/50 shadow-[0_0_12px_rgba(0,217,192,0.15)]'
+                    ? 'bg-primary/15 border-primary/50 shadow-[0_0_10px_rgba(255,95,0,0.20)]'
                     : 'bg-surface/90 border-border/80 hover:border-primary/40'
                 }`}
               >
@@ -104,7 +104,7 @@ export default function ProjectFlowDiagram({ nodes }: ProjectFlowDiagramProps) {
                     style={{ scaleX: allConnections[i] }}
                     className="absolute inset-y-0 left-0 w-full flex items-center origin-left"
                   >
-                    <div className="w-full h-px bg-primary/60 shadow-[0_0_4px_rgba(0,217,192,0.3)]" />
+                    <div className="w-full h-px bg-primary/60" />
                   </motion.div>
                   <span className="absolute right-0 text-primary/40 text-[8px]">▸</span>
                 </div>

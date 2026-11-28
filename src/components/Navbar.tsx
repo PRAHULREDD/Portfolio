@@ -65,7 +65,7 @@ export default function Navbar({ onOpenResume }: { onOpenResume: () => void }) {
       }`}
     >
       <div className="container-custom flex justify-between items-center">
-        {/* Logo with magnetic hover feel */}
+        {/* Logo */}
         <motion.a
           href="#home"
           onClick={(e) => {
@@ -73,12 +73,11 @@ export default function Navbar({ onOpenResume }: { onOpenResume: () => void }) {
             window.scrollTo({ top: 0, behavior: 'smooth' });
             setIsOpen(false);
           }}
-          whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.97 }}
           className="font-headline text-xl font-bold text-primary tracking-tight flex items-center gap-2 group py-2"
         >
           <span className="w-2 h-2 rounded-full bg-primary group-hover:scale-125 transition-transform" />
-          <span className="bg-gradient-to-r from-text-primary via-text-primary to-primary bg-clip-text text-transparent">
+          <span className="text-text-primary">
             P. Rahul Reddy
           </span>
         </motion.a>

@@ -64,11 +64,11 @@ export default function SectionNavDots() {
               {section.label}
             </span>
 
-            {/* Dot Indicator */}
+            {/* Dot Indicator — no glow shadow on active dot */}
             <span
               className={`block rounded-full transition-all duration-300 ${
                 isActive
-                  ? 'w-2 h-5 bg-primary shadow-[0_0_10px_#00D9C0]'
+                  ? 'w-2 h-5 bg-primary'
                   : 'w-2 h-2 bg-text-tertiary/40 group-hover:bg-primary/70 group-hover:scale-125'
               }`}
             />
