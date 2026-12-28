@@ -1,87 +1,73 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Bricolage Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("DejaVu Sans");
+  size-adjust: 88%;
+  ascent-override: 96%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
 @theme {
-  --font-headline: "Space Grotesk", sans-serif;
-  --font-body: "Inter", sans-serif;
-  --font-mono: "Space Mono", monospace;
+  --font-headline: "Bricolage Grotesque", "Bricolage Fallback", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
 
-  /* Color System — Obsidian / Matte Black / Safety Orange */
+  /* ═══ OBSIDIAN STUDIO & EMBER — DESIGN TOKENS ═══ */
+  --color-void: #07080A;
+  --color-obsidian: #0C0E12;
+  --color-carbon: #101319;
+  --color-carbon-raised: #161A22;
+  --color-carbon-rule: rgba(244, 242, 237, 0.09);
+  --color-carbon-rule-strong: rgba(244, 242, 237, 0.18);
 
-  /* Primary accent: Safety Orange */
-  --color-primary: #FF5F00;
-  --color-primary-hover: #FF7A26;
-  --color-primary-active: #D94E00;
+  --color-light: #F4F2ED;
+  --color-light-secondary: #B2B6C2;
+  --color-light-muted: #848A99;
 
-  /* Secondary graphic accent: neutral mid-tone (graphic/icon use only, not small text) */
-  --color-secondary: #8A8F98;
-  --color-accent: #FF5F00;
-
-  /* Semantic */
-  --color-success: #00D96E;
-  --color-error: #FF4D4D;
-  --color-warning: #FFB800;
-
-  /* Surfaces — Obsidian dominant canvas (60%), Matte Black cards (30%) */
-  --color-background: #121316;      /* Obsidian — page canvas */
-  --color-surface: #1A1B1E;         /* Matte Black — cards, nav */
-  --color-surface-raised: #222426;  /* Elevated Matte — tooltips, raised cards */
-  --color-border: #2A2C30;          /* Structural separation — decorative */
-
-  /* Text — calibrated for accessibility on dark surfaces */
-  --color-text-primary: #F5F5F7;    /* Near-white — 17.06:1 on Obsidian, 15.82:1 on Matte Black */
-  --color-text-secondary: #B0B3B8;  /* Body grey — 8.83:1 on Obsidian, 8.19:1 on Matte Black */
-  --color-text-tertiary: #9EA3AA;   /* Muted labels — 7.32:1 on Obsidian, 6.78:1 on Matte Black */
+  --color-vermilion: #D93814;
+  --color-vermilion-deep: #B92D0E;
+  --color-ember: #FF5526;
 }
 
 @layer base {
   html, body, #root {
-    @apply bg-background text-text-primary font-body antialiased;
-    scrollbar-width: thin;
-    scrollbar-color: theme(colors.border) transparent;
-    overflow-x: clip;
+    background-color: var(--color-void);
+    color: var(--color-light);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    height: 100%;
+    overflow: hidden;
   }
 
-  ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: theme(colors.border);
-    border-radius: 4px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: theme(colors.surface-raised);
+  html.portal-cursor-none,
+  html.portal-cursor-none body,
+  html.portal-cursor-none * {
+    cursor: none !important;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-headline;
+    font-family: var(--font-headline);
   }
 
-  /* Selection styling */
   ::selection {
-    background: theme(colors.primary / 30%);
-    color: theme(colors.text-primary);
+    background: rgba(217, 56, 20, 0.35);
+    color: #ffffff;
   }
 
-  /* Focus visible states — white ring for accessibility on dark canvas */
   *:focus-visible {
-    @apply outline-none ring-2 ring-[#F5F5F7] ring-offset-2 ring-offset-background;
+    outline: 2px solid var(--color-ember);
+    outline-offset: 3px;
   }
 
-  /* Smooth scroll with offset for fixed header */
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 100px;
+    scroll-padding-top: 88px;
   }
 
-  /* Reduced motion support */
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
@@ -90,100 +76,179 @@
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
+      transition-property: opacity, color, background-color, border-color !important;
+      transition-duration: 150ms !important;
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .chrome-translucent {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background-color: #0C0E12 !important;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    .chrome-translucent,
+    .bezel-core-dark {
+      background-color: #07080A !important;
+      border-color: rgba(244, 242, 237, 0.42) !important;
     }
   }
 }
 
 @layer utilities {
-  /* Typography utilities */
-  .text-hero {
-    font-size: 76px;
-    font-weight: 700;
-    line-height: 1.05;
-    letter-spacing: -0.03em;
+  .font-editorial {
+    font-family: var(--font-serif);
   }
 
-  .text-section {
-    font-size: 56px;
-    font-weight: 700;
-    line-height: 1.08;
-    letter-spacing: -0.02em;
+  .chrome-translucent {
+    backdrop-filter: blur(22px) saturate(185%) brightness(1.06);
+    -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.06);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.015) 45%, rgba(0, 0, 0, 0.16) 100%);
   }
 
-  .text-subsection {
-    font-size: 32px;
-    font-weight: 600;
-    line-height: 1.18;
-    letter-spacing: -0.01em;
+  .liquid-pill {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.065) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.34),
+      0 6px 14px -4px rgba(0, 0, 0, 0.55);
   }
 
-  .text-body-large {
-    font-size: 19px;
-    font-weight: 400;
-    line-height: 1.65;
+  .metric-nums {
+    font-variant-numeric: tabular-nums;
   }
 
-  .text-caption {
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-family: theme(fontFamily.mono);
+  .portal-scroll-host {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
 
-  .text-micro {
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    font-family: theme(fontFamily.mono);
+  .portal-scroll-host::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
   }
 
-  /* Mobile typography */
-  @media (max-width: 768px) {
-    .text-hero {
-      font-size: 44px;
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[300] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-[#101319] focus:text-[#F4F2ED] focus:border focus:border-[#FF5526] focus:font-mono focus:text-xs focus:font-semibold;
+  }
+
+  .container-studio {
+    @apply max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12;
+  }
+
+  /* Machined Obsidian Liquid-Crystal Double-Bezel with Luminous Top Refraction */
+  .bezel-shell-dark {
+    padding: 6px;
+    border-radius: 1.5rem;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.025) 38%, rgba(255, 255, 255, 0.012) 100%);
+    border: 1px solid rgba(244, 242, 237, 0.13);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.24),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+      0 28px 64px -26px rgba(0, 0, 0, 0.92);
+    transition: border-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .bezel-shell-dark:hover {
+    border-color: rgba(244, 242, 237, 0.22);
+  }
+
+  .bezel-core-dark {
+    border-radius: calc(1.5rem - 6px);
+    background-color: #101319;
+    border: 1px solid rgba(244, 242, 237, 0.08);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  /* Architectural Drafting Grids */
+  .optical-grid-dark {
+    background-image:
+      linear-gradient(to right, rgba(244, 242, 237, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(244, 242, 237, 0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* Subtle Film Grain Texture (Fixed GPU-safe overlay) */
+  .grain-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  }
+
+  /* Edge Fade Mask for Infinite Marquee */
+  .marquee-mask {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  }
+
+  @keyframes marqueeScroll {
+    0% {
+      transform: translate3d(0, 0, 0);
     }
-
-    .text-section {
-      font-size: 34px;
-    }
-
-    .text-subsection {
-      font-size: 22px;
+    100% {
+      transform: translate3d(-50%, 0, 0);
     }
   }
-
-  /* Glass effect for navigation — dark glass */
-  .glass-nav {
-    background: rgba(26, 27, 30, 0.92);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-bottom: 1px solid theme(colors.border);
+  .animate-marquee {
+    display: flex;
+    width: max-content;
+    animation: marqueeScroll 30s linear infinite;
+  }
+  .marquee-wrap:hover .animate-marquee,
+  .marquee-wrap:focus-within .animate-marquee {
+    animation-play-state: paused;
   }
 
-  /* Button styles */
-  .btn-primary {
-    @apply bg-primary text-[#1C1D20] font-bold px-6 py-3.5 rounded-full inline-flex items-center gap-2;
-    @apply hover:bg-primary-hover active:scale-[0.98];
-    @apply transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)];
-    @apply focus-visible:ring-2 focus-visible:ring-[#F5F5F7] focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  /* High-Contrast Obsidian Action Buttons (compositor-only hover/press) */
+  .chamber-btn-primary {
+    background-color: #D93814;
+    color: #ffffff;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      0 10px 24px -10px rgba(0, 0, 0, 0.85);
+    @apply inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full font-semibold text-sm;
+    @apply transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)];
+  }
+  .chamber-btn-primary:hover {
+    background-color: #E2411D;
+    transform: translateY(-1px);
+  }
+  .chamber-btn-primary:active {
+    transform: scale(0.96);
   }
 
-  .btn-secondary {
-    @apply bg-surface-raised border border-border/80 text-text-primary font-bold px-6 py-3.5 rounded-full inline-flex items-center gap-2;
-    @apply hover:border-primary hover:text-primary hover:bg-surface active:scale-[0.98];
-    @apply transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)];
+  .chamber-btn-secondary {
+    background-color: #101319;
+    color: var(--color-light);
+    border: 1px solid rgba(244, 242, 237, 0.14);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    @apply inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full font-semibold text-sm;
+    @apply transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)];
+  }
+  .chamber-btn-secondary:hover {
+    border-color: rgba(244, 242, 237, 0.28);
+    background-color: #161A22;
+  }
+  @keyframes mouseWheelScroll {
+    0% {
+      transform: translateY(0);
+      opacity: 0.95;
+    }
+    70% {
+      transform: translateY(8px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 0;
+    }
+  }
+  .animate-mouse-wheel {
+    animation: mouseWheelScroll 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   }
 
-  /* Section spacing - Macro whitespace */
-  .section-padding {
-    @apply py-20 md:py-32 px-6;
-  }
-
-  /* Container */
-  .container-custom {
-    @apply max-w-7xl mx-auto px-6;
+  .chamber-btn-secondary:active {
+    transform: scale(0.96);
   }
 }

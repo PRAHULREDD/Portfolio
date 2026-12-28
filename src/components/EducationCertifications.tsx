@@ -1,189 +1,139 @@
-import { useRef } from 'react';
-import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react';
-import { GraduationCap, Award, Download, Shield, FileCheck } from 'lucide-react';
-import Reveal from './motion/Reveal';
-import SpotlightCard from './motion/SpotlightCard';
+import { useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
+import { GraduationCap, Shield } from 'lucide-react';
+import Reveal, { MaskedHeading, SectionRule } from './motion/Reveal';
+import SpotlightBezel from './motion/SpotlightBezel';
+import Tilt3DCard from './motion/Tilt3DCard';
+import { CountUp, TextScramble } from './motion/TelemetryText';
+import { CertificateCard, CertificateModal, CertificateData } from './CertificateComponents';
+
+const CERTIFICATIONS: CertificateData[] = [
+  {
+    title: 'Introduction to Internet of Things (IoT)',
+    issuer: 'NPTEL — IIT Kharagpur',
+    date: 'Jan – Apr 2025',
+    credentialId: 'NPTEL25CS44S243303391',
+    achievement: 'Elite Certificate',
+    previewUrl: `${import.meta.env.BASE_URL}certifications/Introduction To Internet Of Things.webp`,
+    pdfUrl: `${import.meta.env.BASE_URL}certifications/Introduction To Internet Of Things.pdf`,
+  },
+  {
+    title: 'Oracle Database SQL Certified Specialist',
+    issuer: 'Oracle University',
+    date: 'November 2024',
+    credentialId: '100914473OCSSQL12C',
+    previewUrl: `${import.meta.env.BASE_URL}certifications/Oracle SQL Certified Specialist.webp`,
+    pdfUrl: `${import.meta.env.BASE_URL}certifications/Oracle SQL Certified Specialist.pdf`,
+  },
+];
 
 export default function EducationCertifications() {
-  const sectionRef = useRef<HTMLElement>(null);
+  const [activeCert, setActiveCert] = useState<CertificateData | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start end', 'end start'],
-  });
-
-  const watermarkY = useTransform(scrollYProgress, [0, 1], [60, -60]);
-  const watermarkOpacity = useTransform(scrollYProgress, [0, 0.25, 0.75, 1], [0, 0.025, 0.025, 0]);
-
-  // CGPA counter scroll animation
-  const cgpaScale = useTransform(scrollYProgress, [0.15, 0.35], [0.8, 1]);
-  const cgpaOpacity = useTransform(scrollYProgress, [0.15, 0.3], [0, 1]);
-
-  const certifications = [
-    {
-      title: 'Introduction to Internet of Things (IoT)',
-      issuer: 'NPTEL — IIT Kharagpur',
-      date: 'Jan – Apr 2025',
-      credentialId: 'NPTEL25CS44S243303391',
-      badge: 'Elite Certificate',
-      previewUrl: `${import.meta.env.BASE_URL}certifications/Introduction To Internet Of Things.png`,
-      pdfUrl: `${import.meta.env.BASE_URL}certifications/Introduction To Internet Of Things.pdf`,
-    },
-    {
-      title: 'Oracle Database SQL Certified Specialist',
-      issuer: 'Oracle University',
-      date: 'November 2024',
-      credentialId: '100914473OCSSQL12C',
-      previewUrl: `${import.meta.env.BASE_URL}certifications/Oracle SQL Certified Specialist.png`,
-      pdfUrl: `${import.meta.env.BASE_URL}certifications/Oracle SQL Certified Specialist.pdf`,
-    },
-  ];
+  const handleViewCert = (cert: CertificateData) => {
+    setActiveCert(cert);
+    setIsModalOpen(true);
+  };
 
   return (
-    <section ref={sectionRef} className="pt-6 md:pt-10 pb-12 md:pb-16 px-6 bg-surface/30 relative overflow-hidden" id="education">
-      {/* Parallax Background Typography */}
-      <motion.div
-        style={shouldReduceMotion ? {} : { y: watermarkY, opacity: watermarkOpacity }}
-        className="absolute top-6 left-1/2 -translate-x-1/2 pointer-events-none z-0 select-none overflow-hidden"
-      >
-        <span className="font-headline text-[14vw] font-black tracking-tighter text-primary whitespace-nowrap">
-          CREDENTIALS
-        </span>
-      </motion.div>
-
-      <div className="container-custom max-w-6xl relative z-10">
-        {/* Section Heading */}
-        <div className="mb-10 text-center">
-          <Reveal direction="up">
-            <span className="text-micro font-mono text-primary uppercase tracking-widest bg-primary/10 px-3.5 py-1.5 rounded-full border border-primary/20 mb-3 inline-block font-bold">
-              ACADEMICS & CREDENTIALS
-            </span>
-          </Reveal>
-          <Reveal direction="up" delay={0.1}>
-            <h2 className="text-section font-headline text-text-primary tracking-tight font-black">
-              Education & Certifications
-            </h2>
-          </Reveal>
-        </div>
-
-        {/* ═══ 3-COLUMN UNIFIED CREDENTIALS TRIO ═══ */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-
-          {/* ── CARD 01: FORMAL EDUCATION (Saveetha) ── */}
-          <Reveal direction="up" delay={0.15} className="h-full">
-            <SpotlightCard className="!p-0 border-border/80 hover:border-primary/50 transition-all shadow-xl h-full flex flex-col justify-between overflow-hidden">
-              {/* Credential Header Bar */}
-              <div className="bg-surface-raised/50 border-b border-border/60 px-6 py-3 flex items-center justify-between">
-                <div className="flex items-center gap-2 text-xs font-mono text-text-tertiary">
-                  <GraduationCap className="w-3.5 h-3.5 text-primary" />
-                  <span>FORMAL EDUCATION</span>
-                </div>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-primary/10 border border-primary/30 rounded-md text-micro text-primary font-bold">
-                  <Shield className="w-3 h-3" /> Enrolled
+    <section
+      id="education"
+      className="bg-[#0C0E12] text-[#F4F2ED] py-20 md:py-24 border-b border-white/[0.08]"
+    >
+      <div className="container-studio">
+        {/* Section Header */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-10">
+          <div className="lg:col-span-7">
+            <Reveal direction="up" distance={16}>
+              <TextScramble
+                text="05 // Academics & Verified Credentials"
+                className="text-xs font-mono font-semibold text-[#FF5526] tracking-[0.04em] mb-3 inline-block"
+              />
+            </Reveal>
+            <MaskedHeading delay={0.05}>
+              <h2 className="font-headline font-bold text-3xl sm:text-5xl text-[#F4F2ED] tracking-tight">
+                Education &amp;{' '}
+                <span className="font-editorial italic font-normal text-[#B2B6C2]">
+                  Certifications
                 </span>
-              </div>
+              </h2>
+            </MaskedHeading>
+          </div>
+          <div className="lg:col-span-5 lg:text-right">
+            <Reveal direction="up" delay={0.1} distance={16}>
+              <p className="text-sm sm:text-base text-[#B2B6C2] max-w-md lg:ml-auto leading-relaxed">
+                Undergraduate degree in AI &amp; Data Science paired with verified IoT and database credentials.
+              </p>
+            </Reveal>
+          </div>
+        </div>
+        <SectionRule className="mb-12" />
 
-              {/* Card Body */}
-              <div className="p-6 flex-1 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-start gap-3 mb-4">
-                    <div className="p-2.5 bg-primary/10 rounded-xl text-primary border border-primary/20 shrink-0">
-                      <GraduationCap className="w-5 h-5" />
-                    </div>
-                    <div className="flex-1">
-                      <h3 className="font-bold text-text-primary text-lg mb-1 font-headline">
-                        Saveetha School of Engineering
-                      </h3>
-                      <p className="text-sm text-primary font-semibold mb-1">
-                        B.Tech — AI & Data Science
-                      </p>
-                      <p className="text-xs text-text-tertiary font-mono">
-                        Chennai, India · 2023 – 2027
-                      </p>
-                    </div>
+        {/* 3-Column Credentials Trio */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+          {/* Card 01: Formal Degree */}
+          <Reveal direction="up" distance={18} className="h-full">
+            <Tilt3DCard maxDeg={4} glareTone="dark" className="h-full rounded-[1.5rem]">
+              <SpotlightBezel className="h-full" coreClassName="overflow-hidden h-full flex flex-col justify-between">
+                <div className="bg-[#161A22] border-b border-white/[0.08] px-6 py-3.5 flex items-center justify-between">
+                  <div className="flex items-center gap-2 text-xs font-mono font-semibold text-[#B2B6C2]">
+                    <GraduationCap className="w-4 h-4 text-[#FF5526]" aria-hidden="true" />
+                    <span>Formal Education</span>
                   </div>
-                </div>
-
-                {/* CGPA Readout Bar */}
-                <div className="flex items-center justify-between pt-4 border-t border-border/80 mt-4">
-                  <span className="text-[10px] text-text-tertiary font-mono font-bold uppercase tracking-wider">
-                    CUMULATIVE CGPA
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 bg-[#07080A] border border-white/[0.1] text-[#F4F2ED] rounded-md text-xs font-mono font-medium">
+                    <Shield className="w-3 h-3 text-[#FF5526]" aria-hidden="true" /> Enrolled
                   </span>
-                  <div className="text-2xl font-black text-primary font-headline">
-                    8.5 <span className="text-xs text-text-secondary font-normal font-sans">/ 10</span>
-                  </div>
                 </div>
-              </div>
-            </SpotlightCard>
-          </Reveal>
 
-          {/* ── CARDS 02 & 03: VERIFIED CERTIFICATIONS ── */}
-          {certifications.map((cert, idx) => (
-            <Reveal key={idx} direction="up" delay={0.2 + idx * 0.08} className="h-full">
-              <motion.div
-                whileHover={{ y: -4, scale: 1.01 }}
-                transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-                className="h-full"
-              >
-                <SpotlightCard className="!p-0 border-border/80 hover:border-primary/50 transition-all shadow-xl h-full flex flex-col justify-between overflow-hidden">
-                  {/* Credential Header Bar */}
-                  <div className="bg-surface-raised/50 border-b border-border/60 px-6 py-3 flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-xs font-mono text-text-tertiary">
-                      <FileCheck className="w-3.5 h-3.5 text-primary" />
-                      <span>VERIFIED CREDENTIAL</span>
+                <div className="p-6 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div className="w-11 h-11 rounded-xl bg-[#161A22] border border-white/[0.1] flex items-center justify-center text-[#FF5526] mb-4">
+                      <GraduationCap className="w-5 h-5" aria-hidden="true" />
                     </div>
-                    {cert.badge && (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-primary/10 border border-primary/30 rounded-md text-micro text-primary font-bold">
-                        <Award className="w-3 h-3" /> {cert.badge}
-                      </span>
-                    )}
+                    <h3 className="font-headline font-bold text-xl text-[#F4F2ED] mb-1.5">
+                      Saveetha School of Engineering
+                    </h3>
+                    <p className="text-sm font-semibold text-[#FF5526] mb-1">
+                      B.Tech — AI &amp; Data Science
+                    </p>
+                    <p className="text-xs font-mono text-[#848A99]">
+                      Chennai, India · 2023 – 2027
+                    </p>
                   </div>
 
-                  {/* Card Body */}
-                  <div className="p-6 flex-1 flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-start gap-3 mb-4">
-                        <div className="p-2.5 bg-primary/10 rounded-xl text-primary border border-primary/20 shrink-0">
-                          <Award className="w-5 h-5" />
-                        </div>
-                        <div className="flex-1">
-                          <h3 className="font-bold text-text-primary text-lg mb-1 font-headline">
-                            {cert.title}
-                          </h3>
-                          <p className="text-sm text-text-secondary mb-1">
-                            {cert.issuer}
-                          </p>
-                          <p className="text-xs text-text-tertiary font-mono">
-                            {cert.date}
-                          </p>
-                        </div>
+                  <div className="pt-5 border-t border-white/[0.08] mt-6">
+                    <div className="flex items-baseline justify-between">
+                      <span className="text-xs font-mono font-semibold text-[#848A99] tracking-[0.02em]">
+                        Cumulative CGPA
+                      </span>
+                      <div className="font-headline font-bold text-3xl text-[#F4F2ED] metric-nums">
+                        <CountUp end={8.5} decimals={1} /> <span className="text-sm text-[#848A99] font-normal">/ 10</span>
                       </div>
                     </div>
-
-                    {/* Download & Credential ID Bar */}
-                    <div className="flex items-center justify-between pt-4 border-t border-border/80 mt-4">
-                      <a
-                        href={cert.pdfUrl}
-                        download
-                        className="text-xs font-semibold text-primary hover:text-primary-hover inline-flex items-center gap-1.5 bg-primary/10 px-3.5 py-2.5 rounded-lg border border-primary/25 hover:border-primary transition-all group min-h-[44px]"
-                      >
-                        <Download className="w-4 h-4 group-hover:translate-y-0.5 transition-transform" />
-                        PDF
-                      </a>
-                      {cert.credentialId && (
-                        <span className="text-[10px] text-text-tertiary font-mono truncate max-w-[150px]" title={cert.credentialId}>
-                          ID: {cert.credentialId}
-                        </span>
-                      )}
-                    </div>
                   </div>
-                </SpotlightCard>
-              </motion.div>
-            </Reveal>
+                </div>
+              </SpotlightBezel>
+            </Tilt3DCard>
+          </Reveal>
+
+          {/* Cards 02 & 03: Verified Certifications with Lightbox Preview + PDF */}
+          {CERTIFICATIONS.map((cert, idx) => (
+            <div key={cert.title} className="h-full">
+              <Reveal direction="up" delay={(idx + 1) * 0.06} distance={16} className="h-full">
+                <CertificateCard cert={cert} onView={handleViewCert} />
+              </Reveal>
+            </div>
           ))}
         </div>
       </div>
+
+      <CertificateModal
+        cert={activeCert}
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+      />
     </section>
   );
 }

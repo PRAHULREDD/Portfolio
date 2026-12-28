@@ -1,286 +1,312 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform, useSpring } from 'motion/react';
-import { CheckCircle2, Download, Calendar, MapPin, Building } from 'lucide-react';
-import Reveal from './motion/Reveal';
-import SpotlightCard from './motion/SpotlightCard';
+import React, { useRef, useState } from 'react';
+import { motion, useScroll, useTransform, useSpring, useReducedMotion, type MotionValue } from 'motion/react';
+import { CheckCircle2, Download, Calendar, MapPin, Building2, Eye, Lock } from 'lucide-react';
+import Reveal, { MaskedHeading, ScrollDepthStage, SectionRule } from './motion/Reveal';
+import SpotlightBezel from './motion/SpotlightBezel';
+import MagneticWrap from './motion/MagneticWrap';
+import { TextScramble } from './motion/TelemetryText';
+import { CertificateModal, type CertificateData } from './CertificateComponents';
+import { usePortalPage } from '../context/PortalContext';
 
-export default function Experience() {
+interface ExperienceItem {
+  company: string;
+  monogram: string;
+  accentStyle: string;
+  role: string;
+  domain: string;
+  duration: string;
+  location: string;
+  ndaProtected?: boolean;
+  tags: string[];
+  achievements: string[];
+  certificate: CertificateData;
+}
+
+const EXPERIENCES: ExperienceItem[] = [
+  {
+    company: 'RealMeds Technologies Pvt. Ltd.',
+    monogram: 'RM',
+    accentStyle: 'bg-[#181C24] text-[#F4F2ED] border-white/[0.14]',
+    role: 'AI / ML Intern',
+    domain: 'Site Safety CV & Data Pipelines',
+    duration: 'Oct 2025 – Dec 2025 · 3 months',
+    location: 'Thiruvananthapuram, Kerala',
+    tags: ['Python', 'Computer Vision', 'Pandas', 'NumPy', 'Pipeline Integration'],
+    achievements: [
+      'Built construction site safety monitoring and applied computer vision workflows within an engineering team.',
+      'Engineered Python, Pandas, and NumPy preprocessing modules supporting reproducible dataset validation.',
+      'Standardized dataset loading and formatting stages to reduce pipeline preparation overhead.',
+      'Integrated tested inference components into production workflows following internal engineering checks.',
+    ],
+    certificate: {
+      title: 'Internship Certificate — RealMeds Technologies',
+      issuer: 'RealMeds Technologies Pvt. Ltd.',
+      date: 'Oct 2025 – Dec 2025',
+      previewUrl: `${import.meta.env.BASE_URL}certifications/Realmeds Internship.webp`,
+      pdfUrl: `${import.meta.env.BASE_URL}certifications/Realmeds Internship.pdf`,
+    },
+  },
+  {
+    company: 'Pipra Solutions Pvt. Ltd.',
+    monogram: 'PS',
+    accentStyle: 'bg-[#D93814]/18 text-[#FF5526] border-[#FF5526]/35',
+    role: 'AI / ML Intern',
+    domain: 'NDA-Protected Edge AI & Computer Vision',
+    duration: 'Jul 2025 – Oct 2025 · 4 months',
+    location: 'Hyderabad, India',
+    ndaProtected: true,
+    tags: ['Computer Vision', 'Edge Inference', 'Raspberry Pi', 'Python', 'ONNX'],
+    achievements: [
+      'Contributed applied computer vision and edge inference development inside a production-focused team under NDA.',
+      'Worked across camera capture, dataset preparation, model evaluation, and hardware execution constraints.',
+      'Evaluated model optimization trade-offs for low-power Raspberry Pi hosts while respecting client IP boundaries.',
+      'Detailed proprietary architecture metrics, internal stages, and client tooling remain confidential under agreement.',
+    ],
+    certificate: {
+      title: 'Internship Certificate — Pipra Solutions',
+      issuer: 'Pipra Solutions Pvt. Ltd.',
+      date: 'Jul 2025 – Oct 2025',
+      previewUrl: `${import.meta.env.BASE_URL}certifications/Pipra Internship.webp`,
+      pdfUrl: `${import.meta.env.BASE_URL}certifications/Pipra Internship.pdf`,
+    },
+  },
+];
+
+function TimelineSectionBody({ onPreviewCert }: { onPreviewCert: (cert: CertificateData) => void }) {
   const containerRef = useRef<HTMLDivElement>(null);
-
+  const portalPage = usePortalPage();
   const { scrollYProgress } = useScroll({
+    container: portalPage?.scrollContainerRef,
     target: containerRef,
-    offset: ['start 70%', 'end 90%'],
+    offset: ['start 75%', 'end 85%'],
   });
-
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 180,
     damping: 28,
     mass: 0.5,
     restDelta: 0.001,
   });
-
-  // Synchronized timeline beam, traveling particle, node activation, and completion badge
-  const beamScaleY = smoothProgress;
-  const energyY = useTransform(smoothProgress, [0, 1], ['0%', '100%']);
-  const energyOpacity = useTransform(smoothProgress, [0, 0.05, 0.9, 1], [0, 1, 1, 0]);
-
-  // Node activation thresholds
-  const node1Opacity = useTransform(smoothProgress, [0.1, 0.25], [0.3, 1]);
-  const node1Scale = useTransform(smoothProgress, [0.1, 0.25], [0.6, 1]);
-  const node2Opacity = useTransform(smoothProgress, [0.5, 0.65], [0.3, 1]);
-  const node2Scale = useTransform(smoothProgress, [0.5, 0.65], [0.6, 1]);
-  const completionOpacity = useTransform(smoothProgress, [0.8, 1], [0, 1]);
-
-  const experiences = [
-    {
-      company: 'RealMeds Technologies Pvt. Ltd.',
-      logo: 'RM',
-      logoColor: 'bg-[#2A2C30] text-[#F5F5F7]',
-      role: 'AI / ML Intern',
-      duration: 'Oct 2025 – Dec 2025 · 3 months',
-      location: 'Thiruvananthapuram, Kerala',
-      tags: ['Python', 'Pandas', 'NumPy', 'Healthcare AI', 'EDA'],
-      achievements: [
-        'Engineered data preprocessing modules using Python, Pandas, and NumPy for medical ML pipelines',
-        'Integrated ML models into RealMeds production system with healthcare data standards compliance',
-        'Standardized dataset loading pipeline, reducing preprocessing latencies',
-      ],
-      certificate: {
-        title: 'Internship Certificate — RealMeds Technologies',
-        previewUrl: `${import.meta.env.BASE_URL}certifications/Realmeds Internship.png`,
-        pdfUrl: `${import.meta.env.BASE_URL}certifications/Realmeds Internship.pdf`,
-      },
-    },
-    {
-      company: 'Pipra Solutions Pvt. Ltd.',
-      logo: 'PS',
-      logoColor: 'bg-primary text-[#1C1D20]',
-      role: 'AI / ML Intern',
-      duration: 'Jul 2025 – Oct 2025 · 4 months',
-      location: 'Hyderabad, India',
-      tags: ['YOLO', 'FaceNet', 'SCRFD', 'Hailo-8L', 'Raspberry Pi 5', 'ONNX'],
-      metrics: [
-        { value: '93%', label: 'Recognition Accuracy' },
-        { value: '+25pp', label: 'Improvement' },
-      ],
-      achievements: [
-        'Engineered real-time face recognition pipeline achieving 93% accuracy at 6-meter range',
-        'Boosted accuracy by 25 percentage points migrating from Haar Cascades to SCRFD + FaceNet',
-        'Deployed custom YOLO models on Raspberry Pi 5 with Hailo-8L NPU (PyTorch → ONNX → HEF)',
-        'Built end-to-end dataset pipeline with Label Studio for model retraining',
-      ],
-      certificate: {
-        title: 'Internship Certificate — Pipra Solutions',
-        previewUrl: `${import.meta.env.BASE_URL}certifications/Pipra Internship.png`,
-        pdfUrl: `${import.meta.env.BASE_URL}certifications/Pipra Internship.pdf`,
-      },
-    },
-  ];
+  const node1Scale = useTransform(smoothProgress, [0.08, 0.22], [0.75, 1]);
+  const node2Scale = useTransform(smoothProgress, [0.48, 0.62], [0.75, 1]);
 
   return (
-    <section className="section-padding bg-background relative overflow-hidden" id="experience" ref={containerRef}>
-      {/* Oversized Background Typography */}
-      <div className="absolute top-12 left-1/2 -translate-x-1/2 pointer-events-none z-0 select-none overflow-hidden opacity-[0.025]">
-        <span className="font-headline text-[16vw] font-bold tracking-tighter text-primary whitespace-nowrap">
-          EXPERIENCE
-        </span>
+    <div ref={containerRef} className="relative max-w-5xl mx-auto">
+      <div
+        aria-hidden="true"
+        className="absolute left-[15px] top-10 bottom-1/3 w-[2px] bg-white/[0.1] hidden md:block"
+      />
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleY: smoothProgress }}
+        className="absolute left-[15px] top-10 bottom-1/3 w-[2px] bg-[#D93814] origin-top hidden md:block"
+      />
+      <div className="space-y-10">
+        {EXPERIENCES.map((exp, index) => (
+          <div key={exp.company}>
+            <ExperienceRow
+              exp={exp}
+              index={index}
+              nodeScale={index === 0 ? node1Scale : node2Scale}
+              onPreviewCert={onPreviewCert}
+            />
+          </div>
+        ))}
       </div>
+    </div>
+  );
+}
 
-      <div className="container-custom max-w-5xl relative z-10">
-        {/* Section Header */}
-        <div className="mb-20 text-center">
-          <Reveal direction="up" distance={20}>
-            <span className="text-micro font-mono text-primary uppercase tracking-widest bg-primary/10 px-4 py-1.5 rounded-full border border-primary/30 mb-4 inline-block font-bold">
-              CAREER TRACK
-            </span>
-          </Reveal>
-          <Reveal direction="up" delay={0.06} distance={24}>
-            <h2 className="text-section font-headline text-text-primary mb-4 tracking-tight font-bold">
-              Work Experience
-            </h2>
-          </Reveal>
-          <Reveal direction="up" delay={0.12} distance={24}>
-            <p className="text-body-large text-primary font-extrabold text-xl">
-              6 months · 2 internships · Production systems shipped
-            </p>
-          </Reveal>
+function ExperienceRow({
+  exp,
+  index,
+  nodeScale,
+  onPreviewCert,
+}: {
+  exp: ExperienceItem;
+  index: number;
+  nodeScale?: MotionValue<number>;
+  onPreviewCert: (cert: CertificateData) => void;
+}) {
+  const shouldReduceMotion = useReducedMotion();
+  return (
+    <ScrollDepthStage>
+      <div className="relative md:pl-14">
+        <div aria-hidden="true" className="absolute left-0 top-7 hidden md:flex items-center justify-center w-8 h-8 z-10">
+          <motion.span
+            style={nodeScale ? { scale: nodeScale } : undefined}
+            className="w-4 h-4 rounded-full bg-[#FF5526] border-[3px] border-[#07080A]"
+          />
         </div>
 
-        {/* Timeline Container */}
-        <div className="relative">
-          {/* Timeline Background Track */}
-          <div className="absolute left-4 md:left-[19px] top-8 bottom-8 w-1 bg-surface-raised rounded-full hidden md:block" />
+        <SpotlightBezel>
+          <article className="overflow-hidden rounded-[calc(1.5rem-6px)]">
+            <div className="px-6 py-3.5 bg-[#161A22] border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+              <span className="text-[#FF5526] font-semibold tracking-[0.02em] flex items-center gap-2">
+                {exp.ndaProtected && <Lock className="w-3.5 h-3.5" aria-hidden="true" />}
+                Track 0{index + 1} // {exp.domain}
+              </span>
+              <span className="text-[#B2B6C2]">{exp.duration}</span>
+            </div>
 
-          {/* Scroll-Drawn Beam */}
-          <motion.div
-            style={{ scaleY: beamScaleY }}
-            className="absolute left-4 md:left-[19px] top-8 bottom-8 w-1 bg-gradient-to-b from-primary via-primary-hover to-secondary rounded-full origin-top hidden md:block"
-          />
-
-          {/* Traveling Energy Particle */}
-          <motion.div
-            style={{ top: energyY, opacity: energyOpacity }}
-            className="absolute left-[15px] md:left-[15px] w-3 h-3 rounded-full bg-primary shadow-sm hidden md:block z-20"
-          />
-
-          <div className="space-y-16">
-            {experiences.map((exp, index) => {
-              const nodeOpacity = index === 0 ? node1Opacity : node2Opacity;
-              const nodeScale = index === 0 ? node1Scale : node2Scale;
-
-              return (
-                <Reveal
-                  key={index}
-                  direction="up"
-                  delay={0}
-                  distance={28}
-                >
-                  <div className="relative md:pl-20">
-                    {/* Animated Timeline Node */}
-                    <div className="absolute left-0 top-8 hidden md:block z-10">
-                      <motion.div
-                        style={{ opacity: nodeOpacity, scale: nodeScale }}
-                        className="relative flex h-10 w-10 items-center justify-center"
-                      >
-                        {/* Core dot */}
-                        <span className="relative inline-flex rounded-full h-5 w-5 bg-primary border-4 border-background" />
-                      </motion.div>
-                    </div>
-
-                    {/* Experience Card */}
-                    <SpotlightCard
-                      hoverBorderClass="hover:border-[#3A3D44]"
-                      accentBorderOverlay={false}
-                      className="border-border/90 transform-gpu transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(255,255,255,0.06)] shadow-2xl relative overflow-hidden"
-                    >
-                      {/* Top Track Telemetry Strip */}
-                      <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-border/70 text-micro font-mono">
-                        <span className="text-primary font-bold flex items-center gap-2">
-                          <span className="w-2 h-2 rounded-full bg-primary" />
-                          TRACK // {index === 0 ? 'HEALTHCARE ML & DATA PIPELINES' : 'COMPUTER VISION & EDGE NPU SYSTEMS'}
-                        </span>
-                      </div>
-
-                      {/* Header */}
-                      <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-6">
-                        <div className="flex items-start gap-4">
-                          <div
-                            className={`w-16 h-16 rounded-2xl flex items-center justify-center font-bold text-2xl ${exp.logoColor} shrink-0 shadow-xl border border-white/10`}
-                          >
-                            {exp.logo}
-                          </div>
-                          <div>
-                            <h3 className="text-2xl md:text-3xl font-bold text-text-primary font-headline tracking-tight mb-1">
-                              {exp.company}
-                            </h3>
-                            <div className="text-base md:text-lg text-primary font-bold mb-2 flex items-center gap-2 font-headline">
-                              <Building className="w-4 h-4" /> {exp.role}
-                            </div>
-                            <div className="text-xs text-text-secondary flex flex-wrap items-center gap-2.5 font-mono font-medium">
-                              <span className="flex items-center gap-1.5 bg-surface-raised px-2.5 py-1 rounded-md border border-border/80">
-                                <Calendar className="w-3.5 h-3.5 text-primary" /> {exp.duration}
-                              </span>
-                              <span className="flex items-center gap-1.5 bg-surface-raised px-2.5 py-1 rounded-md border border-border/80">
-                                <MapPin className="w-3.5 h-3.5 text-primary" /> {exp.location}
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Metrics — Act 04 Proof Cards Treatment */}
-                      {exp.metrics && (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-                          {exp.metrics.map((metric, i) => (
-                            <div
-                              key={i}
-                              className="p-5 rounded-2xl bg-surface-raised/90 border border-primary/30 shadow-md hover:border-primary/50 transition-colors"
-                            >
-                              <div className="text-[10px] text-primary font-mono mb-1 font-bold tracking-wider uppercase">
-                                {metric.label}
-                              </div>
-                              <div className="text-3xl lg:text-4xl font-bold text-text-primary font-headline tracking-tight">
-                                {metric.value}
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-
-                      {/* Tags */}
-                      <div className="flex flex-wrap gap-2.5 mb-6">
-                        {exp.tags.map((tag, i) => (
-                          <motion.span
-                            key={i}
-                            whileHover={{ scale: 1.04, y: -1 }}
-                            transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-                            className="text-micro font-semibold text-text-secondary bg-surface-raised px-3.5 py-1.5 rounded-xl border border-border/80 hover:border-primary/50 hover:text-text-primary transition-colors cursor-default"
-                          >
-                            {tag}
-                          </motion.span>
-                        ))}
-                      </div>
-
-                      {/* Achievements — Act 04 Engineering Proof Cards Treatment */}
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 mb-8">
-                        {exp.achievements.map((achievement, i) => (
-                          <div
-                            key={i}
-                            className="p-4 rounded-xl bg-surface-raised/80 border border-border/80 hover:border-primary/40 transition-colors flex items-start gap-2.5"
-                          >
-                            <span className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0" />
-                            <div className="text-xs text-text-secondary leading-relaxed font-body">
-                              {achievement}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-
-                      {/* Certificate Footer */}
-                      <div className="pt-6 border-t border-border/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div className="flex items-center gap-2">
-                          <CheckCircle2 className="w-4 h-4 text-primary" />
-                          <span className="text-xs text-text-secondary font-medium">
-                            Verified Internship Certificate · Outstanding Performance
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <a
-                            href={exp.certificate.pdfUrl}
-                            download
-                            className="flex items-center gap-2 text-xs font-bold text-primary hover:text-primary-hover bg-primary/10 px-4 py-2.5 rounded-xl border border-primary/30 hover:border-primary active:scale-95 transition-all shadow-md"
-                          >
-                            <Download className="w-4 h-4" />
-                            Download PDF
-                          </a>
-                        </div>
-                      </div>
-                    </SpotlightCard>
+            <div className="p-6 md:p-8">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-white/[0.08]">
+                <div className="flex items-start gap-4">
+                  <div
+                    className={`w-14 h-14 rounded-xl border flex items-center justify-center font-headline font-bold text-xl shrink-0 ${exp.accentStyle}`}
+                  >
+                    {exp.monogram}
                   </div>
-                </Reveal>
-              );
-            })}
-          </div>
+                  <div>
+                    <h3 className="font-headline text-2xl sm:text-3xl font-bold text-[#F4F2ED] tracking-tight">
+                      {exp.company}
+                    </h3>
+                    <div className="text-sm sm:text-base font-semibold text-[#FF5526] mt-0.5 flex items-center gap-1.5">
+                      <Building2 className="w-4 h-4" aria-hidden="true" />
+                      <span>{exp.role}</span>
+                    </div>
+                  </div>
+                </div>
 
-          {/* ═══ TIMELINE COMPLETION BADGE ═══ */}
-          <motion.div
-            style={{ opacity: completionOpacity }}
-            className="flex justify-center mt-12"
-          >
-            <div className="inline-flex items-center gap-4 px-8 py-4 bg-surface/90 border border-primary/40 rounded-2xl backdrop-blur-xl shadow-xl">
-              <div className="flex items-center gap-2 text-primary">
-                <div className="w-3 h-3 rounded-full bg-primary" />
-                <span className="text-xl font-headline font-bold">6</span>
+                <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-[#B2B6C2]">
+                  <span className="inline-flex items-center gap-1.5 bg-[#161A22] px-3 py-1.5 rounded-lg border border-white/[0.08]">
+                    <MapPin className="w-3.5 h-3.5 text-[#FF5526]" aria-hidden="true" />
+                    {exp.location}
+                  </span>
+                </div>
               </div>
-              <div className="w-px h-8 bg-border/50" />
-              <div className="text-sm">
-                <div className="text-text-primary font-bold">Months Production Experience</div>
-                <div className="text-xs text-text-secondary">2 internships · 3 production systems shipped</div>
+
+              <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
+                {exp.achievements.map((achievement, i) => (
+                  <motion.li
+                    key={i}
+                    initial={shouldReduceMotion ? false : { opacity: 0.18, y: 16, scale: 0.94 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    viewport={{ once: true, amount: 'some' }}
+                    transition={{
+                      type: 'spring',
+                      bounce: 0,
+                      duration: 0.42,
+                      delay: shouldReduceMotion ? 0 : i * 0.05,
+                    }}
+                    className="p-4 rounded-xl bg-[#0C0E12] border border-white/[0.08] hover:border-white/[0.16] transition-colors flex items-start gap-2.5 text-sm text-[#B2B6C2] leading-relaxed"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="w-1.5 h-1.5 rounded-full bg-[#FF5526] mt-2 shrink-0"
+                    />
+                    <span>{achievement}</span>
+                  </motion.li>
+                ))}
+              </ul>
+
+              <div className="flex flex-wrap gap-2 mb-6">
+                {exp.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="text-xs font-mono font-medium text-[#B2B6C2] bg-[#161A22] border border-white/[0.08] px-3 py-1 rounded-md"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              <div className="pt-5 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex items-center gap-2 text-xs font-medium text-[#B2B6C2]">
+                  <CheckCircle2 className="w-4 h-4 text-[#FF5526]" aria-hidden="true" />
+                  <span>Verified Internship Completion Certificate</span>
+                </div>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <MagneticWrap strength={0.14}>
+                    <button
+                      type="button"
+                      onClick={() => onPreviewCert(exp.certificate)}
+                      aria-label={`Preview internship certificate for ${exp.company}`}
+                      className="chamber-btn-secondary py-2 px-4 text-xs font-mono min-h-[44px] cursor-pointer"
+                    >
+                      <Eye className="w-4 h-4" aria-hidden="true" />
+                      <span>Preview</span>
+                    </button>
+                  </MagneticWrap>
+                  <MagneticWrap strength={0.14}>
+                    <a
+                      href={exp.certificate.pdfUrl}
+                      download
+                      className="chamber-btn-primary py-2 px-5 text-xs font-mono min-h-[44px]"
+                    >
+                      <Download className="w-4 h-4" aria-hidden="true" />
+                      <span>Download PDF</span>
+                    </a>
+                  </MagneticWrap>
+                </div>
               </div>
             </div>
-          </motion.div>
-        </div>
+          </article>
+        </SpotlightBezel>
       </div>
+    </ScrollDepthStage>
+  );
+}
+
+export default function Experience() {
+  const shouldReduceMotion = useReducedMotion();
+  const [previewCert, setPreviewCert] = useState<CertificateData | null>(null);
+
+  return (
+    <section
+      id="experience"
+      className="bg-[#07080A] optical-grid-dark text-[#F4F2ED] py-20 md:py-24 border-b border-white/[0.08]"
+    >
+      <div className="container-studio">
+        {/* Section Header */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-10">
+          <div className="lg:col-span-7">
+            <Reveal direction="up" distance={14}>
+              <TextScramble
+                text="02 // Industry Experience"
+                className="text-xs font-mono font-semibold text-[#FF5526] tracking-[0.04em] mb-3 inline-block"
+              />
+            </Reveal>
+            <MaskedHeading delay={0.04}>
+              <h2 className="font-headline font-bold text-3xl sm:text-5xl text-[#F4F2ED] tracking-tight">
+                Production{' '}
+                <span className="font-editorial italic font-normal text-[#B2B6C2]">
+                  Track Record
+                </span>
+              </h2>
+            </MaskedHeading>
+          </div>
+          <div className="lg:col-span-5 lg:text-right">
+            <Reveal direction="up" delay={0.08} distance={14}>
+              <p className="text-sm sm:text-base text-[#B2B6C2] max-w-md lg:ml-auto leading-relaxed">
+                Two verified 2025 AI/ML engineering internships shipping vision and data workflows with formal NDA discipline.
+              </p>
+            </Reveal>
+          </div>
+        </div>
+        <SectionRule className="mb-14" />
+
+        {/* Synchronized Timeline (no scroll springs subscribed under reduced motion) */}
+        {shouldReduceMotion ? (
+          <div className="relative max-w-5xl mx-auto">
+            <div aria-hidden="true" className="absolute left-[15px] top-10 bottom-1/3 w-[2px] bg-[#D93814] hidden md:block" />
+            <div className="space-y-10">
+              {EXPERIENCES.map((exp, index) => (
+                <div key={exp.company}>
+                  <ExperienceRow exp={exp} index={index} onPreviewCert={setPreviewCert} />
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <TimelineSectionBody onPreviewCert={setPreviewCert} />
+        )}
+      </div>
+
+      <CertificateModal
+        cert={previewCert}
+        isOpen={previewCert !== null}
+        onClose={() => setPreviewCert(null)}
+      />
     </section>
   );
 }

@@ -1,80 +1,72 @@
-import React, { useEffect, useState } from 'react';
-import { useReducedMotion } from 'motion/react';
-
-const SECTIONS = [
-  { id: 'home', label: 'Hero' },
-  { id: 'jobspark', label: 'JobSpark' },
-  { id: 'face-rec', label: 'Face Rec' },
-  { id: 'edge-ai', label: 'Edge AI' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'about', label: 'About' },
-  { id: 'contact', label: 'Contact' },
-];
+import { motion, useReducedMotion } from 'motion/react';
+import { PORTAL_PAGES, usePortal } from '../context/PortalContext';
 
 export default function SectionNavDots() {
-  const [activeId, setActiveId] = useState('home');
+  const { activeIndex, navigateToPage } = usePortal();
   const shouldReduceMotion = useReducedMotion();
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY + window.innerHeight * 0.35;
-
-      for (let i = SECTIONS.length - 1; i >= 0; i--) {
-        const el = document.getElementById(SECTIONS[i].id);
-        if (el) {
-          const top = el.getBoundingClientRect().top + window.scrollY;
-          if (scrollPosition >= top) {
-            setActiveId(SECTIONS[i].id);
-            break;
-          }
-        }
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const scrollTo = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: shouldReduceMotion ? 'auto' : 'smooth' });
-    }
-  };
+  const progressScaleY = (activeIndex + 1) / PORTAL_PAGES.length;
 
   return (
     <nav
-      aria-label="Section navigation"
-      className="fixed right-3 md:right-5 top-1/2 -translate-y-1/2 z-40 hidden sm:flex flex-col items-center gap-2.5 p-2 rounded-full bg-surface/70 backdrop-blur-md border border-border/60 shadow-xl"
+      aria-label="Chapter telemetry bar"
+      className="chrome-translucent fixed right-3 top-1/2 -translate-y-1/2 z-[48] hidden 2xl:flex items-center gap-1.5 py-2.5 px-1.5 rounded-xl bg-[#0C0E12]/62 border border-white/[0.18] shadow-[inset_0_1px_0_rgba(255,255,255,0.26),0_18px_40px_rgba(0,0,0,0.75)]"
     >
-      {SECTIONS.map((section) => {
-        const isActive = activeId === section.id;
-        return (
-          <button
-            key={section.id}
-            onClick={() => scrollTo(section.id)}
-            aria-label={section.label}
-            aria-current={isActive ? 'location' : undefined}
-            className="group relative flex items-center justify-center p-1 cursor-pointer rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          >
-            {/* Tooltip on hover */}
-            <span className="absolute right-7 px-2.5 py-1 rounded-md bg-surface-raised border border-border/80 text-[10px] font-mono text-text-primary uppercase tracking-wider font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg">
-              {section.label}
-            </span>
+      {/* Vertical Progress Track */}
+      <div
+        aria-hidden="true"
+        className="w-[3px] self-stretch rounded-full bg-white/[0.12] overflow-hidden relative my-1"
+      >
+        {shouldReduceMotion ? (
+          <div className="w-full h-full bg-[#D93814] origin-top" style={{ transform: `scaleY(${progressScaleY})` }} />
+        ) : (
+          <motion.div
+            animate={{ scaleY: progressScaleY }}
+            transition={{ type: 'spring', bounce: 0, duration: 0.35 }}
+            className="w-full h-full bg-[#D93814] origin-top"
+          />
+        )}
+      </div>
 
-            {/* Dot Indicator — no glow shadow on active dot */}
-            <span
-              className={`block rounded-full transition-all duration-300 ${
-                isActive
-                  ? 'w-2 h-5 bg-primary'
-                  : 'w-2 h-2 bg-text-tertiary/40 group-hover:bg-primary/70 group-hover:scale-125'
-              }`}
-            />
-          </button>
-        );
-      })}
+      {/* Clickable Portal Chapter Ticks */}
+      <div className="flex flex-col items-center gap-0.5">
+        {PORTAL_PAGES.map((section, idx) => {
+          const isActive = activeIndex === idx;
+          return (
+            <button
+              key={section.id}
+              type="button"
+              onClick={() => navigateToPage(idx)}
+              aria-label={`Jump to ${section.label}`}
+              aria-current={isActive ? 'location' : undefined}
+              className="group relative flex items-center justify-center w-6 h-6 rounded active:scale-[0.94] transition-transform duration-100 cursor-pointer"
+            >
+              <span className="absolute right-8 px-2.5 py-1 rounded-lg bg-[#0C0E12] border border-white/[0.12] text-xs font-mono text-[#F4F2ED] font-medium whitespace-nowrap opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition-[opacity,transform] duration-150 pointer-events-none shadow-lg">
+                <span className="text-[#FF5526] mr-1.5">{section.code}</span>
+                {section.label}
+              </span>
+
+              {isActive && (
+                <motion.span
+                  layoutId={shouldReduceMotion ? undefined : 'chapterRailIndicator'}
+                  className="absolute inset-0.5 rounded bg-[#161A22] border border-[#D93814]"
+                  transition={{ type: 'spring', bounce: 0, duration: 0.28 }}
+                  aria-hidden="true"
+                />
+              )}
+
+              <span
+                aria-hidden="true"
+                className={`relative z-10 w-2 h-2 rounded-full transition-[transform,background-color] duration-150 ${
+                  isActive
+                    ? 'scale-100 bg-[#FF5526]'
+                    : 'scale-75 bg-[#848A99] group-hover:bg-[#F4F2ED]'
+                }`}
+              />
+            </button>
+          );
+        })}
+      </div>
     </nav>
   );
 }

@@ -1,180 +1,219 @@
-import React, { useRef } from 'react';
-import { motion, useMotionValue, useSpring, useScroll, useTransform, useReducedMotion } from 'motion/react';
-import { Mail, Github, Linkedin, Code2, ArrowUpRight } from 'lucide-react';
-import Reveal from './motion/Reveal';
-import MagneticButton from './MagneticButton';
+import { useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
+import { Mail, Github, Linkedin, Code2, ArrowUpRight, Copy, Check } from 'lucide-react';
+import Reveal, { MaskedHeading } from './motion/Reveal';
+import SpotlightBezel from './motion/SpotlightBezel';
+import Tilt3DCard from './motion/Tilt3DCard';
+import MagneticWrap from './motion/MagneticWrap';
+import { TextScramble } from './motion/TelemetryText';
+
+const SOCIAL_PROFILES = [
+  {
+    href: 'https://github.com/PRAHULREDD',
+    icon: <Github className="w-4 h-4" aria-hidden="true" />,
+    label: 'GitHub',
+    handle: 'PRAHULREDD',
+  },
+  {
+    href: 'https://linkedin.com/in/rahulreddypulicharla',
+    icon: <Linkedin className="w-4 h-4" aria-hidden="true" />,
+    label: 'LinkedIn',
+    handle: 'rahulreddypulicharla',
+  },
+  {
+    href: 'https://leetcode.com/u/PULICHARLARAHUL',
+    icon: <Code2 className="w-4 h-4" aria-hidden="true" />,
+    label: 'LeetCode',
+    handle: 'PULICHARLARAHUL',
+  },
+];
+
+const INQUIRY_TRACKS = [
+  { id: 'swe', label: 'Software & FastAPI Role', subject: 'Software Engineering / FastAPI Opportunity' },
+  { id: 'ml', label: 'Applied ML Role', subject: 'Applied ML Engineering Opportunity' },
+  { id: 'cv', label: 'Edge Vision / R&D', subject: 'Computer Vision & Edge AI Discussion' },
+] as const;
 
 export default function Contact() {
-  const containerRef = useRef<HTMLElement>(null);
+  const [copied, setCopied] = useState(false);
+  const [trackId, setTrackId] = useState<'swe' | 'ml' | 'cv'>('ml');
   const shouldReduceMotion = useReducedMotion();
 
-  // Scroll-driven background intensity
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start end', 'end end'],
-  });
+  const activeTrack = INQUIRY_TRACKS.find((t) => t.id === trackId) ?? INQUIRY_TRACKS[1];
+  const mailtoHref = `mailto:rahulreddyp24@gmail.com?subject=${encodeURIComponent(activeTrack.subject)}`;
 
-  const bgIntensity = useTransform(scrollYProgress, [0, 0.5, 1], [0, 0.5, 1]);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [0.8, 1.2]);
-
-  // Pointer position for ambient glow orb
-  const orbX = useMotionValue(0);
-  const orbY = useMotionValue(0);
-
-  const springOrbX = useSpring(orbX, { stiffness: 50, damping: 25 });
-  const springOrbY = useSpring(orbY, { stiffness: 50, damping: 25 });
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!containerRef.current || shouldReduceMotion) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    orbX.set(e.clientX - rect.left);
-    orbY.set(e.clientY - rect.top);
+  const handleCopyEmail = () => {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText('rahulreddyp24@gmail.com').catch(() => {});
+    }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1600);
   };
 
   return (
     <section
-      ref={containerRef}
-      onMouseMove={handleMouseMove}
-      className="section-padding bg-background relative overflow-hidden"
       id="contact"
+      className="relative bg-[#0C0E12] text-[#F4F2ED] py-20 md:py-24"
     >
-      {/* Scroll-Driven Background Intensity */}
-      <motion.div
-        style={{ opacity: bgIntensity, scale: bgScale }}
-        className="absolute inset-0 pointer-events-none z-0"
-      >
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_50%,rgba(255,95,0,0.07),transparent_70%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_40%_40%_at_60%_60%,rgba(138,143,152,0.05),transparent_70%)]" />
-      </motion.div>
+      <div className="container-studio relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Left */}
+          <div className="lg:col-span-7">
+            <Reveal direction="up" distance={14}>
+              <TextScramble
+                text="07 // Initiate Contact"
+                className="text-xs font-mono font-semibold text-[#FF5526] tracking-[0.04em] mb-4 inline-block"
+              />
+            </Reveal>
 
-      {/* Pointer-Tracking Ambient Orb */}
-      <motion.div
-        className="pointer-events-none absolute -inset-px rounded-full blur-[180px] z-0 hidden md:block"
-        style={{
-          left: springOrbX,
-          top: springOrbY,
-          width: '600px',
-          height: '600px',
-          transform: 'translate(-50%, -50%)',
-          opacity: 0.3,
-          background: 'radial-gradient(circle, rgba(255,95,0,0.12) 0%, rgba(255,255,255,0.04) 40%, transparent 75%)',
-        }}
-      />
+            <MaskedHeading delay={0.04}>
+              <h2 className="font-headline font-bold text-3xl sm:text-5xl lg:text-6xl text-[#F4F2ED] tracking-tight leading-[1.04] mb-5">
+                Let&apos;s build systems{' '}
+                <span className="font-editorial italic font-normal text-[#B2B6C2]">
+                  that ship cleanly.
+                </span>
+              </h2>
+            </MaskedHeading>
 
-      {/* Oversized Background Typography */}
-      <div className="absolute top-12 left-1/2 -translate-x-1/2 pointer-events-none z-0 select-none overflow-hidden opacity-[0.025]">
-        <span className="font-headline text-[16vw] font-black tracking-tighter text-primary whitespace-nowrap">
-          INITIATE CONTACT
-        </span>
-      </div>
+            <Reveal direction="up" delay={0.08} distance={16}>
+              <p className="text-base sm:text-lg text-[#B2B6C2] max-w-xl leading-relaxed mb-6">
+                Open to software engineering, applied ML, and computer vision roles. Based in Chennai, India — open to relocation and remote teams.
+              </p>
+            </Reveal>
 
-      {/* Atmospheric grid */}
-      <div className="absolute inset-0 opacity-10 bg-[linear-gradient(to_right,#FFFFFF08_1px,transparent_1px),linear-gradient(to_bottom,#FFFFFF08_1px,transparent_1px)] bg-[size:36px_36px] pointer-events-none" />
+            {/* Quick Inquiry Intent Bar */}
+            <Reveal direction="up" delay={0.1} distance={14}>
+              <div className="mb-7 space-y-2">
+                <div className="text-xs font-mono text-[#848A99] tracking-[0.02em]">
+                  Select Conversation Focus
+                </div>
+                <div className="flex flex-wrap sm:inline-flex gap-1.5 p-1 rounded-xl bg-[#161A22] border border-white/[0.09]">
+                  {INQUIRY_TRACKS.map((track) => {
+                    const active = track.id === trackId;
+                    return (
+                      <button
+                        key={track.id}
+                        type="button"
+                        onClick={() => setTrackId(track.id)}
+                        aria-pressed={active}
+                        className={`relative px-3.5 py-2.5 sm:py-2 min-h-[44px] sm:min-h-[36px] rounded-lg text-xs font-mono font-semibold active:scale-[0.96] transition-[color,transform] duration-100 cursor-pointer ${
+                          active ? 'text-white' : 'text-[#B2B6C2] hover:text-[#F4F2ED]'
+                        }`}
+                      >
+                        {active && (
+                          <motion.span
+                            layoutId={shouldReduceMotion ? undefined : 'contactTrackPill'}
+                            className="absolute inset-0 rounded-lg bg-[#D93814]"
+                            transition={{ type: 'spring', bounce: 0, duration: 0.28 }}
+                            aria-hidden="true"
+                          />
+                        )}
+                        <span className="relative z-10">{track.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </Reveal>
 
-      <div className="container-custom max-w-4xl text-center relative z-10">
-        {/* Section Header */}
-        <Reveal direction="up" distance={40}>
-          <span className="text-micro font-mono text-primary uppercase tracking-widest bg-primary/10 px-4 py-1.5 rounded-full border border-primary/30 mb-6 inline-block font-bold">
-            INITIATE CONTACT
-          </span>
-        </Reveal>
-
-        <Reveal direction="up" delay={0.1} distance={50}>
-          <h2 className="text-section font-headline text-text-primary mb-6 tracking-tight font-black">
-            Let's Connect &amp; Build
-          </h2>
-        </Reveal>
-
-        <Reveal direction="up" delay={0.2} distance={50}>
-          <p className="text-body-large text-text-secondary mb-14 max-w-2xl mx-auto leading-relaxed">
-            Open to full-time opportunities in ML Engineering, Computer Vision, or AI Development.
-            Based in India — open to relocation and remote work globally.
-          </p>
-        </Reveal>
-
-        {/* Primary Email CTA — Cinematic Magnetic CTA */}
-        <Reveal direction="up" delay={0.3} distance={60}>
-          <div className="mb-16">
-            <MagneticButton intensity={45}>
-              <motion.a
-                href="mailto:rahulreddyp24@gmail.com"
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                className="btn-primary text-base sm:text-lg md:text-xl px-6 sm:px-10 md:px-12 py-4 sm:py-5 rounded-full flex items-center justify-center gap-3 sm:gap-4 shadow-2xl shadow-primary/30 border border-primary/40 group transition-all relative overflow-hidden max-w-full"
-              >
-                {/* Breathing glow pulse */}
-                <motion.div
-                  animate={{ opacity: [0.3, 0.6, 0.3], scale: [1, 1.05, 1] }}
-                  transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-                  className="absolute inset-0 bg-gradient-to-r from-primary/20 via-transparent to-primary/20 rounded-full pointer-events-none"
-                />
-                <Mail className="w-5 h-5 sm:w-7 sm:h-7 group-hover:scale-110 transition-transform relative z-10 shrink-0" />
-                <span className="font-extrabold tracking-tight relative z-10 truncate sm:overflow-visible">rahulreddyp24@gmail.com</span>
-                <motion.div
-                  whileHover={{ x: 3, y: -3 }}
-                  transition={{ type: 'spring', stiffness: 400, damping: 15 }}
-                  className="w-8 h-8 rounded-full bg-background/20 flex items-center justify-center relative z-10"
-                >
-                  <ArrowUpRight className="w-5 h-5 text-[#1C1D20]" />
-                </motion.div>
-              </motion.a>
-            </MagneticButton>
-          </div>
-        </Reveal>
-
-        {/* Social Links */}
-        <Reveal direction="up" delay={0.4} distance={40}>
-          <div className="flex flex-col sm:flex-row gap-5 justify-center items-center">
-            {[
-              { href: 'https://github.com/PRAHULREDD', icon: <Github className="w-5 h-5" />, label: 'GitHub' },
-              { href: 'https://linkedin.com/in/rahulreddypulicharla', icon: <Linkedin className="w-5 h-5" />, label: 'LinkedIn' },
-              { href: 'https://leetcode.com/u/PULICHARLARAHUL', icon: <Code2 className="w-5 h-5" />, label: 'LeetCode' },
-            ].map((link) => (
-              <div key={link.label}>
-                <MagneticButton intensity={30}>
+            <Reveal direction="up" delay={0.12} distance={14}>
+              <div className="flex flex-wrap items-center gap-3">
+                <MagneticWrap strength={0.18}>
                   <a
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-3.5 px-8 py-4 bg-surface/90 border border-border/90 rounded-full hover:border-primary/60 hover:text-primary hover:bg-surface hover:-translate-y-0.5 hover:shadow-lg transition-all text-text-secondary backdrop-blur-xl shadow-xl font-bold text-base group"
+                    href={mailtoHref}
+                    className="chamber-btn-primary rounded-full text-sm sm:text-base pl-6 pr-3 py-2.5 min-h-[52px] group max-w-full"
                   >
-                    {link.icon}
-                    <span>{link.label}</span>
-                    <ArrowUpRight className="w-4 h-4 text-text-tertiary group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                    <Mail className="w-5 h-5 shrink-0" aria-hidden="true" />
+                    <span className="font-mono font-semibold truncate">rahulreddyp24@gmail.com</span>
+                    <span className="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0">
+                      <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                    </span>
                   </a>
-                </MagneticButton>
-              </div>
-            ))}
-          </div>
-        </Reveal>
+                </MagneticWrap>
 
-        {/* ═══ FINAL BRAND MARK — Cinematic Closing ═══ */}
-        <Reveal direction="up" delay={0.5} distance={30}>
-          <div className="mt-20 pt-12 border-t border-border/30">
-            {/* Horizontal signature line */}
-            <div className="flex items-center justify-center gap-4 mb-6">
-              <div className="w-12 h-px bg-gradient-to-r from-transparent to-primary/40" />
-              <span className="w-2 h-2 rounded-full bg-primary/40" />
-              <div className="w-12 h-px bg-gradient-to-l from-transparent to-primary/40" />
-            </div>
-
-            {/* Identity mark */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3, duration: 1.2 }}
-              className="text-center"
-            >
-              <div className="text-2xl font-headline font-black text-text-primary/60 tracking-tight mb-1">
-                P. Rahul Reddy
+                <MagneticWrap strength={0.14}>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className={`chamber-btn-secondary rounded-full py-2.5 px-5 min-h-[52px] cursor-pointer ${
+                      copied ? '!border-[#FF5526]/65 !bg-[#D93814]/15' : ''
+                    }`}
+                    aria-label="Copy email address"
+                  >
+                    <span className="inline-flex items-center gap-2" aria-live="polite">
+                      {copied ? (
+                        <>
+                          <Check className="w-4 h-4 text-[#FF5526]" aria-hidden="true" />
+                          <span>Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-4 h-4 text-[#FF5526]" aria-hidden="true" />
+                          <span>Copy</span>
+                        </>
+                      )}
+                    </span>
+                  </button>
+                </MagneticWrap>
               </div>
-              <div className="text-xs font-mono text-primary/40 tracking-[0.25em] uppercase">
-                Edge AI · Computer Vision · ML Engineering
-              </div>
-            </motion.div>
+            </Reveal>
           </div>
-        </Reveal>
+
+          {/* Right: 3D Spotlight Double-Bezel Directory */}
+          <div className="lg:col-span-5">
+            <Reveal direction="up" delay={0.12} distance={16}>
+              <Tilt3DCard maxDeg={4} glareTone="dark" className="rounded-[1.5rem]">
+                <SpotlightBezel coreClassName="overflow-hidden">
+                  <div className="px-6 py-3.5 bg-[#161A22] border-b border-white/[0.08] flex items-center justify-between text-xs font-mono">
+                    <span className="font-semibold text-[#F4F2ED] tracking-[0.02em]">
+                      Direct Channels
+                    </span>
+                    <span className="text-[#848A99]">Chennai, IN</span>
+                  </div>
+
+                  <div className="divide-y divide-white/[0.08]">
+                    {SOCIAL_PROFILES.map((link, idx) => (
+                      <motion.a
+                        key={link.label}
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        initial={shouldReduceMotion ? false : { opacity: 0.15, y: 14, scale: 0.96 }}
+                        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                        viewport={{ once: true, amount: 'some' }}
+                        transition={{
+                          type: 'spring',
+                          bounce: 0,
+                          duration: 0.4,
+                          delay: shouldReduceMotion ? 0 : idx * 0.06,
+                        }}
+                        className="group px-6 py-4 flex items-center justify-between gap-4 hover:bg-[#161A22] active:scale-[0.99] transition-[background-color,transform] duration-150"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <span className="w-9 h-9 rounded-lg bg-[#0C0E12] border border-white/[0.09] flex items-center justify-center text-[#B2B6C2] group-hover:text-[#FF5526] group-hover:border-[#FF5526]/40 transition-colors shrink-0">
+                            {link.icon}
+                          </span>
+                          <div className="min-w-0">
+                            <div className="font-headline font-bold text-base text-[#F4F2ED] group-hover:text-[#FF5526] transition-colors">
+                              {link.label}
+                            </div>
+                            <div className="text-xs font-mono text-[#848A99] truncate">
+                              {link.handle}
+                            </div>
+                          </div>
+                        </div>
+                        <ArrowUpRight
+                          className="w-4 h-4 text-[#848A99] group-hover:text-[#FF5526] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0"
+                          aria-hidden="true"
+                        />
+                      </motion.a>
+                    ))}
+                  </div>
+                </SpotlightBezel>
+              </Tilt3DCard>
+            </Reveal>
+          </div>
+        </div>
       </div>
     </section>
   );

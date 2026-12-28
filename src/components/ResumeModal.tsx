@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { useEffect, useRef } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { X, Download, ExternalLink } from 'lucide-react';
 
 interface ResumeModalProps {
@@ -8,19 +8,58 @@ interface ResumeModalProps {
 }
 
 export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
+  const modalRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const onCloseRef = useRef(onClose);
+  const shouldReduceMotion = useReducedMotion();
+
   useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        onCloseRef.current();
+        return;
+      }
+      if (e.key === 'Tab' && modalRef.current) {
+        const focusables = (
+          Array.from(
+            modalRef.current.querySelectorAll(
+              'button:not([disabled]), [href], iframe, [tabindex="0"]',
+            ),
+          ) as HTMLElement[]
+        ).filter((el) => el.offsetParent !== null);
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          last?.focus();
+          e.preventDefault();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          first?.focus();
+          e.preventDefault();
+        }
+      }
     };
-    if (isOpen) {
-      window.addEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = 'hidden';
-    }
+
+    window.addEventListener('keydown', handleKeyDown);
+    const focusTimer = window.setTimeout(() => closeRef.current?.focus(), 60);
+
     return () => {
+      window.clearTimeout(focusTimer);
       window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = '';
+      document.body.style.overflow = prevOverflow;
+      previousFocusRef.current?.focus({ preventScroll: true });
     };
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   return (
     <AnimatePresence>
@@ -31,69 +70,74 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
           aria-label="Resume PDF Preview"
           className="fixed inset-0 z-[200] flex items-center justify-center p-4 md:p-10 pointer-events-auto"
         >
-          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={
+              shouldReduceMotion ? { duration: 0.14 } : { type: 'spring', bounce: 0, duration: 0.24 }
+            }
             onClick={onClose}
-            className="absolute inset-0 bg-background/90 backdrop-blur-sm cursor-pointer"
+            className="chrome-translucent absolute inset-0 bg-[#07080A]/90 backdrop-blur-md cursor-pointer"
           />
-          
+
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            ref={modalRef}
+            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 20, transition: { duration: 0.15 } }}
-            transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="absolute inset-4 md:inset-10 max-w-5xl mx-auto bg-surface/95 backdrop-blur-2xl border border-border/80 shadow-[0_0_60px_rgba(0,0,0,0.60)] flex flex-col rounded-2xl overflow-hidden mt-20 md:mt-10"
+            exit={
+              shouldReduceMotion
+                ? { opacity: 0 }
+                : { opacity: 0, scale: 0.96, y: 12 }
+            }
+            transition={
+              shouldReduceMotion ? { duration: 0.14 } : { type: 'spring', bounce: 0, duration: 0.3 }
+            }
+            className="relative w-full max-w-5xl h-[85vh] bg-[#101319] border border-white/[0.14] shadow-2xl flex flex-col rounded-2xl overflow-hidden z-10"
           >
-            {/* Elegant Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-border/50 bg-surface-raised/60">
-              <div className="flex items-center gap-4">
-                <div className="flex gap-2">
-                  <div className="w-3 h-3 rounded-full bg-[#FF5F56]" />
-                  <div className="w-3 h-3 rounded-full bg-[#FFBD2E]" />
-                  <div className="w-3 h-3 rounded-full bg-[#27C93F]" />
-                </div>
-                <h3 className="text-text-primary font-headline font-bold tracking-wider text-sm">P_RAHUL_REDDY_RESUME.PDF</h3>
-              </div>
-              <div className="flex items-center gap-2 md:gap-4">
+            {/* Header */}
+            <div className="flex items-center justify-between gap-2 px-4 sm:px-6 py-4 border-b border-white/[0.08] bg-[#161A22]">
+              <h2 className="text-[#F4F2ED] font-mono font-semibold text-xs sm:text-sm truncate min-w-0">
+                P_RAHUL_REDDY_RESUME.PDF
+              </h2>
+              <div className="flex items-center gap-2 shrink-0">
                 <a
                   href={`${import.meta.env.BASE_URL}Rahul_Reddy_Resume_Fresher.pdf`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hidden md:flex items-center gap-2 px-4 py-2 border border-border/80 text-text-secondary hover:border-primary hover:text-primary transition-all rounded-md font-bold text-xs uppercase tracking-widest"
+                  className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 min-h-[40px] border border-white/[0.14] text-[#B2B6C2] hover:border-[#FF5526] hover:text-[#F4F2ED] active:scale-[0.96] transition-[border-color,color,transform] duration-100 rounded-lg font-mono font-semibold text-xs"
                 >
-                  <ExternalLink className="w-4 h-4" />
-                  Open
+                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Open</span>
                 </a>
                 <a
                   href={`${import.meta.env.BASE_URL}Rahul_Reddy_Resume_Fresher.pdf`}
                   download="Rahul_Reddy_Resume_Fresher.pdf"
-                  className="flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary hover:bg-primary hover:text-[#1A1B1E] transition-all rounded-md font-bold text-xs uppercase tracking-widest"
+                  className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 min-h-[40px] bg-[#D93814] hover:bg-[#E2411D] text-white active:scale-[0.96] transition-[background-color,transform] duration-100 rounded-lg font-mono font-semibold text-xs"
                 >
-                  <Download className="w-4 h-4" />
-                  Download
+                  <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span className="hidden sm:inline">Download</span>
+                  <span className="sm:hidden">PDF</span>
                 </a>
                 <button
+                  ref={closeRef}
+                  type="button"
                   onClick={onClose}
-                  className="p-2 text-text-secondary hover:text-text-primary hover:bg-surface-raised rounded-full transition-all"
-                  aria-label="Close modal"
+                  className="p-2 min-w-[40px] min-h-[40px] flex items-center justify-center text-[#B2B6C2] hover:text-[#F4F2ED] hover:bg-white/[0.08] active:scale-[0.94] rounded-lg transition-[background-color,color,transform] duration-100 cursor-pointer"
+                  aria-label="Close resume preview"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
             </div>
-            
-            {/* PDF Viewer */}
-            <div className="flex-1 w-full bg-background/60 overflow-hidden relative p-4 md:p-8 flex justify-center">
-              <div className="w-full h-full max-w-4xl bg-surface-raised rounded-lg overflow-hidden border border-border/80 shadow-2xl relative">
-                <iframe 
-                  src={`${import.meta.env.BASE_URL}Rahul_Reddy_Resume_Fresher.pdf#toolbar=0`} 
-                  className="absolute inset-0 w-full h-full border-none"
-                  title="Resume PDF Viewer"
-                />
-              </div>
+
+            {/* PDF Content */}
+            <div className="flex-1 bg-[#07080A] w-full h-full relative">
+              <iframe
+                src={`${import.meta.env.BASE_URL}Rahul_Reddy_Resume_Fresher.pdf#view=FitH`}
+                className="w-full h-full border-0"
+                title="Rahul Reddy Resume PDF"
+              />
             </div>
           </motion.div>
         </div>

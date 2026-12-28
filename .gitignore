@@ -5,12 +5,19 @@ node_modules/
 build/
 dist/
 
+# Tool & Bundler Caches
+.vite/
+*.tsbuildinfo
+.eslintcache
+
 # Test and Audit Artifacts
 coverage/
 playwright-audit/
 playwright-report/
 test-results/
+unslop/
 *.cjs
+*.tmp
 
 # Media & Large Demonstration Files
 demo.mp4

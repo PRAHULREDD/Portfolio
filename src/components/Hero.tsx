@@ -1,369 +1,483 @@
-import React, { useRef } from 'react';
-import { motion, useMotionValue, useSpring, useTransform, useScroll, useReducedMotion, useMotionTemplate } from 'motion/react';
-import { ExternalLink, Github, Linkedin, Mail, FileText, ChevronDown } from 'lucide-react';
-import TextReveal from './motion/TextReveal';
-import Reveal from './motion/Reveal';
-import MagneticButton from './MagneticButton';
-import SpotlightCard from './motion/SpotlightCard';
+import React, { useEffect, useState } from 'react';
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react';
+import { ArrowDown, ArrowRight, ArrowUpRight, FileText, Github, Linkedin, Mail } from 'lucide-react';
+import HeroSpatialScene from './three/HeroSpatialScene';
+import MagneticWrap from './motion/MagneticWrap';
+import SpotlightBezel from './motion/SpotlightBezel';
+import { CountUp, TextScramble } from './motion/TelemetryText';
+import { usePortal } from '../context/PortalContext';
+
+interface BenchmarkSpec {
+  index: string;
+  metric: string;
+  countVal?: number;
+  countDecimals?: number;
+  countSuffix?: string;
+  fillPercent: number;
+  title: string;
+  detail: string;
+  targetId: string;
+}
+
+const BENCHMARKS: BenchmarkSpec[] = [
+  {
+    index: '01',
+    metric: '98.7%',
+    countVal: 98.7,
+    countDecimals: 1,
+    countSuffix: '%',
+    fillPercent: 98.7,
+    title: 'JobSpark AI Fraud Engine',
+    detail: 'SMOTE 50:50 · Linear SVM · <12ms',
+    targetId: 'jobspark',
+  },
+  {
+    index: '02',
+    metric: 'RPi 5',
+    fillPercent: 88,
+    title: 'Edge Computer Vision Rig',
+    detail: 'Raspberry Pi · Face Detection · Quantized CV',
+    targetId: 'edge-ai',
+  },
+  {
+    index: '03',
+    metric: '5-Stage',
+    fillPercent: 100,
+    title: 'SCOS Civic Ops Platform',
+    detail: 'FastAPI · Async SQLAlchemy · WebSockets',
+    targetId: 'scos',
+  },
+  {
+    index: '04',
+    metric: '2 Roles',
+    fillPercent: 100,
+    title: 'Industry ML & Vision',
+    detail: 'Pipra (NDA) · RealMeds · 2025 Internships',
+    targetId: 'experience',
+  },
+];
+
+const STACK_TICKER = [
+  'Python',
+  'FastAPI',
+  'Three.js WebGL',
+  'Scikit-learn',
+  'PyTorch',
+  'OpenCV',
+  'SQLAlchemy 2 Async',
+  'WebSockets',
+  'Raspberry Pi 5',
+  'ONNX Runtime',
+  'Docker',
+  'TypeScript',
+];
 
 export default function Hero({ onOpenResume }: { onOpenResume: () => void }) {
-  const containerRef = useRef<HTMLElement>(null);
   const shouldReduceMotion = useReducedMotion();
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : true,
+  );
 
-  // Scroll progress for cinematic compression
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start start', 'end start'],
-  });
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const sync = () => setIsDesktop(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
-  const heroScale = useTransform(scrollYProgress, [0, 1], [1, 0.92]);
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
-  const heroY = useTransform(scrollYProgress, [0, 1], [0, -80]);
-  const heroBlur = useTransform(scrollYProgress, [0.35, 0.85], [0, 8]);
-  const heroBlurStr = useMotionTemplate`blur(${heroBlur}px)`;
+  const enableStory = !shouldReduceMotion && isDesktop;
+  const ptrX = useMotionValue(0);
+  const ptrY = useMotionValue(0);
+  const smoothPtrX = useSpring(ptrX, { stiffness: 120, damping: 24, mass: 0.4 });
+  const smoothPtrY = useSpring(ptrY, { stiffness: 120, damping: 24, mass: 0.4 });
+  const line1ParallaxX = useTransform(smoothPtrX, (v) => (enableStory ? v * -14 : 0));
+  const line2ParallaxX = useTransform(smoothPtrX, (v) => (enableStory ? v * 18 : 0));
+  const headlineParallaxY = useTransform(smoothPtrY, (v) => (enableStory ? v * -6 : 0));
 
-  // Grid scroll parallax
-  const gridY = useTransform(scrollYProgress, [0, 1], [0, -40]);
-  const gridOpacity = useTransform(scrollYProgress, [0, 0.5], [0.15, 0.05]);
+  useEffect(() => {
+    if (!enableStory) {
+      ptrX.set(0);
+      ptrY.set(0);
+      return;
+    }
+    const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') return;
+      const nx = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+      const ny = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+      ptrX.set(nx);
+      ptrY.set(ny);
+    };
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    return () => window.removeEventListener('pointermove', onPointerMove);
+  }, [enableStory, ptrX, ptrY]);
 
-  // Ambient lighting
-  const orbScale = useTransform(scrollYProgress, [0, 1], [1, 1.4]);
-  const orbOpacity = useTransform(scrollYProgress, [0, 0.5], [0.15, 0]);
+  const { navigateToSection, stepPage } = usePortal();
 
-  // Subtle interactive parallax
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const springX = useSpring(mouseX, { stiffness: 50, damping: 22 });
-  const springY = useSpring(mouseY, { stiffness: 50, damping: 22 });
-
-  const bg1X = useTransform(springX, [-0.5, 0.5], [-4, 4]);
-  const bg1Y = useTransform(springY, [-0.5, 0.5], [-4, 4]);
-  const contentX = useTransform(springX, [-0.5, 0.5], [-6, 6]);
-  const metricX = useTransform(springX, [-0.5, 0.5], [-10, 10]);
-  const metricY = useTransform(springY, [-0.5, 0.5], [-10, 10]);
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!containerRef.current || shouldReduceMotion) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    mouseX.set(x);
-    mouseY.set(y);
+  const scrollToTarget = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
+    e.preventDefault();
+    navigateToSection(targetId);
   };
 
   return (
     <section
-      ref={containerRef}
-      onMouseMove={handleMouseMove}
-      className="relative min-h-screen flex items-center justify-center section-padding pt-32 pb-24 overflow-hidden bg-background"
       id="home"
+      className="relative bg-[#07080A] text-[#F4F2ED] border-b border-white/[0.08]"
     >
-      {/* ═══ Background Atmosphere ═══ */}
-      <motion.div style={{ x: bg1X, y: bg1Y }} className="absolute inset-0 pointer-events-none z-0">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-20%,rgba(255,95,0,0.07),transparent_70%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_80%_80%,rgba(138,143,152,0.05),transparent_70%)]" />
-      </motion.div>
+      {/* ═══ Floating Full-Page Sticky 3D Raspberry Pi 5 Stage (Never clips across #home -> #overview-bento) ═══ */}
+      <div className="sticky top-0 h-[100svh] w-full overflow-hidden z-0 -mb-[100svh] pointer-events-auto">
+        <HeroSpatialScene />
 
-      {/* ═══ Technical Grid ═══ */}
-      <motion.div
-        style={{ translateY: gridY, opacity: gridOpacity }}
-        className="absolute inset-0 pointer-events-none z-[1]"
-      >
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#FFFFFF08_1px,transparent_1px),linear-gradient(to_bottom,#FFFFFF08_1px,transparent_1px)] bg-[size:48px_48px]" />
-      </motion.div>
+        {/* Non-blocking Portal Focal Origin Anchor centered over floating RPi 5 core */}
+        <div
+          data-portal-disc="true"
+          aria-hidden="true"
+          className="pointer-events-none hidden lg:block absolute right-[24%] top-[47%] w-16 h-16 -translate-x-1/2 -translate-y-1/2 rounded-full"
+        />
 
-      {/* Ambient Orbs */}
-      <motion.div
-        style={{ scale: orbScale, opacity: orbOpacity }}
-        className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-primary/10 rounded-full blur-[140px] pointer-events-none z-0"
-      />
-      <motion.div
-        style={{ scale: orbScale, opacity: orbOpacity }}
-        className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-secondary/10 rounded-full blur-[120px] pointer-events-none z-0"
-      />
-
-      {/* ═══ PLANE 4: Main Content (Scroll Compression) ═══ */}
-      <motion.div
-        style={{
-          scale: heroScale,
-          opacity: heroOpacity,
-          y: heroY,
-          filter: shouldReduceMotion ? undefined : heroBlurStr,
-          x: contentX,
-        }}
-        className="container-custom max-w-5xl mx-auto text-center relative z-10"
-      >
-        {/* Stage 0.05s — Technical Launch Telemetry Bar */}
-        <motion.div
-          initial={{ opacity: 0, y: 20, scale: 0.95 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ delay: 0.05, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-8"
+        {/* Subtle Editorial Watermark Texture behind 3D Silicon */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute inset-x-0 bottom-16 lg:bottom-20 z-0 flex justify-center overflow-hidden opacity-[0.035]"
         >
-          <div className="inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-2 px-6 py-2.5 rounded-full border border-primary/40 bg-surface/90 backdrop-blur-xl shadow-2xl shadow-primary/10 hover:border-primary transition-all">
-            <div className="flex items-center gap-2">
-              {/* Status dot — solid indicator, no looping ping */}
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary" />
-              </span>
-              <span className="text-micro font-mono text-primary font-bold tracking-widest">
-                SYSTEM: DEPLOYMENT READY
-              </span>
-            </div>
-            <span className="text-border hidden sm:inline">|</span>
-            <span className="text-micro font-mono text-text-secondary font-semibold">
-              EDGE AI &amp; VISION ARCHITECT
-            </span>
-            <span className="text-border hidden sm:inline">|</span>
-            <span className="text-micro font-mono text-text-tertiary">
-              RELOCATION AVAILABLE · CHENNAI, IN
-            </span>
-          </div>
-        </motion.div>
-
-        {/* Stage 0.30s — Name */}
-        <div className="mb-3">
-          <div className="text-micro font-mono text-primary/70 tracking-[0.25em] uppercase mb-2">
-            ENGINEERING PORTFOLIO // 2025–2026
-          </div>
-          <TextReveal
-            text="P. Rahul Reddy"
-            el="h1"
-            className="text-hero font-headline text-text-primary tracking-tight font-bold justify-center drop-shadow-[0_4px_30px_rgba(0,0,0,0.8)]"
-            mode="character"
-            delay={0.25}
-            stagger={0.03}
-          />
+          <span className="font-headline font-bold text-[22vw] leading-none tracking-[-0.05em] text-[#F4F2ED] whitespace-nowrap">
+            RPi 5 // BCM2712
+          </span>
         </div>
 
-        {/* Stage 0.45s — Role & Technical Domain Signature */}
-        <motion.div
-          initial={{ opacity: 0, y: 40, scale: 0.9, filter: 'blur(12px)' }}
-          animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-          transition={{ delay: 0.45, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-6 space-y-3"
-        >
-          {/* Solid orange — no gradient wash */}
-          <p className="text-subsection font-headline text-primary font-bold tracking-tight">
-            AI / ML &amp; Computer Vision Engineer
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-micro font-mono text-text-tertiary">
-            <span className="px-2.5 py-1 rounded-md bg-surface-raised border border-border/80 text-text-secondary">
-              HAILO-8L NPU (13 TOPS)
-            </span>
-            <span className="px-2.5 py-1 rounded-md bg-surface-raised border border-border/80 text-text-secondary">
-              YOLOv8 + FACENET
-            </span>
-            <span className="px-2.5 py-1 rounded-md bg-surface-raised border border-border/80 text-text-secondary">
-              INT8 QUANTIZATION
-            </span>
-            <span className="px-2.5 py-1 rounded-md bg-surface-raised border border-border/80 text-text-secondary">
-              FASTAPI ML SERVING
-            </span>
-          </div>
-        </motion.div>
+        {/* Directional Legibility Scrim */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[1]"
+          style={{
+            background:
+              'linear-gradient(90deg, rgba(7, 8, 10, 0.90) 0%, rgba(7, 8, 10, 0.52) 44%, rgba(7, 8, 10, 0.06) 100%)',
+          }}
+        />
+      </div>
 
-        {/* Stage 0.60s — Value Proposition */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <p className="text-body-large text-text-secondary max-w-3xl mx-auto mb-12 leading-relaxed font-normal">
-            Deploying production machine learning &amp; real-time computer vision on resource-constrained hardware.
-            Specialized in <span className="text-text-primary font-semibold">SCRFD + FaceNet</span>,{' '}
-            <span className="text-text-primary font-semibold">YOLOv8 INT8</span>, and{' '}
-            <span className="text-primary font-bold">Hailo-8L NPU acceleration</span> under 5W power.
-          </p>
-        </motion.div>
+      {/* ═══ Opening Hero Viewport Floating Over 3D RPi 5 Backdrop ═══ */}
+      <div className="relative z-10 min-h-[100svh] w-full flex flex-col justify-between pointer-events-none">
+        {/* Main Calm Negative-Space Hero Typography */}
+        <div className="container-studio relative flex-1 min-h-0 flex flex-col justify-center pt-28 pb-8 sm:pt-32 sm:pb-10 lg:pt-24 lg:pb-6 pointer-events-none">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            {/* Left Hero Narrative Typography Column */}
+            <div className="lg:col-span-7 relative">
+              <div>
+                  <motion.div
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 14, scale: 0.97 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    transition={{ delay: 0.02, type: 'spring', bounce: 0, duration: 0.36 }}
+                    className="chrome-translucent pointer-events-auto inline-flex items-center gap-2 sm:gap-2.5 px-3 sm:px-3.5 py-1.5 rounded-full bg-[#101319]/62 border border-white/[0.18] shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] mb-5 sm:mb-7 max-w-full"
+                  >
+                    <span className="inline-flex rounded-full h-1.5 w-1.5 bg-[#FF5526] shrink-0" aria-hidden="true" />
+                    <TextScramble
+                      text="Applied AI/ML & Systems Engineer"
+                      className="font-mono text-xs font-medium tracking-[0.02em] text-[#F4F2ED]/95 whitespace-nowrap"
+                    />
+                  </motion.div>
 
-        {/* ═══ PLANE 5: Telemetry Console Deck (4 Core Technical Anchors) ═══ */}
-        <motion.div style={{ x: metricX, y: metricY }}>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-14 max-w-5xl mx-auto">
-            {[
-              {
-                value: '98.7%',
-                label: 'Fraud Detection Accuracy',
-                sub: 'SVM · SMOTE · F1 0.978',
-                target: 'projects',
-                delay: 0.7,
-              },
-              {
-                value: '93%',
-                label: 'Face Recognition @ 6M',
-                sub: 'SCRFD + FaceNet ONNX',
-                target: 'projects',
-                delay: 0.76,
-              },
-              {
-                value: '13 TOPS',
-                label: 'Hailo-8L NPU Accel',
-                sub: 'INT8 Quantized · RPi5',
-                target: 'projects',
-                delay: 0.82,
-              },
-              {
-                value: '6 Mo',
-                label: 'Production ML Shipped',
-                sub: 'Pipra & RealMeds Intern',
-                target: 'experience',
-                delay: 0.88,
-              },
-            ].map((metric) => (
-              <motion.div
-                key={metric.value}
-                initial={{ opacity: 0, y: 35, scale: 0.9, rotateX: -12 }}
-                animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
-                transition={{ delay: metric.delay, duration: 0.6, type: 'spring', damping: 18 }}
-                style={{ perspective: '600px' }}
-                whileHover={{ y: -2 }}
-                onClick={() => {
-                  const element = document.getElementById(metric.target);
-                  if (element) {
-                    const topPos = element.getBoundingClientRect().top + window.scrollY - 80;
-                    window.scrollTo({ top: topPos, behavior: 'smooth' });
-                  }
-                }}
-                className="cursor-pointer"
-              >
-                <SpotlightCard className="!p-5 text-center border-primary/30 hover:border-primary shadow-xl h-full flex flex-col justify-between group">
-                  {/* Metric value — no drop-shadow glow, scale on hover preserved */}
-                  <div className="text-4xl md:text-5xl font-bold text-primary font-headline mb-1.5 tracking-tighter group-hover:scale-105 transition-transform">
-                    {metric.value}
-                  </div>
-                  <div>
-                    <div className="text-caption text-text-primary font-bold tracking-wider mb-1">
-                      {metric.label}
-                    </div>
-                    <div className="text-[10px] font-mono text-text-tertiary group-hover:text-primary transition-colors">
-                      {metric.sub}
-                    </div>
-                  </div>
-                </SpotlightCard>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
+                  {/* Monumental Hero Display Headline */}
+                  <h1 className="font-headline font-bold tracking-[-0.04em] leading-[0.94] text-[2.75rem] sm:text-[4.25rem] xl:text-[5.15rem] text-[#F4F2ED] mb-5 sm:mb-7">
+                    <motion.span
+                      style={{ x: line1ParallaxX, y: headlineParallaxY }}
+                      className="block overflow-hidden pb-1"
+                    >
+                      <motion.span
+                        initial={shouldReduceMotion ? false : { y: '112%', rotate: 3.5, opacity: 0 }}
+                        animate={{ y: '0%', rotate: 0, opacity: 1 }}
+                        transition={{ delay: 0.04, duration: 0.54, ease: [0.22, 1, 0.36, 1] }}
+                        className="inline-block origin-bottom-left"
+                      >
+                        Intelligence
+                      </motion.span>{' '}
+                      <motion.span
+                        initial={shouldReduceMotion ? false : { y: '112%', rotate: 3.5, opacity: 0 }}
+                        animate={{ y: '0%', rotate: 0, opacity: 1 }}
+                        transition={{ delay: 0.09, duration: 0.54, ease: [0.22, 1, 0.36, 1] }}
+                        className="inline-block origin-bottom-left font-editorial italic font-normal text-[#B2B6C2]"
+                      >
+                        at the
+                      </motion.span>
+                    </motion.span>
+                    <motion.span
+                      style={{ x: line2ParallaxX, y: headlineParallaxY }}
+                      className="block overflow-hidden pb-1"
+                    >
+                      <motion.span
+                        initial={shouldReduceMotion ? false : { y: '112%', rotate: 3.5, opacity: 0 }}
+                        animate={{ y: '0%', rotate: 0, opacity: 1 }}
+                        transition={{ delay: 0.14, duration: 0.56, ease: [0.22, 1, 0.36, 1] }}
+                        className="inline-block origin-bottom-left text-[#F4F2ED]"
+                      >
+                        physical
+                      </motion.span>{' '}
+                      <motion.span
+                        initial={shouldReduceMotion ? false : { y: '112%', rotate: 3.5, opacity: 0 }}
+                        animate={{ y: '0%', rotate: 0, opacity: 1 }}
+                        transition={{ delay: 0.19, duration: 0.56, ease: [0.22, 1, 0.36, 1] }}
+                        className="inline-block origin-bottom-left text-[#F4F2ED]"
+                      >
+                        edge<span className="text-[#FF5526]">.</span>
+                      </motion.span>
+                    </motion.span>
+                  </h1>
 
-        {/* Stage 0.95s — CTAs */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.95, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <div className="flex flex-col sm:flex-row gap-5 justify-center items-center mb-14">
-            <MagneticButton intensity={35}>
-              <button
-                onClick={(e) => {
-                  e.preventDefault();
-                  const element = document.getElementById('projects');
-                  if (element) {
-                    const topPos = element.getBoundingClientRect().top + window.scrollY - 80;
-                    window.scrollTo({ top: topPos, behavior: 'smooth' });
-                  }
-                }}
-                className="btn-primary flex items-center justify-center gap-2.5 text-base font-bold px-9 py-4 rounded-full shadow-xl shadow-primary/25 hover:shadow-primary/40 group"
-              >
-                <span>View Projects</span>
-                <div className="w-7 h-7 rounded-full bg-background/20 flex items-center justify-center group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">
-                  <ExternalLink className="w-4 h-4 text-[#1C1D20]" />
+                  <motion.p
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.21, duration: 0.44, ease: [0.22, 1, 0.36, 1] }}
+                    className="text-sm sm:text-lg text-[#B2B6C2] leading-relaxed max-w-xl mb-6 sm:mb-8"
+                  >
+                    <strong className="text-[#F4F2ED] font-semibold">P. Rahul Reddy</strong> — engineering verified ML pipelines, asynchronous FastAPI operational platforms, and real-time computer vision on Raspberry Pi hardware.
+                  </motion.p>
+
+                  {/* Primary & Secondary Magnetic Pill Actions */}
+                  <motion.div
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 14, scale: 0.97 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    transition={{ delay: 0.25, type: 'spring', bounce: 0, duration: 0.38 }}
+                    className="pointer-events-auto flex flex-wrap items-center gap-3 sm:gap-4 mb-6 sm:mb-8"
+                  >
+                    <MagneticWrap strength={0.2}>
+                      <a
+                        href="#projects"
+                        onClick={(e) => scrollToTarget(e, 'projects')}
+                        className="chamber-btn-primary group pl-6 pr-2.5 py-2.5"
+                      >
+                        <span>Explore Shipped Systems</span>
+                        <span className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                        </span>
+                      </a>
+                    </MagneticWrap>
+
+                    <MagneticWrap strength={0.16}>
+                      <button
+                        type="button"
+                        onClick={onOpenResume}
+                        className="chamber-btn-secondary group pl-5 pr-2.5 py-2.5 cursor-pointer"
+                      >
+                        <FileText className="w-4 h-4 text-[#FF5526]" aria-hidden="true" />
+                        <span>Resume PDF</span>
+                        <span className="w-8 h-8 rounded-full bg-white/[0.08] border border-white/10 flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                          <ArrowUpRight className="w-3.5 h-3.5 text-[#F4F2ED]" aria-hidden="true" />
+                        </span>
+                      </button>
+                    </MagneticWrap>
+                  </motion.div>
+
+                  {/* Direct Channel Links + Academic Anchor */}
+                  <motion.div
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.28, duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                    className="pointer-events-auto flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono text-[#848A99]"
+                  >
+                    <a
+                      href="https://github.com/PRAHULREDD"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 py-1.5 min-h-[44px] text-[#B2B6C2] hover:text-[#FF5526] active:scale-[0.96] transition-[color,transform] duration-100 font-medium"
+                      aria-label="GitHub Profile"
+                    >
+                      <Github className="w-4 h-4" aria-hidden="true" />
+                      <span>GitHub</span>
+                    </a>
+                    <a
+                      href="https://linkedin.com/in/rahulreddypulicharla"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 py-1.5 min-h-[44px] text-[#B2B6C2] hover:text-[#FF5526] active:scale-[0.96] transition-[color,transform] duration-100 font-medium"
+                      aria-label="LinkedIn Profile"
+                    >
+                      <Linkedin className="w-4 h-4" aria-hidden="true" />
+                      <span>LinkedIn</span>
+                    </a>
+                    <a
+                      href="mailto:rahulreddyp24@gmail.com"
+                      className="inline-flex items-center gap-1.5 py-1.5 min-h-[44px] text-[#B2B6C2] hover:text-[#FF5526] active:scale-[0.96] transition-[color,transform] duration-100 font-medium"
+                      aria-label="Email Contact"
+                    >
+                      <Mail className="w-4 h-4" aria-hidden="true" />
+                      <span>Email</span>
+                    </a>
+                    <span className="hidden sm:inline text-white/20" aria-hidden="true">|</span>
+                    <span className="text-[#B2B6C2]">Chennai, IN · B.Tech AI &amp; DS (8.5 CGPA)</span>
+                  </motion.div>
                 </div>
-              </button>
-            </MagneticButton>
+              </div>
+          </div>
+        </div>
 
-            <MagneticButton intensity={35}>
-              <button
-                onClick={(e) => {
-                  e.preventDefault();
-                  onOpenResume();
-                }}
-                className="btn-secondary flex items-center justify-center gap-2.5 text-base font-bold px-9 py-4 rounded-full backdrop-blur-md group"
+        {/* Clean Portal Entry & Overview Rail */}
+        <div className="chrome-translucent relative z-10 shrink-0 border-t border-white/[0.12] bg-[#07080A]/62 h-12 flex items-center pointer-events-auto">
+          <div className="container-studio flex items-center justify-between gap-4 text-xs font-mono text-[#B2B6C2]">
+            <span className="lg:hidden">Interactive 3D RPi 5 · Drag to orbit</span>
+            <span className="hidden lg:inline">Interactive 3D RPi 5 · Drag or use arrow keys to orbit</span>
+
+            <button
+              type="button"
+              onClick={() => stepPage(1)}
+              aria-label="Enter Systems portal"
+              title="Portal to Systems (or scroll past metrics)"
+              className="inline-flex items-center gap-2 text-[#F4F2ED] hover:text-[#FF5526] active:scale-[0.94] transition-[color,transform] duration-150 cursor-pointer"
+            >
+              <span
+                aria-hidden="true"
+                className="w-[18px] h-[28px] rounded-full border-[1.5px] border-current flex justify-center pt-1.5"
               >
-                <span>View Resume</span>
-                <div className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                  <FileText className="w-4 h-4 text-primary" />
+                <span className="w-[2px] h-[5px] rounded-full bg-[#FF5526] animate-mouse-wheel" />
+              </span>
+              <span className="text-xs font-mono font-medium">Enter Portal</span>
+            </button>
+
+            <a
+              href="#overview-bento"
+              onClick={(e) => scrollToTarget(e, 'overview-bento')}
+              className="inline-flex items-center gap-1.5 text-[#F4F2ED] hover:text-[#FF5526] active:scale-[0.96] transition-[color,transform] duration-100 font-medium"
+            >
+              <span>Metrics &amp; Systems</span>
+              <ArrowDown className="w-3.5 h-3.5 text-[#FF5526]" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+  {/* ═══ Asymmetric Weighted Frosted Bento Showcase Grid (floating over live 3D stage) ═══ */}
+  <div id="overview-bento" className="relative z-10 border-t border-white/[0.08] bg-gradient-to-b from-[#07080A]/35 via-[#07080A]/75 to-[#07080A]/92 py-14 sm:py-16 pointer-events-none">
+    <div className="container-studio pointer-events-auto">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+        {/* Bento Lead Tile (01 JobSpark AI — Wider Focal Metric Card) */}
+        <motion.a
+          href={`#${BENCHMARKS[0].targetId}`}
+          onClick={(e) => scrollToTarget(e, BENCHMARKS[0].targetId)}
+          initial={shouldReduceMotion ? false : { opacity: 0.15, y: 26, scale: 0.94 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 'some' }}
+          whileHover={shouldReduceMotion ? undefined : { y: -3 }}
+          whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
+          transition={{ type: 'spring', bounce: 0, duration: 0.45 }}
+          className="md:col-span-6 lg:col-span-5 block group"
+        >
+          <SpotlightBezel className="h-full" coreClassName="h-full p-6 sm:p-7 flex flex-col justify-between gap-6">
+            <div className="flex items-center justify-between text-xs font-mono text-[#B2B6C2]">
+              <span className="inline-flex items-center gap-2 text-[#FF5526] font-semibold">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#FF5526]" aria-hidden="true" />
+                <span>{BENCHMARKS[0].index} // Lead Benchmark</span>
+              </span>
+              <span className="px-2.5 py-1 rounded-md bg-[#161A22] border border-white/[0.1] text-[#F4F2ED]">
+                17,880 Rows
+              </span>
+            </div>
+            <div>
+              <div className="font-headline font-bold text-4xl sm:text-5xl text-[#F4F2ED] group-hover:text-[#FF5526] transition-colors metric-nums tracking-tight">
+                <CountUp
+                  end={BENCHMARKS[0].countVal ?? 98.7}
+                  decimals={BENCHMARKS[0].countDecimals ?? 1}
+                  suffix={BENCHMARKS[0].countSuffix ?? '%'}
+                />
+              </div>
+              <div className="text-lg font-headline font-bold text-[#F4F2ED] mt-2">
+                {BENCHMARKS[0].title}
+              </div>
+              <div className="text-xs font-mono text-[#B2B6C2] mt-1">
+                {BENCHMARKS[0].detail}
+              </div>
+            </div>
+            <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between text-xs font-mono text-[#848A99]">
+              <span>4.84% Fraud Minority · Train-Fold SMOTE</span>
+              <ArrowUpRight className="w-4 h-4 text-[#FF5526] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+            </div>
+          </SpotlightBezel>
+        </motion.a>
+
+        {/* Bento Hardware Tile (02 RPi 5 Edge Computer Vision Rig) */}
+        <motion.a
+          href={`#${BENCHMARKS[1].targetId}`}
+          onClick={(e) => scrollToTarget(e, BENCHMARKS[1].targetId)}
+          initial={shouldReduceMotion ? false : { opacity: 0.15, y: 26, scale: 0.94 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 'some' }}
+          whileHover={shouldReduceMotion ? undefined : { y: -3 }}
+          whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
+          transition={{ type: 'spring', bounce: 0, duration: 0.45, delay: shouldReduceMotion ? 0 : 0.06 }}
+          className="md:col-span-6 lg:col-span-4 block group"
+        >
+          <SpotlightBezel className="h-full" coreClassName="h-full p-6 sm:p-7 flex flex-col justify-between gap-6 bg-[#0C0E12]">
+            <div className="flex items-center justify-between text-xs font-mono text-[#B2B6C2]">
+              <span className="inline-flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#FF5526]" aria-hidden="true" />
+                <span>{BENCHMARKS[1].index} // Embedded Hardware</span>
+              </span>
+              <ArrowUpRight className="w-4 h-4 text-[#848A99] group-hover:text-[#FF5526] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+            </div>
+            <div>
+              <div className="font-headline font-bold text-3xl sm:text-4xl text-[#F4F2ED] group-hover:text-[#FF5526] transition-colors tracking-tight">
+                {BENCHMARKS[1].metric}
+              </div>
+              <div className="text-base font-headline font-bold text-[#F4F2ED] mt-2">
+                {BENCHMARKS[1].title}
+              </div>
+              <div className="text-xs font-mono text-[#B2B6C2] mt-1">
+                {BENCHMARKS[1].detail}
+              </div>
+            </div>
+            <div className="pt-4 border-t border-white/[0.08] flex flex-wrap gap-2 text-xs font-mono">
+              <span className="px-2.5 py-1 rounded-md bg-[#161A22] border border-white/[0.09] text-[#F4F2ED]">INT8 ONNX</span>
+              <span className="px-2.5 py-1 rounded-md bg-[#161A22] border border-white/[0.09] text-[#B2B6C2]">CSI-2 Vision</span>
+            </div>
+          </SpotlightBezel>
+        </motion.a>
+
+        {/* Bento Stacked Right Column (03 SCOS + 04 Industry Roles) */}
+        <div className="md:col-span-12 lg:col-span-3 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-4">
+          {BENCHMARKS.slice(2).map((item, bIdx) => (
+            <motion.a
+              key={item.targetId}
+              href={`#${item.targetId}`}
+              onClick={(e) => scrollToTarget(e, item.targetId)}
+              initial={shouldReduceMotion ? false : { opacity: 0.15, y: 22, scale: 0.94 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 'some' }}
+              whileHover={shouldReduceMotion ? undefined : { y: -2 }}
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
+              transition={{ type: 'spring', bounce: 0, duration: 0.42, delay: shouldReduceMotion ? 0 : 0.12 + bIdx * 0.06 }}
+              className="group block rounded-2xl p-5 bg-[#101319] border border-white/[0.12] hover:border-[#FF5526]/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] flex flex-col justify-between gap-2 transition-colors"
+            >
+              <div className="flex items-center justify-between text-xs font-mono text-[#848A99]">
+                <span>{item.index}</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#848A99] group-hover:text-[#FF5526] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+              </div>
+              <div>
+                <div className="font-headline font-bold text-2xl text-[#F4F2ED] group-hover:text-[#FF5526] transition-colors tracking-tight">
+                  {item.metric}
                 </div>
-              </button>
-            </MagneticButton>
-          </div>
-        </motion.div>
+                <div className="text-sm font-semibold text-[#F4F2ED] mt-0.5">
+                  {item.title}
+                </div>
+                <div className="text-xs font-mono text-[#B2B6C2] mt-0.5 leading-relaxed">
+                  {item.detail}
+                </div>
+              </div>
+            </motion.a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
 
-        {/* Stage 1.0s — Social Links */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.05, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <div className="flex gap-6 justify-center items-center">
-            <MagneticButton intensity={45}>
-              <a
-                href="https://github.com/PRAHULREDD"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3.5 rounded-2xl bg-surface/80 border border-border text-text-secondary hover:text-primary hover:border-primary transition-all flex items-center justify-center shadow-lg"
-                aria-label="GitHub Profile"
-              >
-                <Github className="w-5 h-5" />
-              </a>
-            </MagneticButton>
-
-            <MagneticButton intensity={45}>
-              <a
-                href="https://linkedin.com/in/rahulreddypulicharla"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3.5 rounded-2xl bg-surface/80 border border-border text-text-secondary hover:text-primary hover:border-primary transition-all flex items-center justify-center shadow-lg"
-                aria-label="LinkedIn Profile"
-              >
-                <Linkedin className="w-5 h-5" />
-              </a>
-            </MagneticButton>
-
-            <MagneticButton intensity={45}>
-              <a
-                href="https://mail.google.com/mail/?view=cm&fs=1&to=rahulreddyp24@gmail.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3.5 rounded-2xl bg-surface/80 border border-border text-text-secondary hover:text-primary hover:border-primary transition-all flex items-center justify-center shadow-lg"
-                aria-label="Email Contact"
-              >
-                <Mail className="w-5 h-5" />
-              </a>
-            </MagneticButton>
-          </div>
-        </motion.div>
-
-        {/* Scroll Indicator — static cue, no looping bounce */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2, duration: 0.5 }}
-          className="mt-16 inline-block"
-        >
-          <a
-            href="#projects"
-            onClick={(e) => {
-              e.preventDefault();
-              const element = document.getElementById('projects');
-              if (element) {
-                const topPos = element.getBoundingClientRect().top + window.scrollY - 80;
-                window.scrollTo({ top: topPos, behavior: 'smooth' });
-              }
-            }}
-            className="text-text-tertiary hover:text-primary transition-colors p-2 flex flex-col items-center gap-1.5 group"
-            aria-label="Scroll to Projects"
-          >
-            <span className="text-micro font-mono tracking-widest text-text-tertiary group-hover:text-primary font-bold">
-              EXPLORE WORK
-            </span>
-            <ChevronDown className="w-5 h-5 text-primary" />
-          </a>
-        </motion.div>
-      </motion.div>
-
-      {/* ═══ Seamless Atmosphere Bridge into Projects ═══ */}
-      <div className="absolute bottom-0 inset-x-0 h-32 bg-gradient-to-b from-transparent via-background/60 to-background pointer-events-none z-[2]" />
-      <div className="absolute -bottom-16 left-1/2 -translate-x-1/2 w-[600px] h-[120px] bg-primary/10 rounded-full blur-[100px] pointer-events-none z-0" />
-    </section>
+  {/* Clean Static Engineering Stack Strip (fixed single-line height prevents font-load CLS) */}
+  <div className="border-t border-white/[0.08] bg-[#0C0E12] h-11 flex items-center overflow-hidden">
+    <div className="container-studio flex items-center justify-between gap-x-5 text-xs font-mono text-[#B2B6C2] whitespace-nowrap overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      {STACK_TICKER.map((tech) => (
+        <span key={tech} className="inline-flex items-center gap-2 shrink-0">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#FF5526]" aria-hidden="true" />
+          <span>{tech}</span>
+        </span>
+      ))}
+    </div>
+  </div>
+</section>
   );
 }

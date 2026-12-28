@@ -1,296 +1,386 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { Code, Database, Brain, Eye, Cpu, Server, Link2 } from 'lucide-react';
-import Reveal from './motion/Reveal';
-import SpotlightCard from './motion/SpotlightCard';
+import React, { useMemo, useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
+import { Code, Database, Brain, Eye, Cpu, Server, Link2, ArrowUpRight } from 'lucide-react';
+import Reveal, { MaskedHeading, SectionRule } from './motion/Reveal';
+import SpotlightBezel from './motion/SpotlightBezel';
+import Tilt3DCard from './motion/Tilt3DCard';
+import { TextScramble } from './motion/TelemetryText';
+import { usePortal } from '../context/PortalContext';
 
-// Skill-to-project relationship map (only factual connections)
-const skillProjectMap: Record<string, string[]> = {
-  'Python': ['JobSpark AI', 'Face Recognition', 'Edge AI'],
-  'YOLO (v8/v11)': ['Edge AI'],
-  'FaceNet': ['Face Recognition'],
-  'SCRFD': ['Face Recognition'],
-  'OpenCV': ['Face Recognition', 'Edge AI'],
-  'Hailo-8L NPU': ['Edge AI'],
-  'Raspberry Pi 5': ['Edge AI'],
-  'ONNX Runtime': ['Edge AI', 'Face Recognition'],
-  'FastAPI': ['JobSpark AI'],
-  'Scikit-learn': ['JobSpark AI'],
-  'SVM': ['JobSpark AI'],
-  'PyTorch': ['Edge AI'],
-  'WebSockets': ['Face Recognition'],
+// Complete factual skill-to-deployed-system/credential trace across all 27 capabilities
+const SKILL_PROJECT_MAP: Record<string, { label: string; href: string }[]> = {
+  Python: [
+    { label: 'JobSpark AI', href: '#jobspark' },
+    { label: 'SCOS Platform', href: '#scos' },
+    { label: 'Edge Vision', href: '#edge-ai' },
+    { label: 'Movie RecSys', href: '#recsys' },
+  ],
+  TypeScript: [{ label: 'SCOS Platform', href: '#scos' }],
+  JavaScript: [
+    { label: 'JobSpark AI', href: '#jobspark' },
+    { label: 'SCOS Platform', href: '#scos' },
+  ],
+  SQL: [
+    { label: 'SCOS Platform', href: '#scos' },
+    { label: 'Oracle SQL Cert', href: '#education' },
+  ],
+  Java: [{ label: 'B.Tech Core CS', href: '#education' }],
+  'Scikit-learn': [
+    { label: 'JobSpark AI', href: '#jobspark' },
+    { label: 'Movie RecSys', href: '#recsys' },
+  ],
+  SVM: [{ label: 'JobSpark AI', href: '#jobspark' }],
+  'TF-IDF / BoW': [
+    { label: 'JobSpark AI', href: '#jobspark' },
+    { label: 'Movie RecSys', href: '#recsys' },
+  ],
+  SMOTE: [{ label: 'JobSpark AI', href: '#jobspark' }],
+  'Pandas / NumPy': [
+    { label: 'JobSpark AI', href: '#jobspark' },
+    { label: 'Movie RecSys', href: '#recsys' },
+    { label: 'RealMeds CV', href: '#experience' },
+  ],
+  PyTorch: [{ label: 'Edge Vision', href: '#edge-ai' }],
+  CNN: [{ label: 'Edge Vision', href: '#edge-ai' }],
+  TensorFlow: [{ label: 'Edge Vision', href: '#edge-ai' }],
+  Keras: [{ label: 'Edge Vision', href: '#edge-ai' }],
+  OpenCV: [
+    { label: 'Edge Vision', href: '#edge-ai' },
+    { label: 'RealMeds CV', href: '#experience' },
+  ],
+  'Face Detection': [{ label: 'Edge Vision', href: '#edge-ai' }],
+  'Object Detection': [{ label: 'RealMeds CV', href: '#experience' }],
+  MediaPipe: [{ label: 'Edge Vision', href: '#edge-ai' }],
+  'Raspberry Pi 5': [{ label: 'Edge Vision', href: '#edge-ai' }],
+  'ONNX Runtime': [
+    { label: 'Edge Vision', href: '#edge-ai' },
+    { label: 'Pipra NDA', href: '#experience' },
+  ],
+  Quantization: [{ label: 'Edge Vision', href: '#edge-ai' }],
+  'Linux Embedded': [
+    { label: 'Edge Vision', href: '#edge-ai' },
+    { label: 'NPTEL IoT', href: '#education' },
+  ],
+  FastAPI: [
+    { label: 'JobSpark AI', href: '#jobspark' },
+    { label: 'SCOS Platform', href: '#scos' },
+  ],
+  'SQLAlchemy 2': [{ label: 'SCOS Platform', href: '#scos' }],
+  WebSockets: [{ label: 'SCOS Platform', href: '#scos' }],
+  'Ionic Capacitor': [{ label: 'SCOS Platform', href: '#scos' }],
+  'Git / Docker': [
+    { label: 'JobSpark AI', href: '#jobspark' },
+    { label: 'SCOS Platform', href: '#scos' },
+  ],
 };
 
+interface SkillItem {
+  name: string;
+  level: 'expert' | 'proficient' | 'familiar';
+}
+
+interface SkillCategory {
+  category: string;
+  index: string;
+  icon: React.ReactNode;
+  skills: SkillItem[];
+}
+
+const SKILL_CATEGORIES: SkillCategory[] = [
+  {
+    index: '01',
+    category: 'Languages & Web',
+    icon: <Code className="w-4 h-4" aria-hidden="true" />,
+    skills: [
+      { name: 'Python', level: 'expert' },
+      { name: 'TypeScript', level: 'proficient' },
+      { name: 'JavaScript', level: 'proficient' },
+      { name: 'SQL', level: 'proficient' },
+      { name: 'Java', level: 'familiar' },
+    ],
+  },
+  {
+    index: '02',
+    category: 'Classical ML & NLP',
+    icon: <Database className="w-4 h-4" aria-hidden="true" />,
+    skills: [
+      { name: 'Scikit-learn', level: 'expert' },
+      { name: 'SVM', level: 'expert' },
+      { name: 'TF-IDF / BoW', level: 'expert' },
+      { name: 'SMOTE', level: 'proficient' },
+      { name: 'Pandas / NumPy', level: 'expert' },
+    ],
+  },
+  {
+    index: '03',
+    category: 'Deep Learning',
+    icon: <Brain className="w-4 h-4" aria-hidden="true" />,
+    skills: [
+      { name: 'PyTorch', level: 'expert' },
+      { name: 'CNN', level: 'proficient' },
+      { name: 'TensorFlow', level: 'proficient' },
+      { name: 'Keras', level: 'familiar' },
+    ],
+  },
+  {
+    index: '04',
+    category: 'Computer Vision',
+    icon: <Eye className="w-4 h-4" aria-hidden="true" />,
+    skills: [
+      { name: 'OpenCV', level: 'expert' },
+      { name: 'Face Detection', level: 'expert' },
+      { name: 'Object Detection', level: 'proficient' },
+      { name: 'MediaPipe', level: 'familiar' },
+    ],
+  },
+  {
+    index: '05',
+    category: 'Edge AI & Hardware',
+    icon: <Cpu className="w-4 h-4" aria-hidden="true" />,
+    skills: [
+      { name: 'Raspberry Pi 5', level: 'expert' },
+      { name: 'ONNX Runtime', level: 'proficient' },
+      { name: 'Quantization', level: 'proficient' },
+      { name: 'Linux Embedded', level: 'proficient' },
+    ],
+  },
+  {
+    index: '06',
+    category: 'Backend & Mobile Ops',
+    icon: <Server className="w-4 h-4" aria-hidden="true" />,
+    skills: [
+      { name: 'FastAPI', level: 'expert' },
+      { name: 'SQLAlchemy 2', level: 'proficient' },
+      { name: 'WebSockets', level: 'proficient' },
+      { name: 'Ionic Capacitor', level: 'proficient' },
+      { name: 'Git / Docker', level: 'proficient' },
+    ],
+  },
+];
+
+function getChipClasses(
+  level: SkillItem['level'],
+  isHighlighted: boolean,
+  isDirect: boolean,
+  isRelated: boolean,
+) {
+  if (!isHighlighted) {
+    return 'bg-[#0C0E12] border-white/[0.06] text-[#848A99] opacity-55';
+  }
+  if (isDirect) {
+    return 'bg-[#D93814] border-[#FF5526] text-white font-semibold shadow-[0_6px_14px_-6px_rgba(0,0,0,0.85)]';
+  }
+  if (isRelated) {
+    return 'bg-[#161A22] border-[#FF5526]/55 text-[#F4F2ED] font-semibold';
+  }
+  switch (level) {
+    case 'expert':
+      return 'bg-[#161A22] border-white/[0.14] text-[#F4F2ED] font-semibold hover:border-white/[0.28]';
+    case 'proficient':
+      return 'bg-[#0C0E12] border-white/[0.1] text-[#B2B6C2] font-medium hover:border-white/[0.24] hover:text-[#F4F2ED]';
+    case 'familiar':
+      return 'bg-[#07080A] border-white/[0.08] text-[#848A99] font-normal hover:border-white/[0.2] hover:text-[#B2B6C2]';
+  }
+}
+
+const BENTO_SPAN_BY_INDEX = [
+  'lg:col-span-4',
+  'lg:col-span-5',
+  'lg:col-span-3',
+  'lg:col-span-4',
+  'lg:col-span-3',
+  'lg:col-span-5',
+] as const;
+
+const SkillDomainCard = React.memo(function SkillDomainCard({
+  category,
+  catIdx,
+  activeLevelFilter,
+  selectedSkill,
+  relatedHrefs,
+  onSelectSkill,
+}: {
+  category: SkillCategory;
+  catIdx: number;
+  activeLevelFilter: 'expert' | 'proficient' | 'familiar' | null;
+  selectedSkill: string | null;
+  relatedHrefs: Set<string>;
+  shouldReduceMotion: boolean;
+  onSelectSkill: (name: string) => void;
+}) {
+  const spanClass = BENTO_SPAN_BY_INDEX[catIdx % BENTO_SPAN_BY_INDEX.length];
+  return (
+    <Reveal direction="up" delay={catIdx * 0.03} distance={14} className={`md:col-span-1 ${spanClass} h-full`}>
+      <Tilt3DCard maxDeg={4} glareTone="dark" className="h-full rounded-[1.5rem]">
+        <SpotlightBezel className="h-full" coreClassName="h-full p-6 flex flex-col justify-between gap-6">
+          <div>
+            <div className="flex items-center justify-between pb-4 mb-5 border-b border-white/[0.08]">
+              <div className="flex items-center gap-3">
+                <span className="w-9 h-9 rounded-lg bg-[#161A22] border border-white/[0.1] flex items-center justify-center text-[#FF5526]">
+                  {category.icon}
+                </span>
+                <h3 className="font-headline font-bold text-lg text-[#F4F2ED]">
+                  {category.category}
+                </h3>
+              </div>
+              <span className="font-mono text-xs text-[#848A99]">{category.index}</span>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {category.skills.map((skill) => {
+                const isHighlighted = activeLevelFilter === null || activeLevelFilter === skill.level;
+                const isDirect = selectedSkill === skill.name;
+                const isRelated =
+                  !isDirect &&
+                  relatedHrefs.size > 0 &&
+                  (SKILL_PROJECT_MAP[skill.name] || []).some((p) => relatedHrefs.has(p.href));
+
+                return (
+                  <button
+                    key={skill.name}
+                    type="button"
+                    aria-pressed={isDirect}
+                    onClick={() => onSelectSkill(skill.name)}
+                    className={`px-3.5 py-2 min-h-[36px] rounded-lg border text-xs font-mono active:scale-[0.96] cursor-pointer transition-[background-color,border-color,color,opacity,transform] duration-100 ${getChipClasses(
+                      skill.level,
+                      isHighlighted,
+                      isDirect,
+                      isRelated,
+                    )}`}
+                  >
+                    {skill.name}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="pt-3 border-t border-white/[0.08] flex justify-between text-xs font-mono text-[#848A99]">
+            <span>Core Stack Coverage</span>
+            <span className="text-[#F4F2ED] font-semibold metric-nums">
+              {category.skills.filter((s) => s.level !== 'familiar').length} / {category.skills.length} Shipped
+            </span>
+          </div>
+        </SpotlightBezel>
+      </Tilt3DCard>
+    </Reveal>
+  );
+});
+
 export default function Skills() {
-  const [hoveredCategory, setHoveredCategory] = useState<string | null>(null);
-  const [activeLevelFilter, setActiveLevelFilter] = useState<string | null>(null);
-  const [hoveredSkill, setHoveredSkill] = useState<string | null>(null);
+  const { navigateToSection } = usePortal();
+  const [activeLevelFilter, setActiveLevelFilter] = useState<'expert' | 'proficient' | 'familiar' | null>(null);
+  const [selectedSkill, setSelectedSkill] = useState<string>('Python');
+  const shouldReduceMotion = useReducedMotion() ?? false;
 
-  const skillCategories = [
-    {
-      category: 'Languages & Tools',
-      icon: <Code className="w-5 h-5" />,
-      skills: [
-        { name: 'Python', level: 'expert' },
-        { name: 'TypeScript', level: 'proficient' },
-        { name: 'JavaScript', level: 'proficient' },
-        { name: 'SQL', level: 'proficient' },
-        { name: 'Java', level: 'proficient' },
-      ],
-    },
-    {
-      category: 'Machine Learning',
-      icon: <Database className="w-5 h-5" />,
-      skills: [
-        { name: 'Scikit-learn', level: 'expert' },
-        { name: 'SVM', level: 'expert' },
-        { name: 'TF-IDF', level: 'proficient' },
-        { name: 'SMOTE', level: 'proficient' },
-      ],
-    },
-    {
-      category: 'Deep Learning',
-      icon: <Brain className="w-5 h-5" />,
-      skills: [
-        { name: 'PyTorch', level: 'expert' },
-        { name: 'TensorFlow', level: 'proficient' },
-        { name: 'Keras', level: 'proficient' },
-        { name: 'CNN', level: 'expert' },
-      ],
-    },
-    {
-      category: 'Computer Vision',
-      icon: <Eye className="w-5 h-5" />,
-      skills: [
-        { name: 'OpenCV', level: 'expert' },
-        { name: 'YOLO (v8/v11)', level: 'expert' },
-        { name: 'FaceNet', level: 'expert' },
-        { name: 'SCRFD', level: 'expert' },
-        { name: 'MediaPipe', level: 'proficient' },
-      ],
-    },
-    {
-      category: 'Edge AI & Deployment',
-      icon: <Cpu className="w-5 h-5" />,
-      skills: [
-        { name: 'Raspberry Pi 5', level: 'expert' },
-        { name: 'Hailo-8L NPU', level: 'expert' },
-        { name: 'ONNX Runtime', level: 'expert' },
-        { name: 'Model Quantization', level: 'proficient' },
-        { name: 'TensorRT', level: 'familiar' },
-      ],
-    },
-    {
-      category: 'Backend & Infrastructure',
-      icon: <Server className="w-5 h-5" />,
-      skills: [
-        { name: 'FastAPI', level: 'expert' },
-        { name: 'Docker', level: 'proficient' },
-        { name: 'Git / GitHub', level: 'expert' },
-        { name: 'Linux', level: 'proficient' },
-        { name: 'WebSockets', level: 'proficient' },
-      ],
-    },
-  ];
-
-  const getSkillClass = (level: string) => {
-    switch (level) {
-      case 'expert':
-        return 'bg-primary text-[#1C1D20] font-bold';
-      case 'proficient':
-        return 'bg-surface-raised border border-primary/50 text-[#FF7A2E] hover:bg-primary/15 font-semibold';
-      case 'familiar':
-        return 'bg-surface-raised border border-border text-text-secondary hover:text-text-primary';
-      default:
-        return 'bg-surface-raised text-text-secondary';
-    }
-  };
-
-  // Check if a skill is related to the currently hovered skill
-  const isRelatedSkill = (skillName: string): boolean => {
-    if (!hoveredSkill) return false;
-    const hoveredProjects = skillProjectMap[hoveredSkill] || [];
-    const skillProjects = skillProjectMap[skillName] || [];
-    return hoveredProjects.some((p) => skillProjects.includes(p));
-  };
-
-  const hoveredSkillProjects = hoveredSkill ? (skillProjectMap[hoveredSkill] || []) : [];
+  const activeProjects = SKILL_PROJECT_MAP[selectedSkill] || [];
+  const relatedHrefs = useMemo(() => new Set(activeProjects.map((p) => p.href)), [activeProjects]);
 
   return (
-    <section className="section-padding bg-surface/20 relative overflow-hidden" id="skills">
-      {/* Section Watermark */}
-      <div className="absolute top-12 left-1/2 -translate-x-1/2 pointer-events-none z-0 select-none overflow-hidden opacity-[0.025]">
-        <span className="font-headline text-[16vw] font-bold tracking-tighter text-primary whitespace-nowrap">
-          SKILLS &amp; ARCHITECTURE
-        </span>
-      </div>
+    <section
+      id="skills"
+      className="bg-[#0C0E12] text-[#F4F2ED] py-20 md:py-24 border-b border-white/[0.08]"
+    >
+      <div className="container-studio">
+        {/* Header & Sliding Filter Pill Bar */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-10">
+          <div className="lg:col-span-6">
+            <Reveal direction="up" distance={14}>
+              <TextScramble
+                text="03 // Technical Stack & Tooling"
+                className="text-xs font-mono font-semibold text-[#FF5526] tracking-[0.04em] mb-3 inline-block"
+              />
+            </Reveal>
+            <MaskedHeading delay={0.04}>
+              <h2 className="font-headline font-bold text-3xl sm:text-5xl text-[#F4F2ED] tracking-tight">
+                Core{' '}
+                <span className="font-editorial italic font-normal text-[#B2B6C2]">
+                  Capabilities
+                </span>
+              </h2>
+            </MaskedHeading>
+          </div>
 
-      <div className="container-custom relative z-10">
-        {/* Section Header */}
-        <div className="mb-16 text-center">
-          <Reveal direction="up" distance={20}>
-            <span className="text-micro font-mono text-primary uppercase tracking-widest bg-primary/10 px-4 py-1.5 rounded-full border border-primary/30 mb-4 inline-block font-bold">
-              TECHNICAL ARCHITECTURE &amp; TOOLING
-            </span>
-          </Reveal>
-
-          <Reveal direction="up" delay={0.05} distance={24}>
-            <h2 className="text-section font-headline text-text-primary mb-3 tracking-tight font-bold">
-              Core Competencies
-            </h2>
-          </Reveal>
-
-          <Reveal direction="up" delay={0.1} distance={20}>
-            <div className="flex items-center justify-center gap-3 text-micro font-mono text-text-tertiary mb-6">
-              <span>6 STACK DOMAINS</span>
-              <span>•</span>
-              <span className="text-primary font-bold">13 TOPS NPU TARGET</span>
-              <span>•</span>
-              <span>PRODUCTION VALIDATED</span>
+          <div className="lg:col-span-6 flex lg:justify-end">
+            <div className="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-[#101319] border border-white/[0.09]">
+              {[
+                { id: null, label: 'All (27)' },
+                { id: 'expert' as const, label: 'Core Stack' },
+                { id: 'proficient' as const, label: 'Project Stack' },
+                { id: 'familiar' as const, label: 'Exploring' },
+              ].map((filter) => {
+                const active = activeLevelFilter === filter.id;
+                return (
+                  <button
+                    key={filter.label}
+                    type="button"
+                    onClick={() => setActiveLevelFilter(filter.id)}
+                    aria-pressed={active}
+                    className={`relative px-4 py-2 min-h-[40px] rounded-lg text-xs font-mono font-semibold active:scale-[0.96] transition-[color,transform] duration-100 cursor-pointer ${
+                      active ? 'text-white' : 'text-[#B2B6C2] hover:text-[#F4F2ED]'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId={shouldReduceMotion ? undefined : 'skillFilterPill'}
+                        className="absolute inset-0 rounded-lg bg-[#D93814]"
+                        transition={{ type: 'spring', bounce: 0, duration: 0.28 }}
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span className="relative z-10">{filter.label}</span>
+                  </button>
+                );
+              })}
             </div>
-          </Reveal>
+          </div>
+        </div>
+        <SectionRule className="mb-10" />
 
-          <Reveal direction="up" delay={0.15} distance={24}>
-            <p className="text-body-large text-text-secondary max-w-2xl mx-auto mb-8">
-              Production expertise across edge neural processors, computer vision pipelines, and scalable ML services
-            </p>
-          </Reveal>
-
-          {/* Level Filter Pills */}
-          <Reveal direction="up" delay={0.2} distance={20}>
-            <div className="inline-flex flex-wrap items-center justify-center gap-3 p-2 bg-surface/90 border border-border/90 rounded-2xl backdrop-blur-xl shadow-md">
-              <button
-                onClick={() => setActiveLevelFilter(null)}
-                className={`px-4 py-2.5 min-h-[44px] inline-flex items-center justify-center rounded-xl text-xs font-bold transition-colors duration-200 active:scale-95 ${
-                  activeLevelFilter === null
-                    ? 'bg-primary text-[#1C1D20]'
-                    : 'text-text-secondary hover:text-text-primary hover:bg-surface-raised'
-                }`}
+        {/* Interactive Skill -> Project Relationship Bar */}
+        <div
+          aria-live="polite"
+          className="mb-8 px-5 py-3.5 rounded-xl bg-[#101319] border border-white/[0.09] flex flex-wrap items-center justify-between gap-3"
+        >
+          <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono">
+            <Link2 className="w-4 h-4 text-[#FF5526] shrink-0" aria-hidden="true" />
+            <span className="text-[#848A99]">System trace:</span>
+            <span className="font-semibold text-[#F4F2ED]">{selectedSkill}</span>
+            <span className="text-[#848A99]" aria-hidden="true">→</span>
+            {activeProjects.map((proj) => (
+              <a
+                key={proj.label}
+                href={proj.href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateToSection(proj.href);
+                }}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-md bg-[#161A22] border border-white/[0.1] hover:border-[#FF5526] active:scale-[0.96] text-[#FF5526] font-semibold transition-[border-color,transform] duration-100"
               >
-                All Skills
-              </button>
-              <button
-                onClick={() => setActiveLevelFilter(activeLevelFilter === 'expert' ? null : 'expert')}
-                className={`flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-bold transition-colors duration-200 ${
-                  activeLevelFilter === 'expert'
-                    ? 'bg-primary text-[#1C1D20]'
-                    : 'text-text-secondary hover:text-primary hover:bg-surface-raised'
-                }`}
-              >
-                <span className="w-2.5 h-2.5 rounded-full bg-primary" />
-                <span>Expert (Production)</span>
-              </button>
-              <button
-                onClick={() => setActiveLevelFilter(activeLevelFilter === 'proficient' ? null : 'proficient')}
-                className={`flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-bold transition-all duration-200 ${
-                  activeLevelFilter === 'proficient'
-                    ? 'bg-primary/25 text-[#FF7A2E] border border-primary'
-                    : 'text-text-secondary hover:text-[#FF7A2E] hover:bg-surface-raised'
-                }`}
-              >
-                <span className="w-2.5 h-2.5 rounded-full border-2 border-primary" />
-                <span>Proficient (Project)</span>
-              </button>
-              <button
-                onClick={() => setActiveLevelFilter(activeLevelFilter === 'familiar' ? null : 'familiar')}
-                className={`flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-bold transition-all duration-200 ${
-                  activeLevelFilter === 'familiar'
-                    ? 'bg-surface-raised text-text-primary border border-border'
-                    : 'text-text-secondary hover:text-text-primary hover:bg-surface-raised'
-                }`}
-              >
-                <span className="w-2.5 h-2.5 rounded-full bg-text-tertiary" />
-                <span>Familiar</span>
-              </button>
-            </div>
-          </Reveal>
+                <span>{proj.label}</span>
+                <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+              </a>
+            ))}
+          </div>
+          <span className="text-xs font-mono text-[#848A99]">
+            6 Domains · Click any chip to trace
+          </span>
         </div>
 
-        {/* Hovered Skill → Project Connection Indicator */}
-        <AnimatePresence>
-          {hoveredSkill && hoveredSkillProjects.length > 0 && (
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              className="mb-6 flex items-center justify-center gap-3 text-xs font-mono text-[#FF7A2E]"
-            >
-              <Link2 className="w-3.5 h-3.5" />
-              <span className="font-bold">{hoveredSkill}</span>
-              <span className="text-[#C5C8CE]">→</span>
-              {hoveredSkillProjects.map((p) => (
-                <span key={p} className="px-2.5 py-1 bg-primary/10 border border-primary/30 rounded-lg text-[#FF7A2E] font-semibold">
-                  {p}
-                </span>
-              ))}
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* Skills Category Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {skillCategories.map((category, idx) => {
-            const isCategoryHovered = hoveredCategory === category.category;
-            const isAnyHovered = hoveredCategory !== null;
-
-            return (
-              <Reveal key={category.category} direction="up" delay={idx * 0.05} distance={28}>
-                <SpotlightCard
-                  onMouseEnter={() => setHoveredCategory(category.category)}
-                  onMouseLeave={() => setHoveredCategory(null)}
-                  className={`h-full transition-all duration-300 ${
-                    isAnyHovered && !isCategoryHovered ? 'bg-background/85 border-border/50 scale-[0.985]' : 'scale-100'
-                  }`}
-                >
-                  {/* Category Header */}
-                  <div className="flex items-center justify-between mb-6 pb-4 border-b border-border/80">
-                    <div className="flex items-center gap-3">
-                      <div className={`p-3 rounded-xl border transition-colors duration-300 ${
-                        isCategoryHovered
-                          ? 'bg-primary text-[#1C1D20] border-primary'
-                          : 'bg-primary/15 text-primary border-primary/30'
-                      }`}>
-                        {category.icon}
-                      </div>
-                      <h3 className="font-headline font-bold text-xl text-text-primary">
-                        {category.category}
-                      </h3>
-                    </div>
-                  </div>
-
-                  {/* Skills Pills */}
-                  <div className="flex flex-wrap gap-2.5">
-                    {category.skills.map((skill) => {
-                      const isHighlighted = activeLevelFilter === null || activeLevelFilter === skill.level;
-                      const isRelated = isRelatedSkill(skill.name);
-                      const isHoveredDirectly = hoveredSkill === skill.name;
-
-                      return (
-                        <motion.span
-                          key={skill.name}
-                          onMouseEnter={() => setHoveredSkill(skill.name)}
-                          onMouseLeave={() => setHoveredSkill(null)}
-                          whileHover={{ scale: 1.04, y: -1 }}
-                          transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-                          className={`inline-flex items-center justify-center ${getSkillClass(skill.level)} px-4 py-2 rounded-xl text-xs transition-colors duration-200 cursor-default ${
-                            !isHighlighted ? 'opacity-75 grayscale' : 'opacity-100'
-                          } ${
-                            isHoveredDirectly
-                              ? 'ring-2 ring-primary ring-offset-2 ring-offset-background'
-                              : isRelated && hoveredSkill
-                                ? 'ring-1 ring-primary/60'
-                                : ''
-                          }`}
-                        >
-                          {skill.name}
-                        </motion.span>
-                      );
-                    })}
-                  </div>
-                </SpotlightCard>
-              </Reveal>
-            );
-          })}
+        {/* Asymmetric 6-Domain Bento Grid with Memoized Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 items-stretch">
+          {SKILL_CATEGORIES.map((category, catIdx) => (
+            <SkillDomainCard
+              key={category.category}
+              category={category}
+              catIdx={catIdx}
+              activeLevelFilter={activeLevelFilter}
+              selectedSkill={selectedSkill}
+              relatedHrefs={relatedHrefs}
+              shouldReduceMotion={shouldReduceMotion}
+              onSelectSkill={setSelectedSkill}
+            />
+          ))}
         </div>
       </div>
     </section>
