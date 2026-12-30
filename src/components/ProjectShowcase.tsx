@@ -41,63 +41,66 @@ const PIPELINE_STAGES: PipelineStage[] = [
     num: '02',
     title: 'Preprocess',
     spec: 'TF-IDF · SMOTE',
-    desc: 'Synthetic minority oversampling balancing inside train folds',
+    desc: 'Synthetic minority oversampling balancing the training split',
     detail:
-      'Dense unigram/bigram TF-IDF vectors balanced inside training folds only, keeping held-out evaluation splits 100% uncontaminated.',
+      'Dense unigram/bigram TF-IDF vectors balanced with SMOTE on the training split only.',
     icon: <Layers className="w-4 h-4" aria-hidden="true" />,
   },
   {
     num: '03',
     title: 'ML Model',
-    spec: 'SVM Hyperplane',
-    desc: 'Maximum-margin classifier reducing false negatives',
-    detail: 'Linear SVM optimization with calibrated probability threshold and 10-fold cross-validation.',
+    spec: 'RBF SVC',
+    desc: 'Non-linear RBF margin classifier for rare fraud detection',
+    detail: 'RBF SVC trained on the SMOTE-balanced training split and evaluated on one held-out split.',
     icon: <Cpu className="w-4 h-4" aria-hidden="true" />,
   },
   {
     num: '04',
     title: 'REST API',
-    spec: '<12ms ASGI',
-    desc: 'Lightweight microservice serving <12ms responses',
-    detail: 'Vectorized inference served over asynchronous FastAPI ASGI endpoints in under 12ms per request.',
+    spec: 'FastAPI ASGI',
+    desc: 'Asynchronous FastAPI microservice serving predictions',
+    detail: 'Vectorized inference served over asynchronous FastAPI ASGI endpoints.',
     icon: <Server className="w-4 h-4" aria-hidden="true" />,
   },
   {
     num: '05',
     title: 'Result Dispatch',
-    spec: '98.7% Verified',
-    desc: 'Real-time classification & confidence breakdown',
-    detail: 'Zero data leakage confirmed across folds achieving 0.978 F1 and 98.5% precision.',
+    spec: '90.4% P · 0.86 F1',
+    desc: 'Held-out split classification & confidence breakdown',
+    detail:
+      'One held-out split achieved 90.4% precision, 82.1% recall, F1 0.86, ROC-AUC 0.982 (98.7% accuracy vs 95.2% baseline). One split, model also chosen on it, so scores likely optimistic.',
     icon: <Layout className="w-4 h-4" aria-hidden="true" />,
   },
 ];
 
 const METRIC_BARS = [
-  { label: 'Cross-Val Accuracy', value: '98.7%', pct: 0.987 },
-  { label: 'Fraud Precision', value: '98.5%', pct: 0.985 },
-  { label: 'Macro F1 Score', value: '0.978', pct: 0.978 },
+  { label: 'Fraud Precision', value: '90.4%', pct: 0.904 },
+  { label: 'Fraud Recall', value: '82.1%', pct: 0.821 },
+  { label: 'F1 Score', value: '0.86', pct: 0.86 },
+  { label: 'ROC-AUC', value: '0.982', pct: 0.982 },
+  { label: 'Accuracy (95.2% baseline)', value: '98.7%', pct: 0.987 },
 ];
 
 const EVIDENCE_ITEMS = [
   {
     label: 'Corpus Dataset Scale',
     headline: '17,880 Annotated Postings',
-    body: '17,014 legitimate vs 866 fraudulent listings vectorized via sublinear unigram and bigram TF-IDF.',
+    body: '17,014 legitimate vs 866 fraudulent listings vectorized via unigram and bigram TF-IDF.',
   },
   {
     label: 'Positive Class Sparsity',
     headline: '4.84% Fraud Minority',
-    body: 'Prevented majority-class collapse where naive classifiers falsely score ~95% by predicting all legitimate.',
+    body: 'Prevented majority-class collapse where naive classifiers falsely score 95.2% by predicting all legitimate.',
   },
   {
-    label: 'Train-Fold SMOTE',
-    headline: 'Leakage-Free Rebalancing',
-    body: 'Resampled minority embeddings strictly inside each training fold after stratified train/test partitioning.',
+    label: 'Train-Split SMOTE',
+    headline: 'One Held-Out Split',
+    body: 'Resampled minority TF-IDF vectors on the training split after partitioning into train and held-out sets.',
   },
   {
     label: 'FastAPI Inference',
-    headline: '<12ms ASGI Serving',
-    body: 'Serialized TF-IDF + SVM artifact evaluated in real time via a deployed asynchronous microservice.',
+    headline: 'RBF SVC Serving',
+    body: 'Serialized TF-IDF + RBF SVC artifact evaluated in real time via a deployed asynchronous microservice.',
   },
 ];
 
@@ -118,7 +121,7 @@ const TRACE_SAMPLES = [
   },
 ] as const;
 
-const TECH_STACK = ['Python', 'FastAPI', 'React', 'SVM Classifier', 'Scikit-learn', 'TF-IDF', 'SMOTE'];
+const TECH_STACK = ['Python', 'FastAPI', 'React', 'RBF SVC', 'Scikit-learn', 'TF-IDF', 'SMOTE'];
 
 const LEGIT_POINTS = [
   [36, 46], [52, 68], [70, 42], [86, 82], [62, 108], [108, 60],
@@ -143,16 +146,16 @@ function ProjectShowcaseBase() {
 
   return (
     <ScrollDepthStage id="jobspark">
-      <SpotlightBezel ariaLabel="Flagship System 01: JobSpark AI">
+      <SpotlightBezel ariaLabel="JobSpark AI">
         <div className="overflow-hidden rounded-[calc(1.5rem-6px)]">
           {/* Top Metadata Rail */}
           <div className="px-6 py-3.5 bg-[#161A22] border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
             <span className="text-[#FF5526] font-semibold tracking-[0.02em] flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#FF5526]" aria-hidden="true" />
-              System 01 // Applied ML &amp; Class Imbalance Serving
+              Applied ML &amp; Class Imbalance Serving
             </span>
             <span className="text-[#B2B6C2]">
-              17,880 Postings · Train-Only SMOTE · Zero Data Leakage
+              17,880 Postings · One Held-Out Split · RBF SVC
             </span>
           </div>
 
@@ -166,7 +169,7 @@ function ProjectShowcaseBase() {
                 </span>
               </h3>
               <p className="text-base sm:text-lg text-[#B2B6C2] leading-relaxed max-w-2xl mb-5">
-                Detects fraudulent job listings under ~19.6:1 class imbalance (17,014 legit vs 866 fraud) using TF-IDF n-grams, strict train-fold SMOTE resampling, and linear SVM serving over FastAPI.
+                Flags fake job posts with TF-IDF, SMOTE and SVM, served by FastAPI. 90.4% precision, 82.1% recall on 3,576 held-out posts.
               </p>
 
               <div className="flex flex-wrap gap-2 mb-6">
@@ -206,6 +209,19 @@ function ProjectShowcaseBase() {
                     <span>Inspect Source Code</span>
                   </a>
                 </MagneticWrap>
+
+                <MagneticWrap strength={0.14}>
+                  <a
+                    href="https://fraud-job-detection-ml-osbp.onrender.com/docs"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="chamber-btn-secondary rounded-full px-5 py-3"
+                  >
+                    <Server className="w-4 h-4 text-[#FF5526]" aria-hidden="true" />
+                    <span>API Docs</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                </MagneticWrap>
               </div>
             </div>
 
@@ -213,15 +229,15 @@ function ProjectShowcaseBase() {
               <div className="rounded-2xl bg-[#0C0E12] border border-white/[0.09] p-6 space-y-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
                 <div>
                   <div className="text-xs font-mono font-semibold text-[#FF5526] tracking-[0.02em] mb-1">
-                    Empirical Benchmark Result
+                    Fraud Precision (Held-Out Split)
                   </div>
                   <div className="flex items-baseline justify-between gap-2">
                     <div className="font-headline font-bold text-5xl sm:text-6xl text-[#F4F2ED] metric-nums tracking-tight">
-                      <CountUp end={98.7} decimals={1} />
+                      <CountUp end={90.4} decimals={1} />
                       <span className="text-[#FF5526]">%</span>
                     </div>
                     <span className="font-mono text-xs px-2.5 py-1 rounded-md bg-[#161A22] border border-white/[0.09] text-[#FF5526]">
-                      ASGI &lt;12ms
+                      RBF SVC
                     </span>
                   </div>
                 </div>
@@ -235,6 +251,9 @@ function ProjectShowcaseBase() {
                     </div>
                   ))}
                 </div>
+                <p className="text-xs text-[#848A99] leading-relaxed pt-2 border-t border-white/[0.08]">
+                  One split, model also chosen on it, so scores likely optimistic.
+                </p>
               </div>
             </div>
           </div>
@@ -246,10 +265,10 @@ function ProjectShowcaseBase() {
               <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <div>
                   <div className="text-xs font-mono font-semibold text-[#F4F2ED] tracking-[0.02em]">
-                    Imbalance &amp; SVM Hyperplane
+                    Imbalance &amp; RBF SVC Boundary
                   </div>
                   <div className="text-xs text-[#848A99] mt-0.5">
-                    Cluster boundary shift under train-fold SMOTE
+                    Illustration · Cluster boundary shift under SMOTE
                   </div>
                 </div>
 
@@ -258,7 +277,7 @@ function ProjectShowcaseBase() {
                     type="button"
                     onClick={() => setPlotView('3d')}
                     aria-pressed={plotView === '3d'}
-                    className={`inline-flex items-center gap-1 px-3 py-1.5 min-h-[36px] rounded-md active:scale-[0.96] transition-[background-color,color,transform] duration-100 cursor-pointer ${
+                    className={`inline-flex items-center justify-center gap-1 px-3 py-1.5 min-h-[44px] min-w-[44px] rounded-md active:scale-[0.96] transition-[background-color,color,transform] duration-100 cursor-pointer ${
                       plotView === '3d' ? 'bg-[#161A22] text-[#FF5526] font-semibold' : 'text-[#848A99] hover:text-[#F4F2ED]'
                     }`}
                   >
@@ -269,7 +288,7 @@ function ProjectShowcaseBase() {
                     type="button"
                     onClick={() => setPlotView('2d')}
                     aria-pressed={plotView === '2d'}
-                    className={`px-3 py-1.5 min-h-[36px] rounded-md active:scale-[0.96] transition-[background-color,color,transform] duration-100 cursor-pointer ${
+                    className={`inline-flex items-center justify-center px-3 py-1.5 min-h-[44px] min-w-[44px] rounded-md active:scale-[0.96] transition-[background-color,color,transform] duration-100 cursor-pointer ${
                       plotView === '2d' ? 'bg-[#161A22] text-[#FF5526] font-semibold' : 'text-[#848A99] hover:text-[#F4F2ED]'
                     }`}
                   >
@@ -282,7 +301,7 @@ function ProjectShowcaseBase() {
               <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#07080A] border border-white/[0.1] mb-4">
                 {[
                   { id: 'naive' as const, label: 'Naive (Skewed 5:95)' },
-                  { id: 'smote' as const, label: 'SMOTE + Linear SVM' },
+                  { id: 'smote' as const, label: 'SMOTE + RBF SVC' },
                 ].map((opt) => {
                   const active = boundaryMode === opt.id;
                   return (
@@ -291,7 +310,7 @@ function ProjectShowcaseBase() {
                       type="button"
                       onClick={() => setBoundaryMode(opt.id)}
                       aria-pressed={active}
-                      className={`relative px-3 py-2 rounded-lg text-xs font-mono font-semibold active:scale-[0.97] transition-[color,transform] duration-100 cursor-pointer min-h-[40px] ${
+                      className={`relative px-3 py-2 rounded-lg text-xs font-mono font-semibold active:scale-[0.97] transition-[color,transform] duration-100 cursor-pointer min-h-[44px] ${
                         active ? 'text-white' : 'text-[#848A99] hover:text-[#F4F2ED]'
                       }`}
                     >
@@ -435,7 +454,7 @@ function ProjectShowcaseBase() {
                     )}
                   </div>
                   <span className={boundaryMode === 'smote' ? 'text-[#FF5526] font-semibold' : 'text-[#B2B6C2]'}>
-                    {boundaryMode === 'smote' ? 'F1: 0.978 · Balanced' : 'Majority-class collapse'}
+                    {boundaryMode === 'smote' ? 'F1: 0.86' : 'Majority-class bias'}
                   </span>
                 </div>
               </div>
@@ -450,7 +469,7 @@ function ProjectShowcaseBase() {
                       Inference Pipeline // 5-Stage Architecture
                     </h4>
                     <p className="text-xs text-[#848A99] mt-0.5">
-                      Inspect transform stages or trace a classification sample below.
+                      Illustration · Inspect transform stages or sample trace below.
                     </p>
                   </div>
                   <span className="text-xs font-mono text-[#FF5526] font-semibold metric-nums">
@@ -557,7 +576,7 @@ function ProjectShowcaseBase() {
                 >
                   <div className="flex flex-wrap items-center gap-2 text-xs font-mono min-w-0">
                     <Terminal className="w-3.5 h-3.5 text-[#FF5526] shrink-0" aria-hidden="true" />
-                    <span className="text-[#848A99] shrink-0">Trace:</span>
+                    <span className="text-[#848A99] shrink-0">Illustration:</span>
                     <span className="text-[#F4F2ED]">{activeSample.tokens}</span>
                     <span className="inline-block px-2 py-0.5 rounded bg-[#161A22] border border-white/[0.1] text-[#FF5526] font-semibold shrink-0">
                       {activeSample.outcome}
@@ -573,7 +592,7 @@ function ProjectShowcaseBase() {
                           setSelectedStage(s.stageTarget);
                         }}
                         aria-pressed={sampleId === s.id}
-                        className={`px-3 py-1.5 min-h-[36px] rounded-md text-xs font-mono font-semibold active:scale-[0.96] transition-[background-color,border-color,color,transform] duration-100 cursor-pointer ${
+                        className={`px-3 py-1.5 min-h-[44px] rounded-md text-xs font-mono font-semibold active:scale-[0.96] transition-[background-color,border-color,color,transform] duration-100 cursor-pointer ${
                           sampleId === s.id
                             ? 'bg-[#D93814] text-white'
                             : 'bg-[#161A22] text-[#B2B6C2] border border-white/[0.1] hover:text-[#F4F2ED]'

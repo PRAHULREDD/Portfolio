@@ -15,7 +15,7 @@ function getISTTimeString(): string {
   }
 }
 
-export default function Footer({ onOpenResume }: { onOpenResume: () => void }) {
+export default function Footer() {
   const { navigateToSection } = usePortal();
   const [istTime, setIstTime] = useState<string>(() => getISTTimeString());
 
@@ -43,7 +43,7 @@ export default function Footer({ onOpenResume }: { onOpenResume: () => void }) {
               P. Rahul Reddy
             </a>
             <p className="text-sm text-[#B2B6C2]">
-              Applied AI/ML &amp; Systems Engineer
+              AI/ML Engineer · B.Tech AI &amp; DS, 2027
             </p>
             <p className="text-xs text-[#848A99] mt-2 leading-relaxed max-w-xs">
               Shipping ML pipelines, async FastAPI backends, and Raspberry Pi computer vision software.
@@ -116,13 +116,6 @@ export default function Footer({ onOpenResume }: { onOpenResume: () => void }) {
               >
                 Contact
               </a>
-              <button
-                type="button"
-                onClick={onOpenResume}
-                className="text-sm text-[#B2B6C2] hover:text-[#FF5526] transition-colors text-left w-fit py-1.5 min-h-[44px] sm:min-h-[34px] inline-flex items-center cursor-pointer"
-              >
-                Resume PDF
-              </button>
             </div>
           </div>
 

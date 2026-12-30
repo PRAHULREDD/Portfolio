@@ -1,11 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
-import { ArrowUpRight, Command } from 'lucide-react';
-import MagneticWrap from './motion/MagneticWrap';
 import { usePortal } from '../context/PortalContext';
 
 const NAV_LINKS = [
-  { name: 'Systems', href: '#projects', matchIds: ['projects', 'jobspark', 'scos', 'edge-ai', 'recsys'] },
+  { name: 'Systems', href: '#projects', matchIds: ['projects', 'camai', 'tabml', 'jobspark', 'scos', 'edge-ai', 'recsys'] },
   { name: 'Experience', href: '#experience', matchIds: ['experience'] },
   { name: 'Capabilities', href: '#skills', matchIds: ['skills'] },
   { name: 'Profile', href: '#about', matchIds: ['about'] },
@@ -16,6 +14,8 @@ const NAV_LINKS = [
 const TRACKED_SECTIONS = [
   'home',
   'projects',
+  'camai',
+  'tabml',
   'jobspark',
   'scos',
   'edge-ai',
@@ -28,12 +28,7 @@ const TRACKED_SECTIONS = [
   'contact',
 ];
 
-interface NavbarProps {
-  onOpenResume: () => void;
-  onOpenQuickJump: () => void;
-}
-
-export default function Navbar({ onOpenResume, onOpenQuickJump }: NavbarProps) {
+export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const { activeSectionId: activeSection, scrollProgressPct, navigateToSection } = usePortal();
   const shouldReduceMotion = useReducedMotion();
@@ -84,7 +79,7 @@ export default function Navbar({ onOpenResume, onOpenQuickJump }: NavbarProps) {
             ? { duration: 0.12 }
             : { delay: 0.08, type: 'spring', bounce: 0, duration: 0.38 }
         }
-        className="chrome-translucent pointer-events-auto max-w-[1380px] mx-auto rounded-2xl border border-white/[0.18] bg-[#0C0E12]/62 text-[#F4F2ED] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-1px_0_rgba(255,255,255,0.06),0_22px_50px_-14px_rgba(0,0,0,0.82)]"
+        className="chrome-translucent pointer-events-auto max-w-[1380px] mx-auto rounded-2xl border border-white/[0.18] bg-[#0C0E12]/94 lg:bg-[#0C0E12]/62 text-[#F4F2ED] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-1px_0_rgba(255,255,255,0.06),0_22px_50px_-14px_rgba(0,0,0,0.82)]"
       >
         <nav aria-label="Primary navigation" className="px-4 sm:px-5 xl:px-6 h-[60px] flex items-center justify-between gap-2 xl:gap-3">
           {/* Monogram & Wordmark */}
@@ -140,7 +135,7 @@ export default function Navbar({ onOpenResume, onOpenQuickJump }: NavbarProps) {
             })}
           </div>
 
-          {/* Right Controls: Imperative Depth %, Quick Jump (Ctrl+K), Magnetic Resume */}
+          {/* Right Controls: Imperative Depth % */}
           <div className="hidden lg:flex items-center gap-2 xl:gap-2.5 shrink-0">
             <span
               aria-hidden="true"
@@ -148,43 +143,10 @@ export default function Navbar({ onOpenResume, onOpenQuickJump }: NavbarProps) {
             >
               {String(scrollProgressPct).padStart(2, '0')}%
             </span>
-
-            <button
-              type="button"
-              onClick={onOpenQuickJump}
-              aria-label="Open quick section jumper (Ctrl+K)"
-              title="Quick Jump (Ctrl+K or /)"
-              className="inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-lg border border-white/[0.1] bg-[#101319] text-[#B2B6C2] hover:border-[#FF5526] hover:text-[#F4F2ED] active:scale-[0.96] text-xs font-mono font-semibold transition-[border-color,color,transform] duration-100 cursor-pointer"
-            >
-              <Command className="w-3.5 h-3.5" aria-hidden="true" />
-              <span className="hidden xl:inline">Ctrl+K</span>
-              <span className="xl:hidden">K</span>
-            </button>
-
-            <MagneticWrap strength={0.18}>
-              <button
-                type="button"
-                onClick={onOpenResume}
-                className="group inline-flex items-center gap-2 pl-4 pr-2 py-1.5 rounded-full text-xs font-mono font-semibold bg-[#D93814] hover:bg-[#B92D0E] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_8px_18px_-8px_rgba(0,0,0,0.85)] transition-[background-color,transform] duration-150 active:scale-[0.96] cursor-pointer"
-              >
-                <span>Resume</span>
-                <span className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </span>
-              </button>
-            </MagneticWrap>
           </div>
 
           {/* Mobile Controls */}
           <div className="lg:hidden flex items-center gap-2">
-            <button
-              type="button"
-              onClick={onOpenQuickJump}
-              aria-label="Quick section jump"
-              className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg border border-white/[0.12] bg-[#101319] text-[#B2B6C2] hover:text-[#F4F2ED] active:scale-[0.96] transition-[color,transform] duration-100 cursor-pointer"
-            >
-              <Command className="w-4 h-4" aria-hidden="true" />
-            </button>
 
             <button
               type="button"
@@ -255,17 +217,6 @@ export default function Navbar({ onOpenResume, onOpenQuickJump }: NavbarProps) {
                     </motion.a>
                   );
                 })}
-                <button
-                  type="button"
-                  className="mt-3 chamber-btn-primary w-full py-3.5 text-sm min-h-[44px]"
-                  onClick={() => {
-                    setIsOpen(false);
-                    onOpenResume();
-                  }}
-                >
-                  <span>View Resume PDF</span>
-                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                </button>
               </div>
             </motion.div>
           )}

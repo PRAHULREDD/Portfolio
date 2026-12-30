@@ -25,11 +25,13 @@ Deployed at **[https://rahulreddyp.me/](https://rahulreddyp.me/)** via GitHub Pa
 
 | Area | Details | Stack / Credential |
 | :--- | :--- | :--- |
-| **System 01 — JobSpark AI** | Fraudulent job posting detection under ~19.6:1 class imbalance (`17,880` postings, `4.84%` minority, strict train-fold `SMOTE`, `98.7%` CV accuracy, `98.5%` precision, `0.978` Macro F1, `<12ms` ASGI serving) + 3D SVM hyperplane manifold (`JobSparkManifold3D.tsx`) | Python, FastAPI, Scikit-learn, TF-IDF, SMOTE, Linear SVM, React |
-| **System 02 — Raspberry Pi Edge Vision** | NDA-safe computer vision & face detection R&D comparing multi-scale edge detection vs legacy cascade with interactive 3D RPi 5 optical frustum (`EdgeVision3D.tsx`) & INT8/FP32 profile explorer | Raspberry Pi 5, Python, OpenCV, ONNX Runtime, Quantization |
-| **System 03 — SCOS** | Pure full-stack Smart City Operations System (zero AI/IoT bloat) uniting Citizen, Admin, and Ionic Android Driver apps behind compare-and-set transition guards & post-commit WebSockets | FastAPI, SQLAlchemy 2 Async, Alembic, WebSockets, JWT + bcrypt, Ionic Capacitor |
-| **System 04 — MovieRecSys** | Content-based recommendation prototype using normalized `CountVectorizer(ngram_range=(1, 2), max_features=15000)` and cosine similarity neighborhood inspection | Python, Scikit-learn, Cosine Similarity |
-| **Industry Internships** | **RealMeds Technologies Pvt. Ltd.** (Oct–Dec 2025, Site Safety CV & Python/Pandas/NumPy pipelines) · **Pipra Solutions Pvt. Ltd.** (Jul–Oct 2025, NDA-protected edge CV on Raspberry Pi) | Verified Internship Certificates + PDFs |
+| **CAMAI** | Vehicle speed from video: `1.2 km/h` (`1.1%`) mean difference across `6` vehicles in one clip | [CAMAI](https://github.com/PRAHULREDD/CAMAI) |
+| **tabml** | Tabular data to ranked ONNX models: `ROC AUC 0.9940 CV` on breast cancer data | [tabml](https://github.com/PRAHULREDD/tabml) |
+| **System 01 — JobSpark AI** | Fraudulent job posting detection (`17,880` postings, `4.84%` minority, `TF-IDF + SMOTE + RBF SVC`, one held-out split: `90.4%` precision, `82.1%` recall, `0.86` F1, `98.7%` accuracy) + illustrative 3D manifold (`JobSparkManifold3D.tsx`) | Python, FastAPI, Scikit-learn, TF-IDF, SMOTE, RBF SVC, React |
+| **System 02 — Raspberry Pi Edge Vision** | Illustrative Raspberry Pi 5 hardware/face detection visualization (`EdgeVision3D.tsx`); no model names or accuracy disclosed under company policy | Raspberry Pi 5, Computer Vision |
+| **System 03 — SCOS** | **Smart Waste Collection and Management System (college project)** uniting Web Client, Admin, and Ionic Android Driver apps behind compare-and-set transition guards & post-commit WebSockets | FastAPI, SQLAlchemy 2 Async, Alembic, WebSockets, JWT + bcrypt, Ionic Capacitor |
+| **System 04 — MovieRecSys** | Content-based recommendation prototype using normalized `CountVectorizer(ngram_range=(1, 2), max_features=15000)` and cosine similarity neighborhood illustration | Python, Scikit-learn, Cosine Similarity |
+| **Industry Internships** | **RealMeds Technologies Pvt. Ltd.** (30 Oct – 30 Dec 2025, car and number plate detection) · **Pipra Solutions Pvt. Ltd.** (28 Jul – 28 Oct 2025, face detection; no model names or accuracy disclosed) | Verified Internship Certificates + PDFs |
 | **Education & Credentials** | **B.Tech AI & Data Science**, Saveetha School of Engineering, Chennai (`2023–2027`, `8.5 CGPA`) · **NPTEL IIT Kharagpur IoT Elite** (`NPTEL25CS44S243303391`) · **Oracle Database SQL Certified Specialist** (`100914473OCSSQL12C`) · **ISRO Bharatiya Antariksh Hackathon 2025** (`2025H2S06BAH25-P06739`) | Certified Credentials & Previews |
 
 ---
@@ -56,7 +58,6 @@ Portfolio/
 │   ├── certifications/               # Compressed .webp previews (<150 KB) + certificate PDFs
 │   ├── 404.html                      # GitHub Pages custom-domain SPA redirect
 │   ├── CNAME                         # Custom domain binding (rahulreddyp.me)
-│   ├── Rahul_Reddy_Resume_Fresher.pdf
 │   ├── robots.txt
 │   └── sitemap.xml
 ├── src/
@@ -65,8 +66,8 @@ Portfolio/
 │   │   ├── motion/                   # Reveal, MagneticWrap, SpotlightBezel, Tilt3DCard, TelemetryText
 │   │   ├── three/                    # HeroSpatialScene, EdgeVision3D, JobSparkManifold3D
 │   │   ├── Hero.tsx                  # Floating full-page 3D RPi 5 showcase + #overview-bento
-│   │   ├── Projects.tsx              # Systems 02–04 (Edge Vision, SCOS, MovieRecSys)
-│   │   ├── ProjectShowcase.tsx       # System 01 (JobSpark AI 3D SVM + pipeline)
+│   │   ├── Projects.tsx              # CAMAI, tabml, Edge Vision, SCOS, MovieRecSys
+│   │   ├── ProjectShowcase.tsx       # System 01 (JobSpark AI 3D manifold + pipeline)
 │   │   ├── Experience.tsx            # RealMeds & Pipra Solutions timeline
 │   │   ├── Skills.tsx                # Interactive 6-domain bento matrix with system trace links
 │   │   ├── About.tsx                 # Engineering monograph & profile dossier
@@ -74,8 +75,8 @@ Portfolio/
 │   │   ├── Hackathons.tsx
 │   │   ├── Contact.tsx & Footer.tsx
 │   │   ├── PortalSlide.tsx & PortalCursor.tsx
-│   │   ├── Navbar.tsx, SectionNavDots.tsx, ScrollToTop.tsx
-│   │   └── ResumeModal.tsx, QuickJumpModal.tsx, CertificateComponents.tsx
+│   │   ├── Navbar.tsx, ScrollToTop.tsx
+│   │   └── CertificateComponents.tsx
 │   ├── context/PortalContext.tsx     # 7-chapter Portal transition engine & scroll routing
 │   ├── App.tsx                       # Code-split layout & idle prefetcher
 │   ├── index.css                     # Design tokens, glass utilities & font metric fallback

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react';
-import { ArrowDown, ArrowRight, ArrowUpRight, FileText, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
 import HeroSpatialScene from './three/HeroSpatialScene';
 import MagneticWrap from './motion/MagneticWrap';
 import SpotlightBezel from './motion/SpotlightBezel';
@@ -22,38 +22,38 @@ interface BenchmarkSpec {
 const BENCHMARKS: BenchmarkSpec[] = [
   {
     index: '01',
-    metric: '98.7%',
-    countVal: 98.7,
+    metric: '1.2 km/h',
+    countVal: 1.2,
     countDecimals: 1,
-    countSuffix: '%',
-    fillPercent: 98.7,
-    title: 'JobSpark AI Fraud Engine',
-    detail: 'SMOTE 50:50 · Linear SVM · <12ms',
-    targetId: 'jobspark',
+    countSuffix: ' km/h',
+    fillPercent: 90,
+    title: 'CAMAI',
+    detail: '1.1% mean difference · 6 vehicles, one clip',
+    targetId: 'camai',
   },
   {
     index: '02',
-    metric: 'RPi 5',
-    fillPercent: 88,
-    title: 'Edge Computer Vision Rig',
-    detail: 'Raspberry Pi · Face Detection · Quantized CV',
-    targetId: 'edge-ai',
+    metric: '0.9940',
+    fillPercent: 99,
+    title: 'tabml',
+    detail: 'ROC AUC CV · breast cancer data · ONNX export',
+    targetId: 'tabml',
   },
   {
     index: '03',
-    metric: '5-Stage',
-    fillPercent: 100,
-    title: 'SCOS Civic Ops Platform',
-    detail: 'FastAPI · Async SQLAlchemy · WebSockets',
-    targetId: 'scos',
+    metric: '90.4%',
+    fillPercent: 90.4,
+    title: 'JobSpark AI Fraud Engine',
+    detail: 'Precision · 82.1% recall · F1 0.86 · one split',
+    targetId: 'jobspark',
   },
   {
     index: '04',
-    metric: '2 Roles',
+    metric: 'SCOS',
     fillPercent: 100,
-    title: 'Industry ML & Vision',
-    detail: 'Pipra (NDA) · RealMeds · 2025 Internships',
-    targetId: 'experience',
+    title: 'Smart Waste Collection',
+    detail: 'College project · FastAPI · WebSockets',
+    targetId: 'scos',
   },
 ];
 
@@ -72,7 +72,7 @@ const STACK_TICKER = [
   'TypeScript',
 ];
 
-export default function Hero({ onOpenResume }: { onOpenResume: () => void }) {
+export default function Hero() {
   const shouldReduceMotion = useReducedMotion();
   const [isDesktop, setIsDesktop] = useState(() =>
     typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : true,
@@ -174,7 +174,7 @@ export default function Hero({ onOpenResume }: { onOpenResume: () => void }) {
                   >
                     <span className="inline-flex rounded-full h-1.5 w-1.5 bg-[#FF5526] shrink-0" aria-hidden="true" />
                     <TextScramble
-                      text="Applied AI/ML & Systems Engineer"
+                      text="AI/ML Engineer · B.Tech AI & DS, 2027"
                       className="font-mono text-xs font-medium tracking-[0.02em] text-[#F4F2ED]/95 sm:whitespace-nowrap"
                     />
                   </motion.div>
@@ -231,7 +231,7 @@ export default function Hero({ onOpenResume }: { onOpenResume: () => void }) {
                     transition={{ delay: 0.21, duration: 0.44, ease: [0.22, 1, 0.36, 1] }}
                     className="text-sm sm:text-lg text-[#B2B6C2] leading-relaxed max-w-xl mb-6 sm:mb-8"
                   >
-                    <strong className="text-[#F4F2ED] font-semibold">P. Rahul Reddy</strong> — engineering verified ML pipelines, asynchronous FastAPI operational platforms, and real-time computer vision on Raspberry Pi hardware.
+                    <strong className="text-[#F4F2ED] font-semibold">P. Rahul Reddy</strong> — I build ML pipelines, FastAPI backends and computer vision projects. Looking for applied ML and computer vision roles.
                   </motion.p>
 
                   {/* Primary & Secondary Magnetic Pill Actions */}
@@ -252,20 +252,6 @@ export default function Hero({ onOpenResume }: { onOpenResume: () => void }) {
                           <ArrowRight className="w-4 h-4" aria-hidden="true" />
                         </span>
                       </a>
-                    </MagneticWrap>
-
-                    <MagneticWrap strength={0.16}>
-                      <button
-                        type="button"
-                        onClick={onOpenResume}
-                        className="chamber-btn-secondary group pl-5 pr-2.5 py-2.5 cursor-pointer"
-                      >
-                        <FileText className="w-4 h-4 text-[#FF5526]" aria-hidden="true" />
-                        <span>Resume PDF</span>
-                        <span className="w-8 h-8 rounded-full bg-white/[0.08] border border-white/10 flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                          <ArrowUpRight className="w-3.5 h-3.5 text-[#F4F2ED]" aria-hidden="true" />
-                        </span>
-                      </button>
                     </MagneticWrap>
                   </motion.div>
 
@@ -328,7 +314,7 @@ export default function Hero({ onOpenResume }: { onOpenResume: () => void }) {
         {/* Clean Portal Entry & Overview Rail */}
         <div className="chrome-translucent relative z-10 shrink-0 border-t border-white/[0.12] bg-[#07080A]/62 min-h-12 py-1.5 flex items-center pointer-events-auto">
           <div className="container-studio flex items-center justify-between gap-3 text-xs font-mono text-[#B2B6C2]">
-            <span className="hidden lg:inline">Interactive 3D RPi 5 · Drag or use arrow keys to orbit</span>
+            <span className="hidden lg:inline">Illustration · Interactive 3D RPi 5 · Drag or use arrow keys to orbit</span>
 
             <button
               type="button"
@@ -378,18 +364,18 @@ export default function Hero({ onOpenResume }: { onOpenResume: () => void }) {
             <div className="flex items-center justify-between text-xs font-mono text-[#B2B6C2]">
               <span className="inline-flex items-center gap-2 text-[#FF5526] font-semibold">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#FF5526]" aria-hidden="true" />
-                <span>{BENCHMARKS[0].index} // Lead Benchmark</span>
+                <span>{BENCHMARKS[0].index} // Vehicle Speed</span>
               </span>
               <span className="px-2.5 py-1 rounded-md bg-[#161A22] border border-white/[0.1] text-[#F4F2ED]">
-                17,880 Rows
+                6 Vehicles · 1 Clip
               </span>
             </div>
             <div>
               <div className="font-headline font-bold text-4xl sm:text-5xl text-[#F4F2ED] group-hover:text-[#FF5526] transition-colors metric-nums tracking-tight">
                 <CountUp
-                  end={BENCHMARKS[0].countVal ?? 98.7}
+                  end={BENCHMARKS[0].countVal ?? 1.2}
                   decimals={BENCHMARKS[0].countDecimals ?? 1}
-                  suffix={BENCHMARKS[0].countSuffix ?? '%'}
+                  suffix={BENCHMARKS[0].countSuffix ?? ' km/h'}
                 />
               </div>
               <div className="text-lg font-headline font-bold text-[#F4F2ED] mt-2">
@@ -400,7 +386,7 @@ export default function Hero({ onOpenResume }: { onOpenResume: () => void }) {
               </div>
             </div>
             <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between text-xs font-mono text-[#848A99]">
-              <span>4.84% Fraud Minority · Train-Fold SMOTE</span>
+              <span>Vehicle speed estimation from video</span>
               <ArrowUpRight className="w-4 h-4 text-[#FF5526] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
             </div>
           </SpotlightBezel>
@@ -422,7 +408,7 @@ export default function Hero({ onOpenResume }: { onOpenResume: () => void }) {
             <div className="flex items-center justify-between text-xs font-mono text-[#B2B6C2]">
               <span className="inline-flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#FF5526]" aria-hidden="true" />
-                <span>{BENCHMARKS[1].index} // Embedded Hardware</span>
+                <span>{BENCHMARKS[1].index} // Tabular ML</span>
               </span>
               <ArrowUpRight className="w-4 h-4 text-[#848A99] group-hover:text-[#FF5526] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
             </div>
@@ -438,8 +424,8 @@ export default function Hero({ onOpenResume }: { onOpenResume: () => void }) {
               </div>
             </div>
             <div className="pt-4 border-t border-white/[0.08] flex flex-wrap gap-2 text-xs font-mono">
-              <span className="px-2.5 py-1 rounded-md bg-[#161A22] border border-white/[0.09] text-[#F4F2ED]">INT8 ONNX</span>
-              <span className="px-2.5 py-1 rounded-md bg-[#161A22] border border-white/[0.09] text-[#B2B6C2]">CSI-2 Vision</span>
+              <span className="px-2.5 py-1 rounded-md bg-[#161A22] border border-white/[0.09] text-[#F4F2ED]">ONNX Export</span>
+              <span className="px-2.5 py-1 rounded-md bg-[#161A22] border border-white/[0.09] text-[#B2B6C2]">Breast Cancer</span>
             </div>
           </SpotlightBezel>
         </motion.a>

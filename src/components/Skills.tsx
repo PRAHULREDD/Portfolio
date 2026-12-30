@@ -1,76 +1,83 @@
 import React, { useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { Code, Database, Brain, Eye, Cpu, Server, Link2, ArrowUpRight } from 'lucide-react';
+import { Code, Database, Brain, Eye, Cpu, Server } from 'lucide-react';
 import Reveal, { MaskedHeading, SectionRule } from './motion/Reveal';
 import SpotlightBezel from './motion/SpotlightBezel';
 import Tilt3DCard from './motion/Tilt3DCard';
 import { TextScramble } from './motion/TelemetryText';
-import { usePortal } from '../context/PortalContext';
 
 // Complete factual skill-to-deployed-system/credential trace across all 27 capabilities
 const SKILL_PROJECT_MAP: Record<string, { label: string; href: string }[]> = {
   Python: [
+    { label: 'CAMAI', href: '#camai' },
+    { label: 'tabml', href: '#tabml' },
     { label: 'JobSpark AI', href: '#jobspark' },
-    { label: 'SCOS Platform', href: '#scos' },
+    { label: 'SCOS', href: '#scos' },
     { label: 'Edge Vision', href: '#edge-ai' },
     { label: 'Movie RecSys', href: '#recsys' },
   ],
-  TypeScript: [{ label: 'SCOS Platform', href: '#scos' }],
+  TypeScript: [{ label: 'SCOS', href: '#scos' }],
   JavaScript: [
     { label: 'JobSpark AI', href: '#jobspark' },
-    { label: 'SCOS Platform', href: '#scos' },
+    { label: 'SCOS', href: '#scos' },
   ],
   SQL: [
-    { label: 'SCOS Platform', href: '#scos' },
+    { label: 'SCOS', href: '#scos' },
     { label: 'Oracle SQL Cert', href: '#education' },
   ],
   Java: [{ label: 'B.Tech Core CS', href: '#education' }],
   'Scikit-learn': [
+    { label: 'tabml', href: '#tabml' },
     { label: 'JobSpark AI', href: '#jobspark' },
     { label: 'Movie RecSys', href: '#recsys' },
   ],
-  SVM: [{ label: 'JobSpark AI', href: '#jobspark' }],
+  SVM: [
+    { label: 'tabml', href: '#tabml' },
+    { label: 'JobSpark AI', href: '#jobspark' },
+  ],
   'TF-IDF / BoW': [
     { label: 'JobSpark AI', href: '#jobspark' },
     { label: 'Movie RecSys', href: '#recsys' },
   ],
   SMOTE: [{ label: 'JobSpark AI', href: '#jobspark' }],
   'Pandas / NumPy': [
+    { label: 'tabml', href: '#tabml' },
     { label: 'JobSpark AI', href: '#jobspark' },
     { label: 'Movie RecSys', href: '#recsys' },
-    { label: 'RealMeds CV', href: '#experience' },
   ],
-  PyTorch: [{ label: 'Edge Vision', href: '#edge-ai' }],
-  CNN: [{ label: 'Edge Vision', href: '#edge-ai' }],
-  TensorFlow: [{ label: 'Edge Vision', href: '#edge-ai' }],
-  Keras: [{ label: 'Edge Vision', href: '#edge-ai' }],
+  PyTorch: [{ label: 'CAMAI', href: '#camai' }],
+  CNN: [{ label: 'CAMAI', href: '#camai' }],
+  TensorFlow: [{ label: 'B.Tech AI & DS', href: '#education' }],
+  Keras: [{ label: 'B.Tech AI & DS', href: '#education' }],
   OpenCV: [
-    { label: 'Edge Vision', href: '#edge-ai' },
+    { label: 'CAMAI', href: '#camai' },
     { label: 'RealMeds CV', href: '#experience' },
   ],
-  'Face Detection': [{ label: 'Edge Vision', href: '#edge-ai' }],
-  'Object Detection': [{ label: 'RealMeds CV', href: '#experience' }],
-  MediaPipe: [{ label: 'Edge Vision', href: '#edge-ai' }],
-  'Raspberry Pi 5': [{ label: 'Edge Vision', href: '#edge-ai' }],
-  'ONNX Runtime': [
-    { label: 'Edge Vision', href: '#edge-ai' },
-    { label: 'Pipra NDA', href: '#experience' },
+  'Face Detection': [{ label: 'Pipra Solutions', href: '#experience' }],
+  'Object Detection': [
+    { label: 'CAMAI', href: '#camai' },
+    { label: 'RealMeds CV', href: '#experience' },
   ],
-  Quantization: [{ label: 'Edge Vision', href: '#edge-ai' }],
+  MediaPipe: [{ label: 'B.Tech AI & DS', href: '#education' }],
+  'Raspberry Pi 5': [{ label: 'Edge Vision', href: '#edge-ai' }],
+  'ONNX Runtime': [{ label: 'tabml', href: '#tabml' }],
+  Quantization: [{ label: 'B.Tech AI & DS', href: '#education' }],
   'Linux Embedded': [
     { label: 'Edge Vision', href: '#edge-ai' },
     { label: 'NPTEL IoT', href: '#education' },
   ],
   FastAPI: [
     { label: 'JobSpark AI', href: '#jobspark' },
-    { label: 'SCOS Platform', href: '#scos' },
+    { label: 'SCOS', href: '#scos' },
   ],
-  'SQLAlchemy 2': [{ label: 'SCOS Platform', href: '#scos' }],
-  WebSockets: [{ label: 'SCOS Platform', href: '#scos' }],
-  'Ionic Capacitor': [{ label: 'SCOS Platform', href: '#scos' }],
+  'SQLAlchemy 2': [{ label: 'SCOS', href: '#scos' }],
+  WebSockets: [{ label: 'SCOS', href: '#scos' }],
+  'Ionic Capacitor': [{ label: 'SCOS', href: '#scos' }],
   'Git / Docker': [
+    { label: 'CAMAI', href: '#camai' },
+    { label: 'tabml', href: '#tabml' },
     { label: 'JobSpark AI', href: '#jobspark' },
-    { label: 'SCOS Platform', href: '#scos' },
+    { label: 'SCOS', href: '#scos' },
   ],
 };
 
@@ -254,13 +261,6 @@ const SkillDomainCard = React.memo(function SkillDomainCard({
               })}
             </div>
           </div>
-
-          <div className="pt-3 border-t border-white/[0.08] flex justify-between text-xs font-mono text-[#848A99]">
-            <span>Core Stack Coverage</span>
-            <span className="text-[#F4F2ED] font-semibold metric-nums">
-              {category.skills.filter((s) => s.level !== 'familiar').length} / {category.skills.length} Shipped
-            </span>
-          </div>
         </SpotlightBezel>
       </Tilt3DCard>
     </Reveal>
@@ -268,7 +268,6 @@ const SkillDomainCard = React.memo(function SkillDomainCard({
 });
 
 export default function Skills() {
-  const { navigateToSection } = usePortal();
   const [activeLevelFilter, setActiveLevelFilter] = useState<'expert' | 'proficient' | 'familiar' | null>(null);
   const [selectedSkill, setSelectedSkill] = useState<string>('Python');
   const shouldReduceMotion = useReducedMotion() ?? false;
@@ -304,7 +303,7 @@ export default function Skills() {
           <div className="lg:col-span-6 flex lg:justify-end">
             <div className="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-[#101319] border border-white/[0.09]">
               {[
-                { id: null, label: 'All (27)' },
+                { id: null, label: 'All' },
                 { id: 'expert' as const, label: 'Core Stack' },
                 { id: 'proficient' as const, label: 'Project Stack' },
                 { id: 'familiar' as const, label: 'Exploring' },
@@ -336,36 +335,6 @@ export default function Skills() {
           </div>
         </div>
         <SectionRule className="mb-10" />
-
-        {/* Interactive Skill -> Project Relationship Bar */}
-        <div
-          aria-live="polite"
-          className="mb-8 px-5 py-3.5 rounded-xl bg-[#101319] border border-white/[0.09] flex flex-wrap items-center justify-between gap-3"
-        >
-          <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono">
-            <Link2 className="w-4 h-4 text-[#FF5526] shrink-0" aria-hidden="true" />
-            <span className="text-[#848A99]">System trace:</span>
-            <span className="font-semibold text-[#F4F2ED]">{selectedSkill}</span>
-            <span className="text-[#848A99]" aria-hidden="true">→</span>
-            {activeProjects.map((proj) => (
-              <a
-                key={proj.label}
-                href={proj.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigateToSection(proj.href);
-                }}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-md bg-[#161A22] border border-white/[0.1] hover:border-[#FF5526] active:scale-[0.96] text-[#FF5526] font-semibold transition-[border-color,transform] duration-100"
-              >
-                <span>{proj.label}</span>
-                <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
-              </a>
-            ))}
-          </div>
-          <span className="text-xs font-mono text-[#848A99]">
-            6 Domains · Click any chip to trace
-          </span>
-        </div>
 
         {/* Asymmetric 6-Domain Bento Grid with Memoized Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 items-stretch">

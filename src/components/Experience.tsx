@@ -16,7 +16,7 @@ interface ExperienceItem {
   domain: string;
   duration: string;
   location: string;
-  ndaProtected?: boolean;
+  policyProtected?: boolean;
   tags: string[];
   achievements: string[];
   certificate: CertificateData;
@@ -28,20 +28,17 @@ const EXPERIENCES: ExperienceItem[] = [
     monogram: 'RM',
     accentStyle: 'bg-[#181C24] text-[#F4F2ED] border-white/[0.14]',
     role: 'AI / ML Intern',
-    domain: 'Site Safety CV & Data Pipelines',
-    duration: 'Oct 2025 – Dec 2025 · 3 months',
+    domain: 'Car & Number Plate Detection',
+    duration: '30 Oct 2025 – 30 Dec 2025 · 2 months',
     location: 'Thiruvananthapuram, Kerala',
-    tags: ['Python', 'Computer Vision', 'Pandas', 'NumPy', 'Pipeline Integration'],
+    tags: ['Python', 'Computer Vision'],
     achievements: [
-      'Built construction site safety monitoring and applied computer vision workflows within an engineering team.',
-      'Engineered Python, Pandas, and NumPy preprocessing modules supporting reproducible dataset validation.',
-      'Standardized dataset loading and formatting stages to reduce pipeline preparation overhead.',
-      'Integrated tested inference components into production workflows following internal engineering checks.',
+      'Worked on car and number plate detection workflows within an engineering team.',
     ],
     certificate: {
       title: 'Internship Certificate — RealMeds Technologies',
       issuer: 'RealMeds Technologies Pvt. Ltd.',
-      date: 'Oct 2025 – Dec 2025',
+      date: '30 Oct 2025 – 30 Dec 2025',
       previewUrl: `${import.meta.env.BASE_URL}certifications/Realmeds Internship.webp`,
       pdfUrl: `${import.meta.env.BASE_URL}certifications/Realmeds Internship.pdf`,
     },
@@ -51,21 +48,19 @@ const EXPERIENCES: ExperienceItem[] = [
     monogram: 'PS',
     accentStyle: 'bg-[#D93814]/18 text-[#FF5526] border-[#FF5526]/35',
     role: 'AI / ML Intern',
-    domain: 'NDA-Protected Edge AI & Computer Vision',
-    duration: 'Jul 2025 – Oct 2025 · 4 months',
+    domain: 'Face Detection (Company Policy)',
+    duration: '28 Jul 2025 – 28 Oct 2025 · 3 months',
     location: 'Hyderabad, India',
-    ndaProtected: true,
-    tags: ['Computer Vision', 'Edge Inference', 'Raspberry Pi', 'Python', 'ONNX'],
+    policyProtected: true,
+    tags: ['Computer Vision', 'Face Detection'],
     achievements: [
-      'Contributed applied computer vision and edge inference development inside a production-focused team under NDA.',
-      'Worked across camera capture, dataset preparation, model evaluation, and hardware execution constraints.',
-      'Evaluated model optimization trade-offs for low-power Raspberry Pi hosts while respecting client IP boundaries.',
-      'Detailed proprietary architecture metrics, internal stages, and client tooling remain confidential under agreement.',
+      'Worked on face detection under company policy.',
+      'No model names, accuracy metrics, or architecture details are disclosed under company policy.',
     ],
     certificate: {
       title: 'Internship Certificate — Pipra Solutions',
       issuer: 'Pipra Solutions Pvt. Ltd.',
-      date: 'Jul 2025 – Oct 2025',
+      date: '28 Jul 2025 – 28 Oct 2025',
       previewUrl: `${import.meta.env.BASE_URL}certifications/Pipra Internship.webp`,
       pdfUrl: `${import.meta.env.BASE_URL}certifications/Pipra Internship.pdf`,
     },
@@ -142,7 +137,7 @@ function ExperienceRow({
           <article className="overflow-hidden rounded-[calc(1.5rem-6px)]">
             <div className="px-6 py-3.5 bg-[#161A22] border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
               <span className="text-[#FF5526] font-semibold tracking-[0.02em] flex items-center gap-2">
-                {exp.ndaProtected && <Lock className="w-3.5 h-3.5" aria-hidden="true" />}
+                {exp.policyProtected && <Lock className="w-3.5 h-3.5" aria-hidden="true" />}
                 Track 0{index + 1} // {exp.domain}
               </span>
               <span className="text-[#B2B6C2]">{exp.duration}</span>
@@ -268,17 +263,14 @@ export default function Experience() {
             </Reveal>
             <MaskedHeading delay={0.04}>
               <h2 className="font-headline font-bold text-3xl sm:text-5xl text-[#F4F2ED] tracking-tight">
-                Production{' '}
-                <span className="font-editorial italic font-normal text-[#B2B6C2]">
-                  Track Record
-                </span>
+                Internships
               </h2>
             </MaskedHeading>
           </div>
           <div className="lg:col-span-5 lg:text-right">
             <Reveal direction="up" delay={0.08} distance={14}>
               <p className="text-sm sm:text-base text-[#B2B6C2] max-w-md lg:ml-auto leading-relaxed">
-                Two verified 2025 AI/ML engineering internships shipping vision and data workflows with formal NDA discipline.
+                Two 2025 AI/ML engineering internships in computer vision and data workflows, with confidential details omitted under company policy.
               </p>
             </Reveal>
           </div>

@@ -16,7 +16,7 @@ export const PORTAL_PAGES: readonly PortalPageMeta[] = [
     code: '01',
     label: 'Systems',
     accent: '#FF5526',
-    matchIds: ['projects', 'jobspark', 'edge-ai', 'scos', 'recsys'],
+    matchIds: ['projects', 'camai', 'tabml', 'jobspark', 'edge-ai', 'scos', 'recsys'],
   },
   { id: 'experience', code: '02', label: 'Experience', accent: '#E8B86D', matchIds: ['experience'] },
   { id: 'skills', code: '03', label: 'Capabilities', accent: '#F4F2ED', matchIds: ['skills'] },

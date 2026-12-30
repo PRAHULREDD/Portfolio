@@ -165,9 +165,6 @@ export default function PortalSlide({ index, children }: PortalSlideProps) {
                       <span>Prev: {prevPage.label}</span>
                     </button>
                   )}
-                  <span>
-                    Chapter {pageMeta.code} / 06 · Keep scrolling or trigger portal
-                  </span>
                 </div>
 
                 <button

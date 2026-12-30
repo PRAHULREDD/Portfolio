@@ -535,10 +535,8 @@ function EdgeVision3DBase({
   if (!webglOk) {
     return (
       <div className="h-[200px] rounded-xl bg-[#07080A] border border-white/[0.09] flex flex-col items-center justify-center gap-1 px-4 text-center text-xs font-mono text-[#B2B6C2] mb-3">
-        <span className="text-[#FF5526] font-semibold">SINGLE RASPBERRY PI 5 // OPTICAL RETICLE</span>
-        <span>
-          {detectorMode === 'modern' ? 'Modern Multi-Scale Lock' : 'Legacy Cascade'} · {precisionMode.toUpperCase()} · {distanceMeters.toFixed(1)}m
-        </span>
+        <span className="text-[#FF5526] font-semibold">RASPBERRY PI 5</span>
+        <span>{distanceMeters.toFixed(1)}m</span>
       </div>
     );
   }
@@ -555,14 +553,6 @@ function EdgeVision3DBase({
         className="w-full h-full cursor-grab active:cursor-grabbing touch-pan-y focus-visible:outline-2 focus-visible:outline-[#FF5526] focus-visible:-outline-offset-2"
         aria-label={`Interactive 3D Raspberry Pi 5 edge camera rig tracking subject at ${distanceMeters.toFixed(1)} meters. Drag or use arrow keys to orbit.`}
       />
-      <div className="pointer-events-none absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between gap-2 text-xs font-mono">
-        <span className="text-[#848A99] bg-[#101319]/90 px-2 py-0.5 rounded border border-white/[0.09]">
-          {detectorMode === 'modern' ? 'LOCKED // SCRFD + ONNX' : distanceMeters >= 4.0 ? 'DRIFT // HAAR DEGRADED' : 'COARSE // HAAR CASCADE'}
-        </span>
-        <span className={detectorMode === 'modern' ? 'text-[#FF5526] font-semibold' : 'text-[#848A99]'}>
-          {precisionMode.toUpperCase()} · {distanceMeters.toFixed(1)}M
-        </span>
-      </div>
     </div>
   );
 }

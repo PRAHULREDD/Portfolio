@@ -1,16 +1,16 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import {
-  Activity,
   ArrowUpRight,
+  Car,
   CircuitBoard,
   Compass,
-  Crosshair,
   Film,
   Github,
   Lock,
   Radio,
   Server,
+  Table2,
   Terminal,
 } from 'lucide-react';
 import Reveal, { MaskedHeading, ScrollDepthStage, SectionRule } from './motion/Reveal';
@@ -18,45 +18,29 @@ import SpotlightBezel from './motion/SpotlightBezel';
 import MagneticWrap from './motion/MagneticWrap';
 import { TextScramble } from './motion/TelemetryText';
 import ProjectShowcase from './ProjectShowcase';
-import ProjectFlowDiagram from './motion/ProjectFlowDiagram';
 import EdgeVision3D from './three/EdgeVision3D';
-import npuMacroImg from '../assets/npu-macro.webp';
 
 const SCOS_STAGES = [
   {
     step: '01',
-    label: 'Submit',
+    label: 'PENDING',
     owner: 'Citizen',
     wsEvent: '{ guard: "TX_OPEN", state: "PENDING", ws: "ticket.created" }',
     detail: 'Citizen files ticket with media proof; transactional DB write creates initial PENDING state.',
   },
   {
     step: '02',
-    label: 'Assign',
+    label: 'ASSIGNED',
     owner: 'Admin',
     wsEvent: '{ guard: "CAS_OK", state: "PENDING->ASSIGNED", ws: "fleet.dispatch" }',
-    detail: 'Dispatcher claims & assigns verified complaint via compare-and-set transition guard.',
+    detail: 'Admin claims and assigns complaint via compare-and-set transition guard to ASSIGNED.',
   },
   {
     step: '03',
-    label: 'Collect',
+    label: 'RESOLVED',
     owner: 'Driver',
-    wsEvent: '{ guard: "CAS_OK", state: "ASSIGNED->EN_ROUTE", ws: "driver.ack" }',
-    detail: 'Ionic Capacitor Android driver receives push assignment and executes field pickup.',
-  },
-  {
-    step: '04',
-    label: 'Proof',
-    owner: 'Driver',
-    wsEvent: '{ guard: "MEDIA_HASH_OK", state: "PROOF_UPLOADED", ws: "audit.attached" }',
-    detail: 'Driver attaches completion proof before closing ticket, preventing unverified resolution.',
-  },
-  {
-    step: '05',
-    label: 'Track',
-    owner: 'All',
-    wsEvent: '{ guard: "POST_COMMIT", broadcast: "citizen+admin+driver", lock: false }',
-    detail: 'Post-commit WebSocket broadcast syncs citizen, admin, and field states without stale locks.',
+    wsEvent: '{ guard: "CAS_OK", state: "ASSIGNED->RESOLVED", ws: "ticket.resolved" }',
+    detail: 'Driver completes pickup and closes the ticket to RESOLVED with post-commit WebSocket broadcast.',
   },
 ];
 
@@ -64,17 +48,17 @@ const SCOS_ROLES = [
   {
     id: 'Citizen',
     desc: 'Submits civic reports with media attachments and tracks live post-commit ticket state transitions.',
-    stages: [0, 4],
+    stages: [0, 2],
   },
   {
     id: 'Admin',
     desc: 'Dispatches fleet workloads with strict compare-and-set transition rules preventing race conflicts.',
-    stages: [1, 4],
+    stages: [1, 2],
   },
   {
     id: 'Driver',
-    desc: 'Mobile Ionic Android client executing routes and uploading field proof-of-collection artifacts.',
-    stages: [2, 3, 4],
+    desc: 'Mobile Ionic Android client executing assigned routes and updating ticket state to RESOLVED.',
+    stages: [1, 2],
   },
 ] as const;
 
@@ -96,7 +80,7 @@ const DIRECTOR_WEIGHT_MODES = [
     label: '2× Balanced',
     thetaDeg: 18,
     similarity: 0.81,
-    note: 'Moderate director token emphasis sharpening auteur style grouping.',
+    note: 'Moderate director token emphasis sharpening director style grouping.',
     ranked: [
       { id: 'c3', title: 'Same-Director Feature', score: 0.81, tag: '2× Director Token' },
       { id: 'c1', title: 'Action / Ensemble Cluster', score: 0.61, tag: 'Genre + Cast Overlap' },
@@ -117,6 +101,143 @@ const DIRECTOR_WEIGHT_MODES = [
   },
 ] as const;
 
+const CAMAISection = React.memo(function CAMAISection() {
+  return (
+    <ScrollDepthStage id="camai">
+      <SpotlightBezel ariaLabel="CAMAI: Vehicle speed from video">
+        <div className="overflow-hidden rounded-[calc(1.5rem-6px)]">
+          <div className="px-6 py-3.5 bg-[#161A22] border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+            <span className="text-[#FF5526] font-semibold tracking-[0.02em] flex items-center gap-2">
+              <Car className="w-3.5 h-3.5" aria-hidden="true" />
+              CAMAI // Vehicle Speed from Video
+            </span>
+            <span className="text-[#B2B6C2]">
+              6 Vehicles · One Clip
+            </span>
+          </div>
+
+          <div className="p-6 md:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-3 max-w-2xl">
+              <h3 className="font-headline text-2xl sm:text-3xl font-bold text-[#F4F2ED] tracking-tight">
+                CAMAI
+              </h3>
+              <p className="text-sm sm:text-base text-[#B2B6C2] leading-relaxed">
+                Vehicle speed from traffic video with YOLO, ByteTrack and homography. 1.2 km/h mean difference from hand timing (6 vehicles, one clip).
+              </p>
+              <p className="text-xs font-mono text-[#848A99]">
+                Compared with hand timing, not radar; 13.0 km/h with hand-typed road length.
+              </p>
+              <div className="flex flex-wrap gap-2 pt-1">
+                {['YOLO11n / YOLO26s', 'OpenVINO', 'ByteTrack', 'Homography'].map((tech) => (
+                  <span
+                    key={tech}
+                    className="text-xs font-mono text-[#B2B6C2] bg-[#161A22] border border-white/[0.08] px-3 py-1 rounded-md hover:border-white/[0.2] transition-colors"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="shrink-0">
+              <MagneticWrap strength={0.16}>
+                <a
+                  href="https://github.com/PRAHULREDD/CAMAI"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="chamber-btn-primary rounded-full group pl-5 pr-2.5 py-2.5"
+                >
+                  <Github className="w-4 h-4" aria-hidden="true" />
+                  <span>CAMAI Repository</span>
+                  <span className="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </span>
+                </a>
+              </MagneticWrap>
+            </div>
+          </div>
+        </div>
+      </SpotlightBezel>
+    </ScrollDepthStage>
+  );
+});
+
+const TabmlSection = React.memo(function TabmlSection() {
+  return (
+    <ScrollDepthStage id="tabml">
+      <SpotlightBezel ariaLabel="tabml: Tabular data to ranked ONNX models">
+        <div className="overflow-hidden rounded-[calc(1.5rem-6px)]">
+          <div className="px-6 py-3.5 bg-[#161A22] border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+            <span className="text-[#FF5526] font-semibold tracking-[0.02em] flex items-center gap-2">
+              <Table2 className="w-3.5 h-3.5" aria-hidden="true" />
+              tabml // Tabular Data to Ranked ONNX Models
+            </span>
+            <span className="text-[#B2B6C2]">
+              ROC AUC 0.9940 CV · Breast Cancer Data
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
+            <div className="lg:col-span-6 p-6 md:p-8 flex flex-col justify-between gap-6">
+              <div className="space-y-3">
+                <h3 className="font-headline text-2xl sm:text-3xl font-bold text-[#F4F2ED] tracking-tight">
+                  tabml
+                </h3>
+                <p className="text-sm sm:text-base text-[#B2B6C2] leading-relaxed">
+                  Tabular data to ranked ONNX models. 0.9940 CV ROC-AUC on breast cancer data.
+                </p>
+                <p className="text-xs font-mono text-[#848A99]">
+                  Small benchmark; ~0.01 is noise.
+                </p>
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {['Tabular ML', 'ONNX Export', 'ROC AUC 0.9940 CV'].map((tech) => (
+                    <span
+                      key={tech}
+                      className="text-xs font-mono text-[#B2B6C2] bg-[#161A22] border border-white/[0.08] px-3 py-1 rounded-md hover:border-white/[0.2] transition-colors"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="shrink-0">
+                <MagneticWrap strength={0.16}>
+                  <a
+                    href="https://github.com/PRAHULREDD/tabml"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="chamber-btn-primary rounded-full group pl-5 pr-2.5 py-2.5"
+                  >
+                    <Github className="w-4 h-4" aria-hidden="true" />
+                    <span>tabml Repository</span>
+                    <span className="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </span>
+                  </a>
+                </MagneticWrap>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 p-6 md:p-8 bg-[#0C0E12] border-t lg:border-t-0 lg:border-l border-white/[0.08]">
+              <div className="rounded-xl overflow-hidden border border-white/[0.1] bg-[#F8F9FA]">
+                <img
+                  src={`${import.meta.env.BASE_URL}work/tabml.png`}
+                  alt="tabml leaderboard screenshot on breast cancer data showing SVM ranked first with CV ROC AUC 0.9940 and holdout 0.9950"
+                  width={1020}
+                  height={870}
+                  loading="lazy"
+                  className="w-full h-auto block"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </SpotlightBezel>
+    </ScrollDepthStage>
+  );
+});
+
 const SCOSSection = React.memo(function SCOSSection() {
   const shouldReduceMotion = useReducedMotion();
   const [scosRole, setScosRole] = useState<'Citizen' | 'Admin' | 'Driver'>('Citizen');
@@ -130,20 +251,20 @@ const SCOSSection = React.memo(function SCOSSection() {
     // Keep role boundary indicator synchronized with selected transition step
     if (idx === 0) setScosRole('Citizen');
     else if (idx === 1) setScosRole('Admin');
-    else if (idx === 2 || idx === 3) setScosRole('Driver');
+    else if (idx === 2) setScosRole('Driver');
   };
 
   return (
     <ScrollDepthStage id="scos">
-      <SpotlightBezel ariaLabel="System 03: Smart City Operations System (SCOS)">
+      <SpotlightBezel ariaLabel="SCOS: Smart Waste Collection and Management System">
         <div className="overflow-hidden rounded-[calc(1.5rem-6px)]">
           <div className="px-6 py-3.5 bg-[#161A22] border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
             <span className="text-[#FF5526] font-semibold tracking-[0.02em] flex items-center gap-1.5">
               <Radio className="w-3.5 h-3.5" aria-hidden="true" />
-              System 03 // Civic Fleet &amp; Async Operations Platform
+              College Project · Web + Android
             </span>
             <span className="text-[#B2B6C2]">
-              Pure Software Engineering · Zero AI/IoT Bloat
+              Full-Stack Web &amp; Android
             </span>
           </div>
 
@@ -152,10 +273,10 @@ const SCOSSection = React.memo(function SCOSSection() {
             <div className="lg:col-span-5 p-6 md:p-8 border-b lg:border-b-0 lg:border-r border-white/[0.08] flex flex-col justify-between gap-6">
               <div>
                 <h3 className="font-headline text-2xl sm:text-3xl font-bold text-[#F4F2ED] tracking-tight mb-3">
-                  SCOS — Smart City Operations System
+                  SCOS — Smart Waste Collection and Management System (college project)
                 </h3>
                 <p className="text-sm sm:text-base text-[#B2B6C2] leading-relaxed mb-5">
-                  Full-stack complaint intake, dispatch, and field fleet proof platform connecting citizens, web admins, and an Ionic Capacitor Android driver app behind compare-and-set state guards and post-commit WebSocket broadcasts.
+                  College project. Waste complaint app for web and Android, three roles, live updates.
                 </p>
 
                 <div className="flex flex-wrap gap-2 mb-6">
@@ -180,16 +301,40 @@ const SCOSSection = React.memo(function SCOSSection() {
               <div className="flex flex-wrap gap-3">
                 <MagneticWrap strength={0.18}>
                   <a
-                    href="https://github.com/PRAHULREDD/SCOS-App"
+                    href="https://scos-app.onrender.com/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="chamber-btn-primary rounded-full group pl-5 pr-2.5 py-2.5"
                   >
-                    <Github className="w-4 h-4" aria-hidden="true" />
-                    <span>SCOS Repository</span>
+                    <span>Launch Live Demo</span>
                     <span className="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                       <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </span>
+                  </a>
+                </MagneticWrap>
+
+                <MagneticWrap strength={0.14}>
+                  <a
+                    href="https://github.com/PRAHULREDD/SCOS-App"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="chamber-btn-secondary rounded-full px-5 py-2.5"
+                  >
+                    <Github className="w-4 h-4 text-[#FF5526]" aria-hidden="true" />
+                    <span>SCOS Repository</span>
+                  </a>
+                </MagneticWrap>
+
+                <MagneticWrap strength={0.14}>
+                  <a
+                    href="https://scos-app.onrender.com/docs"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="chamber-btn-secondary rounded-full px-4 py-2.5"
+                  >
+                    <Server className="w-4 h-4 text-[#FF5526]" aria-hidden="true" />
+                    <span>API Docs</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </a>
                 </MagneticWrap>
               </div>
@@ -216,7 +361,7 @@ const SCOSSection = React.memo(function SCOSSection() {
                             setScosStageIdx(r.stages[0]);
                           }}
                           aria-pressed={active}
-                          className={`relative px-3.5 py-2 sm:py-1.5 rounded-lg text-xs font-mono font-semibold active:scale-[0.96] transition-[color,transform] duration-100 cursor-pointer min-h-[40px] sm:min-h-[36px] ${
+                          className={`relative px-3.5 py-2 sm:py-1.5 rounded-lg text-xs font-mono font-semibold active:scale-[0.96] transition-[color,transform] duration-100 cursor-pointer min-h-[44px] ${
                             active ? 'text-white' : 'text-[#848A99] hover:text-[#F4F2ED]'
                           }`}
                         >
@@ -254,7 +399,7 @@ const SCOSSection = React.memo(function SCOSSection() {
                     />
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-5 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     {SCOS_STAGES.map((s, idx) => {
                       const isSelected = idx === scosStageIdx;
                       const isOwned = (activeScosRole.stages as readonly number[]).includes(idx);
@@ -336,7 +481,7 @@ const SCOSSection = React.memo(function SCOSSection() {
                   <div className="flex flex-wrap items-center gap-2 min-w-0">
                     <span className="inline-flex items-center gap-1.5 text-[#FF5526] shrink-0">
                       <Terminal className="w-3.5 h-3.5" aria-hidden="true" />
-                      WS_FRAME:
+                      Illustration:
                     </span>
                     <span className="text-[#F4F2ED] break-all sm:break-normal">{activeScosStage.wsEvent}</span>
                   </div>
@@ -354,188 +499,84 @@ const SCOSSection = React.memo(function SCOSSection() {
 });
 
 const EdgeVisionSection = React.memo(function EdgeVisionSection() {
-  const shouldReduceMotion = useReducedMotion();
   const [distanceMeters, setDistanceMeters] = useState<number>(3.5);
-  const [detectorMode, setDetectorMode] = useState<'modern' | 'haar'>('modern');
-  const [precisionMode, setPrecisionMode] = useState<'int8' | 'fp32'>('int8');
-
-  const isModernCv = detectorMode === 'modern';
 
   return (
     <ScrollDepthStage id="edge-ai">
-      <SpotlightBezel ariaLabel="System 02: Raspberry Pi Edge Vision & Optical Calibration">
+      <SpotlightBezel ariaLabel="Raspberry Pi Edge Vision & Optical Calibration">
         <div className="overflow-hidden rounded-[calc(1.5rem-6px)]">
           <div className="px-6 py-3.5 bg-[#161A22] border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
             <span className="text-[#F4F2ED] font-semibold tracking-[0.02em] flex items-center gap-1.5">
               <CircuitBoard className="w-3.5 h-3.5 text-[#FF5526]" aria-hidden="true" />
-              System 02 // Raspberry Pi Edge Computer Vision R&amp;D
+              Raspberry Pi Edge Computer Vision R&amp;D
             </span>
             <span className="inline-flex items-center gap-1.5 text-[#B2B6C2] bg-[#07080A] px-2.5 py-1 rounded border border-white/[0.1]">
               <Lock className="w-3 h-3 text-[#FF5526]" aria-hidden="true" />
-              Client Internships Held Under NDA
+              Details Under Company Policy
             </span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12">
-            {/* Left: 3D Single Raspberry Pi Viewport & Calibration Controls */}
-            <div className="lg:col-span-5 p-6 md:p-8 bg-[#0C0E12] border-b lg:border-b-0 lg:border-r border-white/[0.08] flex flex-col justify-between gap-5">
-              <div>
-                <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#07080A] border border-white/[0.1] mb-4">
-                  {[
-                    { id: 'haar' as const, label: 'Legacy Cascade' },
-                    { id: 'modern' as const, label: 'Modern Multi-Scale' },
-                  ].map((mode) => {
-                    const active = detectorMode === mode.id;
-                    return (
+            {/* Left: 3D Single Raspberry Pi Viewport */}
+            <div className="lg:col-span-5 p-6 md:p-8 bg-[#0C0E12] border-b lg:border-b-0 lg:border-r border-white/[0.08] flex flex-col justify-center">
+              <div className="rounded-xl bg-[#101319] border border-white/[0.09] p-4">
+                {/* Isolated Interactive 3D Single Raspberry Pi + Diverging Depth Frustum */}
+                <EdgeVision3D
+                  distanceMeters={distanceMeters}
+                  detectorMode="modern"
+                  precisionMode="int8"
+                />
+
+                <div>
+                  <div className="flex items-center justify-between text-xs font-mono text-[#B2B6C2] mb-1">
+                    <label htmlFor="face-range-slider">Camera Focal Range</label>
+                    <span className="text-[#F4F2ED] font-semibold metric-nums">
+                      {distanceMeters.toFixed(1)}m
+                    </span>
+                  </div>
+                  <input
+                    id="face-range-slider"
+                    type="range"
+                    min={1.5}
+                    max={6.0}
+                    step={0.5}
+                    value={distanceMeters}
+                    onChange={(e) => setDistanceMeters(parseFloat(e.target.value))}
+                    className="w-full accent-[#D93814] cursor-pointer min-h-[44px]"
+                  />
+                  <div className="flex items-center justify-between gap-1 mt-1">
+                    {[1.5, 3.0, 4.5, 6.0].map((preset) => (
                       <button
-                        key={mode.id}
+                        key={preset}
                         type="button"
-                        onClick={() => setDetectorMode(mode.id)}
-                        aria-pressed={active}
-                        className={`relative px-3 py-2 rounded-lg text-xs font-mono font-semibold active:scale-[0.97] transition-[color,transform] duration-100 cursor-pointer min-h-[40px] ${
-                          active ? 'text-white' : 'text-[#848A99] hover:text-[#F4F2ED]'
+                        onClick={() => setDistanceMeters(preset)}
+                        className={`px-2.5 py-1.5 min-h-[44px] min-w-[44px] rounded text-xs font-mono active:scale-[0.95] transition-[background-color,color,transform] duration-100 cursor-pointer ${
+                          Math.abs(distanceMeters - preset) < 0.01
+                            ? 'bg-[#D93814]/25 border border-[#FF5526]/40 text-[#FF5526] font-semibold'
+                            : 'text-[#848A99] hover:text-[#F4F2ED]'
                         }`}
                       >
-                        {active && (
-                          <motion.span
-                            layoutId={shouldReduceMotion ? undefined : 'cvModePill'}
-                            className={`absolute inset-0 rounded-lg ${
-                              mode.id === 'modern' ? 'bg-[#D93814]' : 'bg-[#161A22] border border-white/[0.14]'
-                            }`}
-                            transition={{ type: 'spring', bounce: 0, duration: 0.28 }}
-                            aria-hidden="true"
-                          />
-                        )}
-                        <span className="relative z-10">{mode.label}</span>
+                        {preset.toFixed(1)}m
                       </button>
-                    );
-                  })}
-                </div>
-
-                <div className="rounded-xl bg-[#101319] border border-white/[0.09] p-4">
-                  <div className="flex items-center justify-between text-xs font-mono text-[#B2B6C2] mb-2.5">
-                    <span className="flex items-center gap-1.5">
-                      <Crosshair className="w-3.5 h-3.5 text-[#FF5526]" aria-hidden="true" />
-                      Distance: {distanceMeters.toFixed(1)}m
-                    </span>
-                    <span className={isModernCv ? 'text-[#FF5526] font-semibold' : 'text-[#848A99]'}>
-                      {isModernCv ? 'Stable lock' : distanceMeters >= 4.0 ? 'Scale drift' : 'Coarse box'}
-                    </span>
-                  </div>
-
-                  {/* Isolated Interactive 3D Single Raspberry Pi + Diverging Depth Frustum */}
-                  <EdgeVision3D
-                    distanceMeters={distanceMeters}
-                    detectorMode={detectorMode}
-                    precisionMode={precisionMode}
-                  />
-
-                  <div>
-                    <div className="flex items-center justify-between text-xs font-mono text-[#B2B6C2] mb-1">
-                      <label htmlFor="face-range-slider">Camera Focal Range</label>
-                      <span className="text-[#F4F2ED] font-semibold metric-nums">
-                        {distanceMeters.toFixed(1)}m
-                      </span>
-                    </div>
-                    <input
-                      id="face-range-slider"
-                      type="range"
-                      min={1.5}
-                      max={6.0}
-                      step={0.5}
-                      value={distanceMeters}
-                      onChange={(e) => setDistanceMeters(parseFloat(e.target.value))}
-                      className="w-full accent-[#D93814] cursor-pointer min-h-[44px]"
-                    />
-                    <div className="flex items-center justify-between gap-1 mt-1">
-                      {[1.5, 3.0, 4.5, 6.0].map((preset) => (
-                        <button
-                          key={preset}
-                          type="button"
-                          onClick={() => setDistanceMeters(preset)}
-                          className={`px-2.5 py-1.5 min-h-[38px] rounded text-xs font-mono active:scale-[0.95] transition-[background-color,color,transform] duration-100 cursor-pointer ${
-                            Math.abs(distanceMeters - preset) < 0.01
-                              ? 'bg-[#D93814]/25 border border-[#FF5526]/40 text-[#FF5526] font-semibold'
-                              : 'text-[#848A99] hover:text-[#F4F2ED]'
-                          }`}
-                        >
-                          {preset.toFixed(1)}m
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Hardware Runtime Comparison Panel */}
-              <div className="rounded-xl bg-[#101319] border border-white/[0.09] p-4 space-y-3">
-                <div className="flex items-center justify-between text-xs font-mono">
-                  <span className="text-[#F4F2ED] font-semibold tracking-[0.02em]">
-                    Runtime Profile
-                  </span>
-                  <Activity className="w-3.5 h-3.5 text-[#FF5526]" aria-hidden="true" />
-                </div>
-                <div className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-[#07080A] border border-white/[0.1]">
-                  {[
-                    { id: 'fp32' as const, label: 'FP32 Baseline' },
-                    { id: 'int8' as const, label: 'Quantized Edge' },
-                  ].map((p) => (
-                    <button
-                      key={p.id}
-                      type="button"
-                      onClick={() => setPrecisionMode(p.id)}
-                      aria-pressed={precisionMode === p.id}
-                      className={`py-2 min-h-[40px] rounded text-xs font-mono font-semibold active:scale-[0.96] cursor-pointer transition-[background-color,color,transform] duration-100 ${
-                        precisionMode === p.id
-                          ? 'bg-[#D93814] text-white'
-                          : 'text-[#848A99] hover:text-[#F4F2ED]'
-                      }`}
-                    >
-                      {p.label}
-                    </button>
-                  ))}
-                </div>
-                <div className="divide-y divide-white/[0.08] text-xs font-mono">
-                  <div className="flex justify-between py-1.5 text-[#B2B6C2]">
-                    <span>Quantization Target</span>
-                    <span className="text-[#F4F2ED] font-semibold">
-                      {precisionMode === 'int8' ? 'INT8 Edge Graph' : 'FP32 Full Precision'}
-                    </span>
-                  </div>
-                  <div className="flex justify-between pt-1.5 text-[#B2B6C2]">
-                    <span>Thermal Budget</span>
-                    <span className="text-[#FF5526] font-semibold">
-                      {precisionMode === 'int8' ? 'High FPS · Low Thermal' : 'Baseline Reference'}
-                    </span>
+                    ))}
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Right: Narrative + Flow + Single Raspberry Pi Bench Visual */}
-            <div className="lg:col-span-7 p-6 md:p-8 lg:p-10 flex flex-col justify-between gap-6">
+            {/* Right: Narrative */}
+            <div className="lg:col-span-7 p-6 md:p-8 lg:p-10 flex flex-col justify-center gap-6">
               <div>
-                <h3 className="font-headline text-2xl sm:text-3xl font-bold text-[#F4F2ED] tracking-tight mb-3">
+                <h3 className="font-headline text-2xl sm:text-3xl font-bold text-[#F4F2ED] tracking-tight mb-4">
                   Raspberry Pi Edge Vision &amp; Face Detection
                 </h3>
 
-                <ProjectFlowDiagram
-                  accent="ember"
-                  nodes={[
-                    { label: 'CSI CAM' },
-                    { label: 'ALIGN', metric: 'Preprocess' },
-                    { label: 'RPI 5', metric: 'Host' },
-                    { label: 'EDGE CV', metric: 'Detect' },
-                    { label: 'EVENT', metric: 'Stream' },
-                  ]}
-                />
-
                 <p className="text-sm sm:text-base text-[#B2B6C2] leading-relaxed mb-5">
-                  Hands-on Raspberry Pi computer vision and face detection engineering across camera capture, frame preprocessing, quantized edge inference, and real-time event streaming under embedded thermal and compute budgets.
+                  Illustrative Raspberry Pi hardware visualization for face detection work. Specific model names, accuracy metrics, and internal architecture are withheld under company policy.
                 </p>
 
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {['Raspberry Pi 5', 'Python', 'OpenCV', 'ONNX Runtime', 'Face Detection', 'Quantization'].map((tech) => (
+                <div className="flex flex-wrap gap-2">
+                  {['Raspberry Pi 5', 'Computer Vision', 'Face Detection'].map((tech) => (
                     <span
                       key={tech}
                       className="text-xs font-mono text-[#B2B6C2] bg-[#161A22] border border-white/[0.08] px-3 py-1 rounded-md"
@@ -545,27 +586,6 @@ const EdgeVisionSection = React.memo(function EdgeVisionSection() {
                   ))}
                 </div>
               </div>
-
-              <motion.figure
-                initial={shouldReduceMotion ? false : { opacity: 0.4, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ type: 'spring', bounce: 0, duration: 0.4 }}
-                className="rounded-xl overflow-hidden border border-white/[0.09] bg-[#0C0E12]"
-              >
-                <img
-                  src={npuMacroImg}
-                  alt="Single Raspberry Pi 5 embedded vision bench rig beside optical glass prism"
-                  width={1408}
-                  height={768}
-                  loading="lazy"
-                  className="w-full h-44 sm:h-52 object-cover block"
-                />
-                <figcaption className="px-4 py-2.5 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-1.5 text-xs font-mono text-[#848A99]">
-                  <span>Embedded Vision Workbench // Raspberry Pi Host</span>
-                  <span className="text-[#F4F2ED]">Confidential Details Under NDA</span>
-                </figcaption>
-              </motion.figure>
             </div>
           </div>
         </div>
@@ -581,12 +601,12 @@ const MovieRecSysSection = React.memo(function MovieRecSysSection() {
 
   return (
     <ScrollDepthStage id="recsys">
-      <SpotlightBezel ariaLabel="System 04: Movie Recommendation Prototype">
+      <SpotlightBezel ariaLabel="Movie Recommendation Prototype">
         <div className="overflow-hidden rounded-[calc(1.5rem-6px)]">
           <div className="px-6 py-3.5 bg-[#161A22] border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
             <span className="text-[#FF5526] font-semibold tracking-[0.02em] flex items-center gap-2">
               <Film className="w-3.5 h-3.5" aria-hidden="true" />
-              System 04 // Content-Based Similarity Prototype
+              Content-Based Similarity Prototype
             </span>
             <span className="text-[#B2B6C2]">
               CountVectorizer · Cosine Neighborhood Sensitivity
@@ -599,22 +619,18 @@ const MovieRecSysSection = React.memo(function MovieRecSysSection() {
                 Movie Recommendation System
               </h3>
               <p className="text-sm sm:text-base text-[#B2B6C2] leading-relaxed">
-                Turns structured movie metadata (cast, keywords, genres, and director priority) into normalized{' '}
-                <code className="font-mono text-xs text-[#F4F2ED] bg-[#161A22] px-1.5 py-0.5 rounded border border-white/[0.1]">
-                  CountVectorizer(ngram_range=(1, 2), max_features=15000)
-                </code>{' '}
-                vectors ranked via cosine similarity. Illustrative sensitivity simulator shows how director multipliers re-sort candidate neighborhoods.
+                Movie recommender using cosine similarity over 45,000+ movies. My first ML project.
               </p>
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <MagneticWrap strength={0.16}>
                   <a
-                    href="https://github.com/PRAHULREDD/MovieRecSys-ML"
+                    href="https://github.com/PRAHULREDD/MovieRecommendationSystem-Using-ML"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="chamber-btn-secondary rounded-full pl-5 pr-3 py-2.5 group"
                   >
                     <Github className="w-4 h-4 text-[#FF5526]" aria-hidden="true" />
-                    <span>MovieRecSys-ML</span>
+                    <span>Repository</span>
                     <span className="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                       <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </span>
@@ -637,7 +653,7 @@ const MovieRecSysSection = React.memo(function MovieRecSysSection() {
                       type="button"
                       onClick={() => setDirectorWeightIdx(idx)}
                       aria-pressed={directorWeightIdx === idx}
-                      className={`relative px-2.5 py-1.5 min-h-[38px] sm:min-h-[36px] rounded text-xs font-mono font-semibold active:scale-[0.96] transition-[color,transform] duration-100 cursor-pointer ${
+                      className={`relative px-2.5 py-1.5 min-h-[44px] rounded text-xs font-mono font-semibold active:scale-[0.96] transition-[color,transform] duration-100 cursor-pointer ${
                         directorWeightIdx === idx ? 'text-white' : 'text-[#848A99] hover:text-[#F4F2ED]'
                       }`}
                     >
@@ -687,9 +703,9 @@ const MovieRecSysSection = React.memo(function MovieRecSysSection() {
                   </svg>
                 </div>
                 <div className="sm:col-span-7 space-y-2.5">
-                  <div className="flex justify-between text-xs font-mono">
-                    <span className="text-[#848A99]">Top Neighbor Cosine Score</span>
-                    <span className="text-[#FF5526] font-bold metric-nums">
+                  <div className="flex justify-between gap-2 text-xs font-mono">
+                    <span className="text-[#848A99]">Top Neighbor Cosine Score (Illustration)</span>
+                    <span className="text-[#FF5526] font-bold metric-nums shrink-0">
                       {Math.round(activeRec.similarity * 100)}%
                     </span>
                   </div>
@@ -711,7 +727,7 @@ const MovieRecSysSection = React.memo(function MovieRecSysSection() {
               {/* Smooth Position-Only Layout Reordering List (prevents text squish on mobile) */}
               <div className="pt-3 border-t border-white/[0.08] space-y-1.5">
                 <div className="text-xs font-mono text-[#848A99] tracking-[0.02em]">
-                  Illustrative Neighborhood Ranking
+                  Illustration · Sample Neighborhood Ranking
                 </div>
                 <div className="space-y-1.5">
                   {activeRec.ranked.map((row, rIdx) => (
@@ -765,9 +781,9 @@ export default function Projects() {
             </Reveal>
             <MaskedHeading delay={0.04}>
               <h2 className="font-headline font-bold text-3xl sm:text-5xl text-[#F4F2ED] tracking-tight">
-                Production ML,{' '}
+                Applied ML,{' '}
                 <span className="font-editorial italic font-normal text-[#B2B6C2]">
-                  Edge Vision &amp; Civic Ops
+                  Edge Vision &amp; Web Systems
                 </span>
               </h2>
             </MaskedHeading>
@@ -775,7 +791,7 @@ export default function Projects() {
           <div className="lg:col-span-5 lg:text-right">
             <Reveal direction="up" delay={0.08} distance={14}>
               <p className="text-sm sm:text-base text-[#B2B6C2] max-w-md lg:ml-auto leading-relaxed">
-                Interactive architectures inspecting 3D SVM manifolds, single-board Raspberry Pi vision, async WebSocket civic operations, and cosine similarity ranking.
+                CAMAI, tabml, JobSpark AI (RBF SVC), Raspberry Pi vision, SCOS Smart Waste Collection and Management System, and cosine similarity ranking.
               </p>
             </Reveal>
           </div>
@@ -783,6 +799,8 @@ export default function Projects() {
           <SectionRule />
         </div>
 
+        <CAMAISection />
+        <TabmlSection />
         <ProjectShowcase />
         <EdgeVisionSection />
         <SCOSSection />

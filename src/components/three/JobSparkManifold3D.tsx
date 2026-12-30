@@ -149,7 +149,7 @@ function JobSparkManifold3DBase({ mode, paused = false }: JobSparkManifold3DProp
     }
     root.add(smoteGroup);
 
-    // ── 3D Linear SVM Hyperplane (reuse planeGeometry to prevent EdgesGeometry leak) ──
+    // ── 3D RBF SVC Hyperplane (reuse planeGeometry to prevent EdgesGeometry leak) ──
     const planeGroup = new THREE.Group();
     const planeGeo = new THREE.PlaneGeometry(1.9, 1.9);
     const planeMat = new THREE.MeshBasicMaterial({
@@ -191,8 +191,8 @@ function JobSparkManifold3DBase({ mode, paused = false }: JobSparkManifold3DProp
     const inspectTargets: THREE.Object3D[] = [legitInst, fraudInst, smoteGroup, planeMesh];
     legitInst.userData.clusterLabel = 'LEGIT CLUSTER (17,014)';
     fraudInst.userData.clusterLabel = 'FRAUD ANCHOR (866)';
-    smoteGroup.userData.clusterLabel = 'SMOTE SYNTHETIC FOLDS';
-    planeMesh.userData.clusterLabel = 'LINEAR SVM MARGIN w·x + b = 0';
+    smoteGroup.userData.clusterLabel = 'SMOTE SYNTHETIC SAMPLES';
+    planeMesh.userData.clusterLabel = 'RBF SVC ILLUSTRATION';
 
     const updateSize = () => {
       const w = host.clientWidth || 380;
@@ -444,8 +444,8 @@ function JobSparkManifold3DBase({ mode, paused = false }: JobSparkManifold3DProp
     return (
       <div className="h-[224px] rounded-xl bg-[#07080A] border border-white/[0.09] flex items-center justify-center px-4 text-center text-xs font-mono text-[#B2B6C2]">
         {mode === 'smote'
-          ? 'SMOTE 50:50 Linear SVM Hyperplane (F1: 0.978 · Balanced Margin)'
-          : 'Naive Skewed 5:95 Majority Bias Collapse'}
+          ? 'SMOTE + RBF SVC (F1: 0.86)'
+          : 'Illustration · Naive Skewed 5:95 Bias'}
       </div>
     );
   }
@@ -467,7 +467,7 @@ function JobSparkManifold3DBase({ mode, paused = false }: JobSparkManifold3DProp
           ref={clusterBadgeRef}
           className="text-[#848A99] bg-[#101319]/90 px-2 py-0.5 rounded border border-white/[0.09] truncate"
         >
-          3D TF-IDF LATENT SPACE · DRAG TO ORBIT
+          ILLUSTRATION · 3D LATENT SPACE
         </span>
         <span className={mode === 'smote' ? 'text-[#FF5526] font-semibold shrink-0' : 'text-[#848A99] shrink-0'}>
           {mode === 'smote' ? 'OPT_MARGIN' : 'COLLAPSED'}

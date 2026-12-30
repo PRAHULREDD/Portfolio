@@ -28,19 +28,11 @@ const SOCIAL_PROFILES = [
   },
 ];
 
-const INQUIRY_TRACKS = [
-  { id: 'swe', label: 'Software & FastAPI Role', subject: 'Software Engineering / FastAPI Opportunity' },
-  { id: 'ml', label: 'Applied ML Role', subject: 'Applied ML Engineering Opportunity' },
-  { id: 'cv', label: 'Edge Vision / R&D', subject: 'Computer Vision & Edge AI Discussion' },
-] as const;
-
 export default function Contact() {
   const [copied, setCopied] = useState(false);
-  const [trackId, setTrackId] = useState<'swe' | 'ml' | 'cv'>('ml');
   const shouldReduceMotion = useReducedMotion();
 
-  const activeTrack = INQUIRY_TRACKS.find((t) => t.id === trackId) ?? INQUIRY_TRACKS[1];
-  const mailtoHref = `mailto:rahulreddyp24@gmail.com?subject=${encodeURIComponent(activeTrack.subject)}`;
+  const mailtoHref = 'mailto:rahulreddyp24@gmail.com';
 
   const handleCopyEmail = () => {
     if (navigator.clipboard) {
@@ -79,41 +71,6 @@ export default function Contact() {
               <p className="text-base sm:text-lg text-[#B2B6C2] max-w-xl leading-relaxed mb-6">
                 Open to software engineering, applied ML, and computer vision roles. Based in Chennai, India — open to relocation and remote teams.
               </p>
-            </Reveal>
-
-            {/* Quick Inquiry Intent Bar */}
-            <Reveal direction="up" delay={0.1} distance={14}>
-              <div className="mb-7 space-y-2">
-                <div className="text-xs font-mono text-[#848A99] tracking-[0.02em]">
-                  Select Conversation Focus
-                </div>
-                <div className="flex flex-wrap sm:inline-flex gap-1.5 p-1 rounded-xl bg-[#161A22] border border-white/[0.09]">
-                  {INQUIRY_TRACKS.map((track) => {
-                    const active = track.id === trackId;
-                    return (
-                      <button
-                        key={track.id}
-                        type="button"
-                        onClick={() => setTrackId(track.id)}
-                        aria-pressed={active}
-                        className={`relative px-3.5 py-2.5 sm:py-2 min-h-[44px] sm:min-h-[36px] rounded-lg text-xs font-mono font-semibold active:scale-[0.96] transition-[color,transform] duration-100 cursor-pointer ${
-                          active ? 'text-white' : 'text-[#B2B6C2] hover:text-[#F4F2ED]'
-                        }`}
-                      >
-                        {active && (
-                          <motion.span
-                            layoutId={shouldReduceMotion ? undefined : 'contactTrackPill'}
-                            className="absolute inset-0 rounded-lg bg-[#D93814]"
-                            transition={{ type: 'spring', bounce: 0, duration: 0.28 }}
-                            aria-hidden="true"
-                          />
-                        )}
-                        <span className="relative z-10">{track.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
             </Reveal>
 
             <Reveal direction="up" delay={0.12} distance={14}>
