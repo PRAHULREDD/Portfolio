@@ -552,7 +552,7 @@ function EdgeVision3DBase({
         ref={hostRef}
         role="img"
         tabIndex={0}
-        className="w-full h-full cursor-grab active:cursor-grabbing touch-none focus-visible:outline-2 focus-visible:outline-[#FF5526] focus-visible:-outline-offset-2"
+        className="w-full h-full cursor-grab active:cursor-grabbing touch-pan-y focus-visible:outline-2 focus-visible:outline-[#FF5526] focus-visible:-outline-offset-2"
         aria-label={`Interactive 3D Raspberry Pi 5 edge camera rig tracking subject at ${distanceMeters.toFixed(1)} meters. Drag or use arrow keys to orbit.`}
       />
       <div className="pointer-events-none absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between gap-2 text-xs font-mono">

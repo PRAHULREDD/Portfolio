@@ -459,7 +459,7 @@ function JobSparkManifold3DBase({ mode, paused = false }: JobSparkManifold3DProp
         ref={hostRef}
         role="img"
         tabIndex={0}
-        className="w-full h-full cursor-grab active:cursor-grabbing touch-none focus-visible:outline-2 focus-visible:outline-[#FF5526] focus-visible:-outline-offset-2"
+        className="w-full h-full cursor-grab active:cursor-grabbing touch-pan-y focus-visible:outline-2 focus-visible:outline-[#FF5526] focus-visible:-outline-offset-2"
         aria-label={`3D SVM Hyperplane visualization in ${mode} mode. Drag with pointer or use arrow keys to orbit.`}
       />
       <div className="pointer-events-none absolute top-2.5 left-3 right-3 flex items-center justify-between gap-2 text-xs font-mono">

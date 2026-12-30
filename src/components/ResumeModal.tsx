@@ -113,7 +113,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                 <a
                   href={`${import.meta.env.BASE_URL}Rahul_Reddy_Resume_Fresher.pdf`}
                   download="Rahul_Reddy_Resume_Fresher.pdf"
-                  className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 min-h-[40px] bg-[#D93814] hover:bg-[#E2411D] text-white active:scale-[0.96] transition-[background-color,transform] duration-100 rounded-lg font-mono font-semibold text-xs"
+                  className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 min-h-[40px] bg-[#D93814] hover:bg-[#B92D0E] text-white active:scale-[0.96] transition-[background-color,transform] duration-100 rounded-lg font-mono font-semibold text-xs"
                 >
                   <Download className="w-3.5 h-3.5" aria-hidden="true" />
                   <span className="hidden sm:inline">Download</span>

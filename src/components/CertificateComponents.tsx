@@ -105,7 +105,7 @@ export function CertificateCard({ cert, onView }: CertificateCardProps) {
             <a
               href={cert.pdfUrl}
               download
-              className="w-full text-center bg-[#D93814] hover:bg-[#E2411D] text-white py-2.5 min-h-[44px] rounded-full font-mono font-semibold text-xs transition-[background-color,transform] duration-150 active:scale-[0.96] flex items-center justify-center gap-1.5"
+              className="w-full text-center bg-[#D93814] hover:bg-[#B92D0E] text-white py-2.5 min-h-[44px] rounded-full font-mono font-semibold text-xs transition-[background-color,transform] duration-150 active:scale-[0.96] flex items-center justify-center gap-1.5"
               aria-label={`Download PDF for ${cert.title}`}
             >
               <Download className="w-3.5 h-3.5" aria-hidden="true" /> PDF
@@ -265,7 +265,7 @@ export function CertificateModal({ cert, isOpen, onClose }: CertificateModalProp
                 <a
                   href={cert.pdfUrl}
                   download
-                  className="flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] bg-[#D93814] hover:bg-[#E2411D] text-white active:scale-[0.96] transition-[background-color,transform] duration-100 rounded-lg font-mono font-semibold text-xs"
+                  className="flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] bg-[#D93814] hover:bg-[#B92D0E] text-white active:scale-[0.96] transition-[background-color,transform] duration-100 rounded-lg font-mono font-semibold text-xs"
                 >
                   <Download className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>PDF</span>

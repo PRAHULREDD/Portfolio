@@ -346,7 +346,7 @@ export default function QuickJumpModal({ isOpen, onClose, onOpenResume }: QuickJ
               Quick section and action jumper
             </h2>
             {/* Header Bar */}
-            <div className="px-4 py-3 bg-[#161A22] border-b border-white/[0.08] flex items-center gap-3 focus-within:border-[#FF5526]/65 transition-colors">
+            <div className="px-4 py-3 bg-[#161A22] border-b border-white/[0.08] flex items-center gap-3 focus-within:border-[#FF5526] focus-within:ring-1 focus-within:ring-[#FF5526]/70 transition-colors">
               <Search className="w-4 h-4 text-[#FF5526] shrink-0" aria-hidden="true" />
               <input
                 ref={inputRef}

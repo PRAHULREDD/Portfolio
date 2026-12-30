@@ -124,37 +124,39 @@ export default function Hero({ onOpenResume }: { onOpenResume: () => void }) {
       id="home"
       className="relative bg-[#07080A] text-[#F4F2ED] border-b border-white/[0.08]"
     >
-      {/* ═══ Floating Full-Page Sticky 3D Raspberry Pi 5 Stage (Never clips across #home -> #overview-bento) ═══ */}
-      <div className="sticky top-0 h-[100svh] w-full overflow-hidden z-0 -mb-[100svh] pointer-events-auto">
-        <HeroSpatialScene />
+      {/* ═══ Floating Full-Page Sticky 3D Raspberry Pi 5 Stage (Desktop >=1024px only; never behind phone text) ═══ */}
+      {isDesktop && (
+        <div className="sticky top-0 h-[100svh] w-full overflow-hidden z-0 -mb-[100svh] pointer-events-auto">
+          <HeroSpatialScene />
 
-        {/* Non-blocking Portal Focal Origin Anchor centered over floating RPi 5 core */}
-        <div
-          data-portal-disc="true"
-          aria-hidden="true"
-          className="pointer-events-none hidden lg:block absolute right-[24%] top-[47%] w-16 h-16 -translate-x-1/2 -translate-y-1/2 rounded-full"
-        />
+          {/* Non-blocking Portal Focal Origin Anchor centered over floating RPi 5 core */}
+          <div
+            data-portal-disc="true"
+            aria-hidden="true"
+            className="pointer-events-none hidden lg:block absolute right-[24%] top-[47%] w-16 h-16 -translate-x-1/2 -translate-y-1/2 rounded-full"
+          />
 
-        {/* Subtle Editorial Watermark Texture behind 3D Silicon */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none select-none absolute inset-x-0 bottom-16 lg:bottom-20 z-0 flex justify-center overflow-hidden opacity-[0.035]"
-        >
-          <span className="font-headline font-bold text-[22vw] leading-none tracking-[-0.05em] text-[#F4F2ED] whitespace-nowrap">
-            RPi 5 // BCM2712
-          </span>
+          {/* Subtle Editorial Watermark Texture behind 3D Silicon */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute inset-x-0 bottom-16 lg:bottom-20 z-0 flex justify-center overflow-hidden opacity-[0.035]"
+          >
+            <span className="font-headline font-bold text-[22vw] leading-none tracking-[-0.05em] text-[#F4F2ED] whitespace-nowrap">
+              RPi 5 // BCM2712
+            </span>
+          </div>
+
+          {/* Directional Legibility Scrim */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-[1]"
+            style={{
+              background:
+                'linear-gradient(90deg, rgba(7, 8, 10, 0.90) 0%, rgba(7, 8, 10, 0.52) 44%, rgba(7, 8, 10, 0.06) 100%)',
+            }}
+          />
         </div>
-
-        {/* Directional Legibility Scrim */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[1]"
-          style={{
-            background:
-              'linear-gradient(90deg, rgba(7, 8, 10, 0.90) 0%, rgba(7, 8, 10, 0.52) 44%, rgba(7, 8, 10, 0.06) 100%)',
-          }}
-        />
-      </div>
+      )}
 
       {/* ═══ Opening Hero Viewport Floating Over 3D RPi 5 Backdrop ═══ */}
       <div className="relative z-10 min-h-[100svh] w-full flex flex-col justify-between pointer-events-none">
@@ -173,7 +175,7 @@ export default function Hero({ onOpenResume }: { onOpenResume: () => void }) {
                     <span className="inline-flex rounded-full h-1.5 w-1.5 bg-[#FF5526] shrink-0" aria-hidden="true" />
                     <TextScramble
                       text="Applied AI/ML & Systems Engineer"
-                      className="font-mono text-xs font-medium tracking-[0.02em] text-[#F4F2ED]/95 whitespace-nowrap"
+                      className="font-mono text-xs font-medium tracking-[0.02em] text-[#F4F2ED]/95 sm:whitespace-nowrap"
                     />
                   </motion.div>
 
@@ -199,7 +201,7 @@ export default function Hero({ onOpenResume }: { onOpenResume: () => void }) {
                       >
                         at the
                       </motion.span>
-                    </motion.span>
+                    </motion.span>{' '}
                     <motion.span
                       style={{ x: line2ParallaxX, y: headlineParallaxY }}
                       className="block overflow-hidden pb-1"
@@ -305,15 +307,27 @@ export default function Hero({ onOpenResume }: { onOpenResume: () => void }) {
                     <span className="hidden sm:inline text-white/20" aria-hidden="true">|</span>
                     <span className="text-[#B2B6C2]">Chennai, IN · B.Tech AI &amp; DS (8.5 CGPA)</span>
                   </motion.div>
+
+                  {/* Isolated Mobile/Tablet 3D RPi 5 Stage (keeps text fully readable on <1024px) */}
+                  {!isDesktop && (
+                    <div className="pointer-events-auto mt-6 rounded-2xl overflow-hidden bg-[#0C0E12] border border-white/[0.1] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+                      <div className="relative h-[220px] sm:h-[260px] w-full">
+                        <HeroSpatialScene />
+                      </div>
+                      <div className="px-4 py-2 bg-[#101319] border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#848A99]">
+                        <span className="text-[#F4F2ED] font-medium">Interactive 3D RPi 5</span>
+                        <span>Drag to orbit</span>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
           </div>
         </div>
 
         {/* Clean Portal Entry & Overview Rail */}
-        <div className="chrome-translucent relative z-10 shrink-0 border-t border-white/[0.12] bg-[#07080A]/62 h-12 flex items-center pointer-events-auto">
-          <div className="container-studio flex items-center justify-between gap-4 text-xs font-mono text-[#B2B6C2]">
-            <span className="lg:hidden">Interactive 3D RPi 5 · Drag to orbit</span>
+        <div className="chrome-translucent relative z-10 shrink-0 border-t border-white/[0.12] bg-[#07080A]/62 min-h-12 py-1.5 flex items-center pointer-events-auto">
+          <div className="container-studio flex items-center justify-between gap-3 text-xs font-mono text-[#B2B6C2]">
             <span className="hidden lg:inline">Interactive 3D RPi 5 · Drag or use arrow keys to orbit</span>
 
             <button
@@ -321,13 +335,13 @@ export default function Hero({ onOpenResume }: { onOpenResume: () => void }) {
               onClick={() => stepPage(1)}
               aria-label="Enter Systems portal"
               title="Portal to Systems (or scroll past metrics)"
-              className="inline-flex items-center gap-2 text-[#F4F2ED] hover:text-[#FF5526] active:scale-[0.94] transition-[color,transform] duration-150 cursor-pointer"
+              className="inline-flex items-center gap-2 min-h-[44px] sm:min-h-[36px] whitespace-nowrap text-[#F4F2ED] hover:text-[#FF5526] active:scale-[0.94] transition-[color,transform] duration-150 cursor-pointer"
             >
               <span
                 aria-hidden="true"
-                className="w-[18px] h-[28px] rounded-full border-[1.5px] border-current flex justify-center pt-1.5"
+                className="w-[18px] h-[28px] rounded-full border-[1.5px] border-current flex justify-center pt-1.5 shrink-0"
               >
-                <span className="w-[2px] h-[5px] rounded-full bg-[#FF5526] animate-mouse-wheel" />
+                <span className="w-[2px] h-[5px] rounded-full bg-[#FF5526]" />
               </span>
               <span className="text-xs font-mono font-medium">Enter Portal</span>
             </button>
@@ -335,10 +349,10 @@ export default function Hero({ onOpenResume }: { onOpenResume: () => void }) {
             <a
               href="#overview-bento"
               onClick={(e) => scrollToTarget(e, 'overview-bento')}
-              className="inline-flex items-center gap-1.5 text-[#F4F2ED] hover:text-[#FF5526] active:scale-[0.96] transition-[color,transform] duration-100 font-medium"
+              className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[36px] whitespace-nowrap text-[#F4F2ED] hover:text-[#FF5526] active:scale-[0.96] transition-[color,transform] duration-100 font-medium"
             >
               <span>Metrics &amp; Systems</span>
-              <ArrowDown className="w-3.5 h-3.5 text-[#FF5526]" aria-hidden="true" />
+              <ArrowDown className="w-3.5 h-3.5 text-[#FF5526] shrink-0" aria-hidden="true" />
             </a>
           </div>
         </div>

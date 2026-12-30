@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react';
 
 interface Tilt3DCardProps {
@@ -21,8 +21,19 @@ export default function Tilt3DCard({
   glareTone = 'dark',
 }: Tilt3DCardProps) {
   const shouldReduceMotion = useReducedMotion();
+  const [canHover, setCanHover] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(hover: hover) and (pointer: fine)').matches : true,
+  );
   const cardRef = useRef<HTMLDivElement>(null);
   const rectRef = useRef<DOMRect | null>(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const sync = () => setCanHover(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   const px = useMotionValue(0);
   const py = useMotionValue(0);
@@ -78,7 +89,7 @@ export default function Tilt3DCard({
     gOpacity.set(0);
   };
 
-  if (shouldReduceMotion) {
+  if (shouldReduceMotion || !canHover) {
     return <div className={className}>{children}</div>;
   }
 

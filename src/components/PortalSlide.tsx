@@ -159,7 +159,7 @@ export default function PortalSlide({ index, children }: PortalSlideProps) {
                     <button
                       type="button"
                       onClick={() => navigateToPage(index - 1)}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#101319] border border-white/[0.1] text-[#B2B6C2] hover:text-[#F4F2ED] hover:border-white/[0.22] active:scale-[0.97] transition-[color,border-color,transform] duration-150 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[38px] rounded-full bg-[#101319] border border-white/[0.1] text-[#B2B6C2] hover:text-[#F4F2ED] hover:border-white/[0.22] active:scale-[0.97] transition-[color,border-color,transform] duration-150 cursor-pointer"
                     >
                       <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Prev: {prevPage.label}</span>
@@ -173,7 +173,7 @@ export default function PortalSlide({ index, children }: PortalSlideProps) {
                 <button
                   type="button"
                   onClick={() => navigateToPage((index + 1) % PORTAL_PAGES.length)}
-                  className="chrome-translucent inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#101319]/80 border border-white/[0.18] text-xs font-mono font-semibold text-[#F4F2ED] hover:border-[#FF5526] hover:text-[#FF5526] active:scale-[0.97] transition-[color,border-color,transform] duration-150 cursor-pointer"
+                  className="chrome-translucent inline-flex items-center gap-2.5 px-4 py-2.5 min-h-[44px] sm:min-h-[38px] rounded-full bg-[#101319]/80 border border-white/[0.18] text-xs font-mono font-semibold text-[#F4F2ED] hover:border-[#FF5526] hover:text-[#FF5526] active:scale-[0.97] transition-[color,border-color,transform] duration-150 cursor-pointer"
                 >
                   <span
                     className="w-2 h-2 rounded-full"

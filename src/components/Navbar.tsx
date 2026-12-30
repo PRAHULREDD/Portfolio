@@ -165,7 +165,7 @@ export default function Navbar({ onOpenResume, onOpenQuickJump }: NavbarProps) {
               <button
                 type="button"
                 onClick={onOpenResume}
-                className="group inline-flex items-center gap-2 pl-4 pr-2 py-1.5 rounded-full text-xs font-mono font-semibold bg-[#D93814] hover:bg-[#E2411D] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_8px_18px_-8px_rgba(0,0,0,0.85)] transition-[background-color,transform] duration-150 active:scale-[0.96] cursor-pointer"
+                className="group inline-flex items-center gap-2 pl-4 pr-2 py-1.5 rounded-full text-xs font-mono font-semibold bg-[#D93814] hover:bg-[#B92D0E] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_8px_18px_-8px_rgba(0,0,0,0.85)] transition-[background-color,transform] duration-150 active:scale-[0.96] cursor-pointer"
               >
                 <span>Resume</span>
                 <span className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">

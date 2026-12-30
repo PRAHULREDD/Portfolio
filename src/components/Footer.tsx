@@ -62,7 +62,7 @@ export default function Footer({ onOpenResume }: { onOpenResume: () => void }) {
                   e.preventDefault();
                   navigateToSection('projects');
                 }}
-                className="text-sm text-[#B2B6C2] hover:text-[#FF5526] transition-colors w-fit py-1.5 min-h-[34px] inline-flex items-center"
+                className="text-sm text-[#B2B6C2] hover:text-[#FF5526] transition-colors w-fit py-1.5 min-h-[44px] sm:min-h-[34px] inline-flex items-center"
               >
                 Systems &amp; Projects
               </a>
@@ -72,7 +72,7 @@ export default function Footer({ onOpenResume }: { onOpenResume: () => void }) {
                   e.preventDefault();
                   navigateToSection('experience');
                 }}
-                className="text-sm text-[#B2B6C2] hover:text-[#FF5526] transition-colors w-fit py-1.5 min-h-[34px] inline-flex items-center"
+                className="text-sm text-[#B2B6C2] hover:text-[#FF5526] transition-colors w-fit py-1.5 min-h-[44px] sm:min-h-[34px] inline-flex items-center"
               >
                 Experience
               </a>
@@ -82,7 +82,7 @@ export default function Footer({ onOpenResume }: { onOpenResume: () => void }) {
                   e.preventDefault();
                   navigateToSection('skills');
                 }}
-                className="text-sm text-[#B2B6C2] hover:text-[#FF5526] transition-colors w-fit py-1.5 min-h-[34px] inline-flex items-center"
+                className="text-sm text-[#B2B6C2] hover:text-[#FF5526] transition-colors w-fit py-1.5 min-h-[44px] sm:min-h-[34px] inline-flex items-center"
               >
                 Capabilities
               </a>
@@ -92,7 +92,7 @@ export default function Footer({ onOpenResume }: { onOpenResume: () => void }) {
                   e.preventDefault();
                   navigateToSection('about');
                 }}
-                className="text-sm text-[#B2B6C2] hover:text-[#FF5526] transition-colors w-fit py-1.5 min-h-[34px] inline-flex items-center"
+                className="text-sm text-[#B2B6C2] hover:text-[#FF5526] transition-colors w-fit py-1.5 min-h-[44px] sm:min-h-[34px] inline-flex items-center"
               >
                 Profile
               </a>
@@ -102,7 +102,7 @@ export default function Footer({ onOpenResume }: { onOpenResume: () => void }) {
                   e.preventDefault();
                   navigateToSection('education');
                 }}
-                className="text-sm text-[#B2B6C2] hover:text-[#FF5526] transition-colors w-fit py-1.5 min-h-[34px] inline-flex items-center"
+                className="text-sm text-[#B2B6C2] hover:text-[#FF5526] transition-colors w-fit py-1.5 min-h-[44px] sm:min-h-[34px] inline-flex items-center"
               >
                 Credentials
               </a>
@@ -112,14 +112,14 @@ export default function Footer({ onOpenResume }: { onOpenResume: () => void }) {
                   e.preventDefault();
                   navigateToSection('contact');
                 }}
-                className="text-sm text-[#B2B6C2] hover:text-[#FF5526] transition-colors w-fit py-1.5 min-h-[34px] inline-flex items-center"
+                className="text-sm text-[#B2B6C2] hover:text-[#FF5526] transition-colors w-fit py-1.5 min-h-[44px] sm:min-h-[34px] inline-flex items-center"
               >
                 Contact
               </a>
               <button
                 type="button"
                 onClick={onOpenResume}
-                className="text-sm text-[#B2B6C2] hover:text-[#FF5526] transition-colors text-left w-fit py-1.5 min-h-[34px] inline-flex items-center cursor-pointer"
+                className="text-sm text-[#B2B6C2] hover:text-[#FF5526] transition-colors text-left w-fit py-1.5 min-h-[44px] sm:min-h-[34px] inline-flex items-center cursor-pointer"
               >
                 Resume PDF
               </button>

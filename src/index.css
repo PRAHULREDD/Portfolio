@@ -79,6 +79,10 @@
       transition-property: opacity, color, background-color, border-color !important;
       transition-duration: 150ms !important;
     }
+
+    .animate-marquee {
+      animation: none !important;
+    }
   }
 
   @media (prefers-reduced-transparency: reduce) {
@@ -211,7 +215,7 @@
     @apply transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)];
   }
   .chamber-btn-primary:hover {
-    background-color: #E2411D;
+    background-color: #B92D0E;
     transform: translateY(-1px);
   }
   .chamber-btn-primary:active {
@@ -230,24 +234,6 @@
     border-color: rgba(244, 242, 237, 0.28);
     background-color: #161A22;
   }
-  @keyframes mouseWheelScroll {
-    0% {
-      transform: translateY(0);
-      opacity: 0.95;
-    }
-    70% {
-      transform: translateY(8px);
-      opacity: 0;
-    }
-    100% {
-      transform: translateY(0);
-      opacity: 0;
-    }
-  }
-  .animate-mouse-wheel {
-    animation: mouseWheelScroll 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-  }
-
   .chamber-btn-secondary:active {
     transform: scale(0.96);
   }

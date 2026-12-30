@@ -67,7 +67,7 @@ export default function MagneticWrap({
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
       style={{ x: sx, y: sy }}
-      className={`inline-block hover:will-change-transform ${className}`}
+      className={`inline-block ${className}`}
     >
       {children}
     </motion.div>

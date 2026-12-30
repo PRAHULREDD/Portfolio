@@ -241,7 +241,7 @@ const SkillDomainCard = React.memo(function SkillDomainCard({
                     type="button"
                     aria-pressed={isDirect}
                     onClick={() => onSelectSkill(skill.name)}
-                    className={`px-3.5 py-2 min-h-[36px] rounded-lg border text-xs font-mono active:scale-[0.96] cursor-pointer transition-[background-color,border-color,color,opacity,transform] duration-100 ${getChipClasses(
+                    className={`px-3.5 py-2 min-h-[44px] sm:min-h-[36px] rounded-lg border text-xs font-mono active:scale-[0.96] cursor-pointer transition-[background-color,border-color,color,opacity,transform] duration-100 ${getChipClasses(
                       skill.level,
                       isHighlighted,
                       isDirect,
@@ -355,7 +355,7 @@ export default function Skills() {
                   e.preventDefault();
                   navigateToSection(proj.href);
                 }}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-md bg-[#161A22] border border-white/[0.1] hover:border-[#FF5526] active:scale-[0.96] text-[#FF5526] font-semibold transition-[border-color,transform] duration-100"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-md bg-[#161A22] border border-white/[0.1] hover:border-[#FF5526] active:scale-[0.96] text-[#FF5526] font-semibold transition-[border-color,transform] duration-100"
               >
                 <span>{proj.label}</span>
                 <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
