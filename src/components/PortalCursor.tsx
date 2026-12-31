@@ -23,17 +23,20 @@ export default function PortalCursor() {
   useEffect(() => {
     if (shouldReduceMotion) {
       setPointerFine(false);
+      document.documentElement.classList.remove('portal-cursor-none');
       return;
     }
 
     const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
     const sync = () => {
       setPointerFine(mq.matches);
+      document.documentElement.classList.toggle('portal-cursor-none', mq.matches);
     };
     sync();
     mq.addEventListener('change', sync);
     return () => {
       mq.removeEventListener('change', sync);
+      document.documentElement.classList.remove('portal-cursor-none');
     };
   }, [shouldReduceMotion]);
 
