@@ -49,6 +49,12 @@
     cursor: none !important;
   }
 
+  html.portal-cursor-none,
+  html.portal-cursor-none body,
+  html.portal-cursor-none * {
+    cursor: none !important;
+  }
+
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-headline);
   }

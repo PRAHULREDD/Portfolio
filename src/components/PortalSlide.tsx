@@ -153,7 +153,7 @@ export default function PortalSlide({ index, children }: PortalSlideProps) {
             {children}
 
             {/* Portal Gateway Bar at the Base of Every Chapter */}
-            <div className="bg-[#07080A] border-t border-white/[0.08] py-8 sm:py-10">
+            <div className="bg-[#07080A] border-t border-white/[0.08] pt-8 pb-20 sm:py-10">
               <div className="container-studio flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div className="flex items-center gap-3 text-xs font-mono text-[#848A99]">
                   {prevPage && (
@@ -171,7 +171,7 @@ export default function PortalSlide({ index, children }: PortalSlideProps) {
                 <button
                   type="button"
                   onClick={() => navigateToPage((index + 1) % PORTAL_PAGES.length)}
-                  className="chrome-translucent inline-flex items-center gap-2.5 px-4 py-2.5 min-h-[44px] sm:min-h-[38px] rounded-full bg-[#101319]/80 border border-white/[0.18] text-xs font-mono font-semibold text-[#F4F2ED] hover:border-[#FF5526] hover:text-[#FF5526] active:scale-[0.97] transition-[color,border-color,transform] duration-150 cursor-pointer"
+                  className="chrome-translucent sm:mr-14 inline-flex items-center gap-2.5 px-4 py-2.5 min-h-[44px] sm:min-h-[38px] rounded-full bg-[#101319]/80 border border-white/[0.18] text-xs font-mono font-semibold text-[#F4F2ED] hover:border-[#FF5526] hover:text-[#FF5526] active:scale-[0.97] transition-[color,border-color,transform] duration-150 cursor-pointer"
                 >
                   <span
                     className="w-2 h-2 rounded-full"

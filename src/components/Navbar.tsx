@@ -79,7 +79,7 @@ export default function Navbar() {
             ? { duration: 0.12 }
             : { delay: 0.08, type: 'spring', bounce: 0, duration: 0.38 }
         }
-        className="chrome-translucent pointer-events-auto max-w-[1380px] mx-auto rounded-2xl border border-white/[0.18] bg-[#0C0E12]/94 lg:bg-[#0C0E12]/62 text-[#F4F2ED] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-1px_0_rgba(255,255,255,0.06),0_22px_50px_-14px_rgba(0,0,0,0.82)]"
+        className="chrome-translucent pointer-events-auto max-w-[1380px] mx-auto rounded-2xl border border-white/[0.18] bg-[#0C0E12]/94 text-[#F4F2ED] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-1px_0_rgba(255,255,255,0.06),0_22px_50px_-14px_rgba(0,0,0,0.82)]"
       >
         <nav aria-label="Primary navigation" className="px-4 sm:px-5 xl:px-6 h-[60px] flex items-center justify-between gap-2 xl:gap-3">
           {/* Monogram & Wordmark */}

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react';
-import { ArrowDown, ArrowRight, ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowDown, ArrowRight, Github, Linkedin, Mail } from 'lucide-react';
 import HeroSpatialScene from './three/HeroSpatialScene';
 import MagneticWrap from './motion/MagneticWrap';
 import SpotlightBezel from './motion/SpotlightBezel';
@@ -23,6 +23,14 @@ interface BenchmarkSpec {
 const BENCHMARKS: BenchmarkSpec[] = [
   {
     index: '01',
+    metric: PROJECT_METRICS.pipra.accuracy,
+    fillPercent: 93,
+    title: 'Face Recognition on RPi 5',
+    detail: `${PROJECT_METRICS.pipra.stack} · ${PROJECT_METRICS.pipra.range} range`,
+    targetId: 'edge-ai',
+  },
+  {
+    index: '02',
     metric: PROJECT_METRICS.camai.meanDiffLabel,
     countVal: PROJECT_METRICS.camai.meanDiffKmh,
     countDecimals: 1,
@@ -33,28 +41,20 @@ const BENCHMARKS: BenchmarkSpec[] = [
     targetId: 'camai',
   },
   {
-    index: '02',
-    metric: PROJECT_METRICS.tabml.cvRocAuc,
-    fillPercent: 99,
-    title: 'tabml',
-    detail: `ROC AUC CV · ${PROJECT_METRICS.tabml.dataset} · ONNX export`,
-    targetId: 'tabml',
-  },
-  {
     index: '03',
     metric: PROJECT_METRICS.jobspark.precision,
     fillPercent: PROJECT_METRICS.jobspark.precisionVal,
-    title: 'JobSpark AI Fraud Engine',
+    title: 'JobSpark AI',
     detail: `Precision · ${PROJECT_METRICS.jobspark.recall} recall · F1 ${PROJECT_METRICS.jobspark.f1} · one split`,
     targetId: 'jobspark',
   },
   {
     index: '04',
-    metric: 'SCOS',
-    fillPercent: 100,
-    title: 'Smart Waste Collection',
-    detail: 'College project · FastAPI · WebSockets',
-    targetId: 'scos',
+    metric: PROJECT_METRICS.tabml.cvRocAuc,
+    fillPercent: 99,
+    title: 'tabml',
+    detail: `CV ROC-AUC · ${PROJECT_METRICS.tabml.dataset}`,
+    targetId: 'tabml',
   },
 ];
 
@@ -143,7 +143,7 @@ export default function Hero() {
             className="pointer-events-none select-none absolute inset-x-0 bottom-16 lg:bottom-20 z-0 flex justify-center overflow-hidden opacity-[0.035]"
           >
             <span className="font-headline font-bold text-[22vw] leading-none tracking-[-0.05em] text-[#F4F2ED] whitespace-nowrap">
-              RPi 5 // BCM2712
+              RPi 5 · BCM2712
             </span>
           </div>
 
@@ -165,7 +165,7 @@ export default function Hero() {
         <div className="container-studio relative flex-1 min-h-0 flex flex-col justify-center pt-28 pb-8 sm:pt-32 sm:pb-10 lg:pt-24 lg:pb-6 pointer-events-none">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Left Hero Narrative Typography Column */}
-            <div className="lg:col-span-7 relative">
+            <div className="lg:col-span-6 relative">
               <div>
                   <motion.div
                     initial={shouldReduceMotion ? false : { opacity: 0, y: 14, scale: 0.97 }}
@@ -248,7 +248,7 @@ export default function Hero() {
                         onClick={(e) => scrollToTarget(e, 'projects')}
                         className="chamber-btn-primary group pl-6 pr-2.5 py-2.5"
                       >
-                        <span>Explore Shipped Systems</span>
+                        <span>View projects</span>
                         <span className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                           <ArrowRight className="w-4 h-4" aria-hidden="true" />
                         </span>
@@ -365,19 +365,15 @@ export default function Hero() {
             <div className="flex items-center justify-between text-xs font-mono text-[#B2B6C2]">
               <span className="inline-flex items-center gap-2 text-[#FF5526] font-semibold">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#FF5526]" aria-hidden="true" />
-                <span>{BENCHMARKS[0].index} // Vehicle Speed</span>
+                <span>{BENCHMARKS[0].index} · Face Recognition</span>
               </span>
               <span className="px-2.5 py-1 rounded-md bg-[#161A22] border border-white/[0.1] text-[#F4F2ED]">
-                6 Vehicles · 1 Clip
+                Pipra Solutions
               </span>
             </div>
             <div>
               <div className="font-headline font-bold text-4xl sm:text-5xl text-[#F4F2ED] group-hover:text-[#FF5526] transition-colors metric-nums tracking-tight">
-                <CountUp
-                  end={BENCHMARKS[0].countVal ?? PROJECT_METRICS.camai.meanDiffKmh}
-                  decimals={BENCHMARKS[0].countDecimals ?? 1}
-                  suffix={BENCHMARKS[0].countSuffix ?? ' km/h'}
-                />
+                {BENCHMARKS[0].metric}
               </div>
               <div className="text-lg font-headline font-bold text-[#F4F2ED] mt-2">
                 {BENCHMARKS[0].title}
@@ -387,8 +383,8 @@ export default function Hero() {
               </div>
             </div>
             <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between text-xs font-mono text-[#848A99]">
-              <span>Vehicle speed estimation from video</span>
-              <ArrowUpRight className="w-4 h-4 text-[#FF5526] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+              <span>Internship work · RPi 5</span>
+              <ArrowRight className="w-4 h-4 text-[#FF5526] transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </div>
           </SpotlightBezel>
         </motion.a>
@@ -409,13 +405,17 @@ export default function Hero() {
             <div className="flex items-center justify-between text-xs font-mono text-[#B2B6C2]">
               <span className="inline-flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#FF5526]" aria-hidden="true" />
-                <span>{BENCHMARKS[1].index} // Tabular ML</span>
+                <span>{BENCHMARKS[1].index} · Vehicle Speed</span>
               </span>
-              <ArrowUpRight className="w-4 h-4 text-[#848A99] group-hover:text-[#FF5526] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+              <ArrowRight className="w-4 h-4 text-[#848A99] group-hover:text-[#FF5526] transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </div>
             <div>
-              <div className="font-headline font-bold text-3xl sm:text-4xl text-[#F4F2ED] group-hover:text-[#FF5526] transition-colors tracking-tight">
-                {BENCHMARKS[1].metric}
+              <div className="font-headline font-bold text-3xl sm:text-4xl text-[#F4F2ED] group-hover:text-[#FF5526] transition-colors metric-nums tracking-tight">
+                <CountUp
+                  end={BENCHMARKS[1].countVal ?? PROJECT_METRICS.camai.meanDiffKmh}
+                  decimals={BENCHMARKS[1].countDecimals ?? 1}
+                  suffix={BENCHMARKS[1].countSuffix ?? ' km/h'}
+                />
               </div>
               <div className="text-base font-headline font-bold text-[#F4F2ED] mt-2">
                 {BENCHMARKS[1].title}
@@ -425,8 +425,8 @@ export default function Hero() {
               </div>
             </div>
             <div className="pt-4 border-t border-white/[0.08] flex flex-wrap gap-2 text-xs font-mono">
-              <span className="px-2.5 py-1 rounded-md bg-[#161A22] border border-white/[0.09] text-[#F4F2ED]">ONNX Export</span>
-              <span className="px-2.5 py-1 rounded-md bg-[#161A22] border border-white/[0.09] text-[#B2B6C2]">Breast Cancer</span>
+              <span className="px-2.5 py-1 rounded-md bg-[#161A22] border border-white/[0.09] text-[#F4F2ED]">YOLO + ByteTrack</span>
+              <span className="px-2.5 py-1 rounded-md bg-[#161A22] border border-white/[0.09] text-[#B2B6C2]">6 Vehicles · 1 Clip</span>
             </div>
           </SpotlightBezel>
         </motion.a>
@@ -448,7 +448,7 @@ export default function Hero() {
             >
               <div className="flex items-center justify-between text-xs font-mono text-[#848A99]">
                 <span>{item.index}</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#848A99] group-hover:text-[#FF5526] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#848A99] group-hover:text-[#FF5526] transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
               </div>
               <div>
                 <div className="font-headline font-bold text-2xl text-[#F4F2ED] group-hover:text-[#FF5526] transition-colors tracking-tight">

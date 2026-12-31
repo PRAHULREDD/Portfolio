@@ -34,7 +34,7 @@ export default function Hackathons() {
           <div className="lg:col-span-7">
             <Reveal direction="up" distance={16}>
               <TextScramble
-                text="06 // National Competitions"
+                text="06 · National Competitions"
                 className="text-xs font-mono font-semibold text-[#FF5526] tracking-[0.04em] mb-3 inline-block"
               />
             </Reveal>

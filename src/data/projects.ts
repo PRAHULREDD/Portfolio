@@ -1,4 +1,13 @@
 export const PROJECT_METRICS = {
+  pipra: {
+    accuracy: '93%',
+    range: '6 m',
+    chipAccuracy: '93% accuracy at 6 m',
+    stack: 'SCRFD + FaceNet',
+    runtime: 'ONNX Runtime',
+    summary: 'Internship work. Code is private.',
+    badge: 'Internship project · PIPRA Solutions · Jul–Oct 2025',
+  },
   camai: {
     meanDiffKmh: 1.2,
     meanDiffLabel: '1.2 km/h',

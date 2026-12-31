@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import {
+  ArrowRight,
   ArrowUpRight,
   Car,
   CircuitBoard,
@@ -103,7 +104,7 @@ const CAMAISection = React.memo(function CAMAISection() {
           <div className="px-6 py-3.5 bg-[#161A22] border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
             <span className="text-[#FF5526] font-semibold tracking-[0.02em] flex items-center gap-2">
               <Car className="w-3.5 h-3.5" aria-hidden="true" />
-              CAMAI // Vehicle Speed from Video
+              CAMAI · Vehicle Speed from Video
             </span>
             <span className="text-[#B2B6C2]">
               6 Vehicles · One Clip
@@ -164,7 +165,7 @@ const TabmlSection = React.memo(function TabmlSection() {
           <div className="px-6 py-3.5 bg-[#161A22] border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
             <span className="text-[#FF5526] font-semibold tracking-[0.02em] flex items-center gap-2">
               <Table2 className="w-3.5 h-3.5" aria-hidden="true" />
-              tabml // Tabular Data to Ranked ONNX Models
+              tabml · Tabular Data to Ranked ONNX Models
             </span>
             <span className="text-[#B2B6C2]">
               ROC AUC {PROJECT_METRICS.tabml.cvRocAuc} CV · Breast Cancer Data
@@ -497,8 +498,8 @@ const EdgeVisionSection = React.memo(function EdgeVisionSection() {
               }}
               className="inline-flex items-center gap-1.5 text-[#B2B6C2] bg-[#07080A] px-2.5 py-1 rounded border border-white/[0.1] hover:border-[#FF5526] hover:text-[#F4F2ED] active:scale-[0.97] transition-[border-color,color,transform] duration-100 min-h-[44px] sm:min-h-[28px]"
             >
-              <span>Internship project · PIPRA Solutions · Jul-Oct 2025</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#FF5526] shrink-0" aria-hidden="true" />
+              <span>{PROJECT_METRICS.pipra.badge}</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#FF5526] shrink-0" aria-hidden="true" />
             </a>
           </div>
 
@@ -561,11 +562,11 @@ const EdgeVisionSection = React.memo(function EdgeVisionSection() {
                 </h3>
 
                 <p className="text-sm sm:text-base text-[#B2B6C2] leading-relaxed mb-5">
-                  My internship work. Code belongs to the company.
+                  {PROJECT_METRICS.pipra.summary}
                 </p>
 
                 <div className="flex flex-wrap gap-2">
-                  {['SCRFD + FaceNet', 'ONNX Runtime', '93% accuracy at 6 m'].map((tech) => (
+                  {[PROJECT_METRICS.pipra.stack, PROJECT_METRICS.pipra.runtime, PROJECT_METRICS.pipra.chipAccuracy].map((tech) => (
                     <span
                       key={tech}
                       className="text-xs font-mono text-[#B2B6C2] bg-[#161A22] border border-white/[0.08] px-3 py-1 rounded-md"
@@ -686,9 +687,6 @@ const MovieRecSysSection = React.memo(function MovieRecSysSection() {
                     <text x="114" y="20" fill="#B2B6C2" fontSize="10" fontFamily="monospace">
                       REF_AXIS
                     </text>
-                    <text x="134" y="76" fill="#FF5526" fontSize="11" fontFamily="monospace">
-                      θ ≈ {activeRec.thetaDeg}°
-                    </text>
                   </svg>
                 </div>
                 <div className="sm:col-span-7 space-y-2.5">
@@ -750,7 +748,7 @@ export default function Projects() {
           <div className="lg:col-span-7">
             <Reveal direction="up" distance={14}>
               <TextScramble
-                text="01 // Selected Engineering Systems"
+                text="01 · Selected Engineering Projects"
                 className="text-xs font-mono font-semibold text-[#FF5526] tracking-[0.04em] mb-3 inline-block"
               />
             </Reveal>
@@ -763,21 +761,14 @@ export default function Projects() {
               </h2>
             </MaskedHeading>
           </div>
-          <div className="lg:col-span-5 lg:text-right">
-            <Reveal direction="up" delay={0.08} distance={14}>
-              <p className="text-sm sm:text-base text-[#B2B6C2] max-w-md lg:ml-auto leading-relaxed">
-                CAMAI, tabml, JobSpark AI (RBF SVC), Raspberry Pi vision, SCOS Smart Waste Collection and Management System, and cosine similarity ranking.
-              </p>
-            </Reveal>
-          </div>
           </div>
           <SectionRule />
         </div>
 
-        <CAMAISection />
-        <TabmlSection />
-        <ProjectShowcase />
         <EdgeVisionSection />
+        <CAMAISection />
+        <ProjectShowcase />
+        <TabmlSection />
         <SCOSSection />
         <MovieRecSysSection />
       </div>

@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { motion, useScroll, useTransform, useSpring, useReducedMotion, type MotionValue } from 'motion/react';
-import { CheckCircle2, Download, Calendar, MapPin, Building2, Eye, ArrowUpRight } from 'lucide-react';
+import { CheckCircle2, Download, Calendar, MapPin, Building2, Eye, ArrowRight } from 'lucide-react';
 import Reveal, { MaskedHeading, ScrollDepthStage, SectionRule } from './motion/Reveal';
 import SpotlightBezel from './motion/SpotlightBezel';
 import MagneticWrap from './motion/MagneticWrap';
@@ -141,7 +141,7 @@ function ExperienceRow({
           <article className="overflow-hidden rounded-[calc(1.5rem-6px)]">
             <div className="px-6 py-3.5 bg-[#161A22] border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
               <span className="text-[#FF5526] font-semibold tracking-[0.02em] flex items-center gap-2">
-                Track 0{index + 1} // {exp.domain}
+                Track 0{index + 1} · {exp.domain}
               </span>
               <span className="text-[#B2B6C2]">{exp.duration}</span>
             </div>
@@ -173,7 +173,7 @@ function ExperienceRow({
                 </div>
               </div>
 
-              <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
+              <ul className="grid grid-cols-1 gap-3 mb-6">
                 {exp.achievements.map((achievement, i) => (
                   <motion.li
                     key={i}
@@ -225,7 +225,7 @@ function ExperienceRow({
                         className="chamber-btn-secondary py-2 px-4 text-xs font-mono min-h-[44px]"
                       >
                         <span>See project</span>
-                        <ArrowUpRight className="w-4 h-4 text-[#FF5526]" aria-hidden="true" />
+                        <ArrowRight className="w-4 h-4 text-[#FF5526]" aria-hidden="true" />
                       </a>
                     </MagneticWrap>
                   )}
@@ -275,7 +275,7 @@ export default function Experience() {
           <div className="lg:col-span-7">
             <Reveal direction="up" distance={14}>
               <TextScramble
-                text="02 // Industry Experience"
+                text="02 · Experience"
                 className="text-xs font-mono font-semibold text-[#FF5526] tracking-[0.04em] mb-3 inline-block"
               />
             </Reveal>

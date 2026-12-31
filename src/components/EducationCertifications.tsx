@@ -48,7 +48,7 @@ export default function EducationCertifications() {
           <div className="lg:col-span-7">
             <Reveal direction="up" distance={16}>
               <TextScramble
-                text="05 // Academics & Verified Credentials"
+                text="05 · Academics & Verified Credentials"
                 className="text-xs font-mono font-semibold text-[#FF5526] tracking-[0.04em] mb-3 inline-block"
               />
             </Reveal>

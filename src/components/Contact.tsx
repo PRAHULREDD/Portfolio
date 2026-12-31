@@ -53,17 +53,14 @@ export default function Contact() {
           <div className="lg:col-span-7">
             <Reveal direction="up" distance={14}>
               <TextScramble
-                text="07 // Initiate Contact"
+                text="07 · Contact"
                 className="text-xs font-mono font-semibold text-[#FF5526] tracking-[0.04em] mb-4 inline-block"
               />
             </Reveal>
 
             <MaskedHeading delay={0.04}>
               <h2 className="font-headline font-bold text-3xl sm:text-5xl lg:text-6xl text-[#F4F2ED] tracking-tight leading-[1.04] mb-5">
-                Let&apos;s build systems{' '}
-                <span className="font-editorial italic font-normal text-[#B2B6C2]">
-                  that ship cleanly.
-                </span>
+                Get in touch
               </h2>
             </MaskedHeading>
 

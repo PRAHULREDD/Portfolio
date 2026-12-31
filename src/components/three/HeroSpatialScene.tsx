@@ -394,7 +394,7 @@ export default function HeroSpatialScene({
       ctx.strokeRect(334, 222, 198, 198);
       ctx.fillStyle = 'rgba(244, 242, 237, 0.72)';
       ctx.font = '600 17px monospace';
-      ctx.fillText('RASPBERRY PI 5 // BCM2712', 42, 620);
+      ctx.fillText('RASPBERRY PI 5 · BCM2712', 42, 620);
       ctx.font = '500 13px monospace';
       ctx.fillText('J8 40-PIN GPIO', 290, 126);
       ctx.fillText('RP1 I/O', 614, 446);
@@ -755,10 +755,10 @@ export default function HeroSpatialScene({
       camera.updateProjectionMatrix();
 
       if (w >= 1024) {
-        const xShift = Math.min(1.42, camera.aspect * 0.8);
-        const yShift = 0.24;
+        const xShift = w >= 1280 ? Math.min(1.9, camera.aspect * 1.18) : Math.min(1.62, camera.aspect * 1.0);
+        const yShift = 0.22;
         rigAnchor.position.set(xShift, yShift, 0);
-        rigAnchor.scale.setScalar(w >= 1280 ? 1.04 : 0.88);
+        rigAnchor.scale.setScalar(w >= 1280 ? 0.84 : 0.74);
       } else if (w >= 640) {
         rigAnchor.position.set(0, -0.05, -0.2);
         rigAnchor.scale.setScalar(0.72);

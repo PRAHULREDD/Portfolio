@@ -445,7 +445,7 @@ function ProjectShowcaseBase() {
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <div>
                     <h4 className="text-xs font-mono font-semibold text-[#F4F2ED] tracking-[0.02em]">
-                      Inference Pipeline // 5-Stage Architecture
+                      Inference Pipeline · 5-Stage Architecture
                     </h4>
                     <p className="text-xs text-[#848A99] mt-0.5">
                       Illustration · Inspect transform stages or sample trace below.
@@ -542,7 +542,7 @@ function ProjectShowcaseBase() {
                     className="text-[#B2B6C2]"
                   >
                     <span className="font-mono font-semibold text-[#FF5526] mr-2">
-                      STAGE {activeStage.num} // {activeStage.title.toUpperCase()}:
+                      STAGE {activeStage.num} · {activeStage.title.toUpperCase()}:
                     </span>
                     {activeStage.detail}
                   </motion.div>

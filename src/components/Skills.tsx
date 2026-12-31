@@ -286,7 +286,7 @@ export default function Skills() {
           <div className="lg:col-span-6">
             <Reveal direction="up" distance={14}>
               <TextScramble
-                text="03 // Technical Stack & Tooling"
+                text="03 · Technical Stack & Tooling"
                 className="text-xs font-mono font-semibold text-[#FF5526] tracking-[0.04em] mb-3 inline-block"
               />
             </Reveal>

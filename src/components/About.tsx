@@ -40,27 +40,24 @@ export default function About() {
           <div className="lg:col-span-7">
             <Reveal direction="up" distance={14}>
               <TextScramble
-                text="04 // Engineering Monograph"
+                text="04 · About"
                 className="text-xs font-mono font-semibold text-[#FF5526] tracking-[0.04em] mb-3 inline-block"
               />
             </Reveal>
 
             <MaskedHeading delay={0.04}>
               <h2 className="font-headline font-bold text-3xl sm:text-5xl text-[#F4F2ED] tracking-tight mb-6">
-                Systems built for{' '}
-                <span className="font-editorial italic font-normal text-[#B2B6C2]">
-                  verifiable behavior.
-                </span>
+                About me
               </h2>
             </MaskedHeading>
 
             <Reveal direction="up" delay={0.08} distance={16}>
               <div className="space-y-5 text-base sm:text-lg text-[#B2B6C2] leading-relaxed max-w-2xl">
                 <p className="text-lg sm:text-xl text-[#F4F2ED] font-medium leading-relaxed">
-                  I build <span className="text-[#FF5526] font-semibold">AI/ML systems, async FastAPI backends, and Raspberry Pi computer vision workflows</span> focused on explicit trade-offs and honest engineering.
+                  I build ML, computer vision and NLP systems, with FastAPI backends.
                 </p>
                 <p>
-                  Across industry internships at RealMeds Technologies (car and number plate detection) and Pipra Solutions (face recognition), alongside projects like CAMAI, tabml, JobSpark AI, and SCOS, I focus on reliable end-to-end execution rather than fragile demos.
+                  Across industry internships at RealMeds Technologies (car and number plate detection) and Pipra Solutions (face recognition), alongside projects like CAMAI, tabml, JobSpark AI, and SCOS, I focus on reliable end-to-end execution.
                 </p>
                 <p>
                   That discipline covers held-out split evaluation on skewed datasets, transactional state guards for multi-user fleet apps, and testing vision inference pipelines within low-power hardware envelopes.
@@ -80,7 +77,7 @@ export default function About() {
                 <SpotlightBezel coreClassName="overflow-hidden">
                   <div className="px-6 py-3.5 bg-[#161A22] border-b border-white/[0.08] flex items-center justify-between text-xs font-mono">
                     <span className="font-semibold text-[#FF5526] tracking-[0.02em]">
-                      Engineer Dossier
+                      Profile
                     </span>
                     <span className="text-[#B2B6C2]">P. Rahul Reddy</span>
                   </div>
