@@ -16,7 +16,7 @@ Deployed at **[https://rahulreddyp.me/](https://rahulreddyp.me/)** via GitHub Pa
 ## Core Architecture & Engineering Highlights
 
 - **Single Raspberry Pi 5 WebGL Showcase (`HeroSpatialScene.tsx`):** Full-page sticky Three.js stage with rounded extruded PCB geometry, drilled corner mounting rings, procedural copper traces & silkscreen texture, multi-bay shielded USB 3.0 / USB 2.0 / stepped RJ45 / USB-C / Micro-HDMI ports, brushed silver RF shield can, LPDDR4X SDRAM, instanced passives, locking two-tone CSI latches, 40-pin gold GPIO header, BCM2712 SoC die, compact anodized heatsink, GPU `ShaderMaterial` helical depth stream, and scroll-velocity camera dynamics.
-- **Full-Screen Portal Deck (`PortalContext.tsx`, `PortalSlide.tsx`, `PortalCursor.tsx`):** Seven full-viewport chapters (`Overview`, `Systems`, `Experience`, `Capabilities`, `Monograph`, `Credentials`, `Contact`) with boundary overscroll, touch swipe, arrow-key navigation, capsule pointer morph, and `clip-path: circle(...)` portal transitions (`1.14 s`), gracefully falling back under `prefers-reduced-motion`.
+- **Full-Screen Portal Deck (`PortalContext.tsx`, `PortalSlide.tsx`, `PortalCursor.tsx`):** Seven full-viewport chapters (`Overview`, `Systems`, `Experience`, `Capabilities`, `About`, `Credentials`, `Contact`) with boundary overscroll, touch swipe, arrow-key navigation, capsule pointer morph, and `clip-path: circle(...)` portal transitions (`1.14 s`), gracefully falling back under `prefers-reduced-motion`.
 - **Fast Startup & Route Code-Splitting:** Lazy-loaded secondary chapters and modals (`React.lazy` + `requestIdleCallback` prefetch), metric-matched font fallback (`size-adjust: 88%`), DPR clamping (`<= 1.5x`), off-slide WebGL loop pausing, and compressed `.webp` assets (`< 150 KB`).
 
 ---
@@ -32,7 +32,7 @@ Deployed at **[https://rahulreddyp.me/](https://rahulreddyp.me/)** via GitHub Pa
 | **SCOS** | **Smart Waste Collection and Management System (college project)** — waste complaint app for web and Android, three roles (`PENDING`, `ASSIGNED`, `RESOLVED`), live updates | FastAPI, SQLAlchemy 2 Async, Alembic, WebSockets, JWT + bcrypt, Ionic Capacitor |
 | **MovieRecSys** | Content-based movie recommender using cosine similarity over `45,000+` movies (first ML project) | Python, Scikit-learn, Cosine Similarity |
 | **Internships** | **RealMeds Technologies Pvt. Ltd.** (30 Oct – 30 Dec 2025, 5-class RF-DETR construction-safety helmet/vest detector with PyTorch & OpenCV; car and number plate detection in an engineering team) · **Pipra Solutions Pvt. Ltd.** (28 Jul – 28 Oct 2025, real-time face recognition on Raspberry Pi 5 with SCRFD/FaceNet/ONNX Runtime, custom YOLO + Label Studio on Raspberry Pi 5 + Hailo-8L, WebSocket alerts with mobile push) | Internship Certificates + PDFs |
-| **Education & Credentials** | **B.Tech AI & Data Science**, Saveetha School of Engineering, Chennai (`2023–2027`, `8.5 CGPA`) · **NPTEL IIT Kharagpur IoT Elite** (`NPTEL25CS44S243303391`) · **Oracle Database SQL Certified Specialist** (`100914473OCSSQL12C`) · **ISRO Bharatiya Antariksh Hackathon 2025** (`2025H2S06BAH25-P06739`) | Certified Credentials & Previews |
+| **Education & Credentials** | **B.Tech AI & Data Science**, Saveetha School of Engineering, Chennai (`2023–2027`, `8.5 CGPA`) · **Oracle Agentic AI Certified Foundations Associate** (`100914473AAI26OFA`) · **NPTEL IIT Kharagpur IoT Elite** (`NPTEL25CS44S243303391`) · **Oracle Database SQL Certified Specialist** (`100914473OCSSQL12C`) · **ISRO Bharatiya Antariksh Hackathon 2025** (`2025H2S06BAH25-P06739`) | Certified Credentials & Previews |
 
 ---
 
@@ -70,7 +70,7 @@ Portfolio/
 │   │   ├── ProjectShowcase.tsx       # JobSpark AI (3D manifold + pipeline)
 │   │   ├── Experience.tsx            # RealMeds & Pipra Solutions timeline
 │   │   ├── Skills.tsx                # Interactive 6-domain bento matrix with system trace links
-│   │   ├── About.tsx                 # Engineering monograph & profile dossier
+│   │   ├── About.tsx                 # About
 │   │   ├── EducationCertifications.tsx
 │   │   ├── Hackathons.tsx
 │   │   ├── Contact.tsx & Footer.tsx
@@ -102,9 +102,6 @@ Portfolio/
 # Install dependencies
 npm install
 
-# Optional: configure optional GA / Web3Forms env vars
-cp .env.example .env
-
 # Run local dev server (http://localhost:5173/)
 npm run dev
 
@@ -127,7 +124,7 @@ This repository is configured with `base: '/'` ([vite.config.ts](vite.config.ts)
 ### 1. GitHub Repository Settings
 
 1. Go to **Settings -> Pages**.
-2. Set **Source** to **GitHub Actions** (recommended for [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)), or push built files to `gh-pages` via `npm run deploy`.
+2. Set **Source** to **GitHub Actions** (recommended for [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)).
 3. Under **Custom domain**, enter `rahulreddyp.me` and enable **Enforce HTTPS** once DNS propagation completes.
 
 ### 2. Apex & Subdomain DNS Records (at Your Registrar)

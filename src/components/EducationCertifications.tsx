@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
 import { GraduationCap, Shield } from 'lucide-react';
 import Reveal, { MaskedHeading, SectionRule } from './motion/Reveal';
 import SpotlightBezel from './motion/SpotlightBezel';
@@ -38,7 +37,6 @@ const CERTIFICATIONS: CertificateData[] = [
 export default function EducationCertifications() {
   const [activeCert, setActiveCert] = useState<CertificateData | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const shouldReduceMotion = useReducedMotion();
 
   const handleViewCert = (cert: CertificateData) => {
     setActiveCert(cert);

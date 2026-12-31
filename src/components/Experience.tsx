@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { motion, useScroll, useTransform, useSpring, useReducedMotion, type MotionValue } from 'motion/react';
-import { CheckCircle2, Download, Calendar, MapPin, Building2, Eye, ArrowRight } from 'lucide-react';
+import { CheckCircle2, Download, MapPin, Building2, Eye, ArrowRight } from 'lucide-react';
 import Reveal, { MaskedHeading, ScrollDepthStage, SectionRule } from './motion/Reveal';
 import SpotlightBezel from './motion/SpotlightBezel';
 import MagneticWrap from './motion/MagneticWrap';

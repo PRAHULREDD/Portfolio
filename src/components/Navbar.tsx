@@ -11,23 +11,6 @@ const NAV_LINKS = [
   { name: 'Contact', href: '#contact', matchIds: ['contact'] },
 ];
 
-const TRACKED_SECTIONS = [
-  'home',
-  'projects',
-  'camai',
-  'tabml',
-  'jobspark',
-  'scos',
-  'edge-ai',
-  'recsys',
-  'experience',
-  'skills',
-  'about',
-  'education',
-  'hackathons',
-  'contact',
-];
-
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const { activeSectionId: activeSection, scrollProgressPct, navigateToSection } = usePortal();

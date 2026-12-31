@@ -9,25 +9,20 @@
     "build": "vite build",
     "preview": "vite preview",
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
-    "lint": "tsc --noEmit",
-    "predeploy": "npm run lint && npm run build",
-    "deploy": "gh-pages -d dist",
-    "gh-pages-clean": "gh-pages-clean"
+    "lint": "tsc --noEmit"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.14",
-    "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^5.0.4",
     "lucide-react": "^0.546.0",
     "motion": "^12.23.24",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "three": "^0.187.0",
-    "vite": "^6.2.0"
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",
-    "gh-pages": "^6.3.0",
+    "@types/three": "^0.187.0",
     "playwright": "^1.65.0",
     "tailwindcss": "^4.1.14",
     "typescript": "~5.8.2",
