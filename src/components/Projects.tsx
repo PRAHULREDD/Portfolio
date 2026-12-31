@@ -92,6 +92,45 @@ function CAMAIVideo() {
   );
 }
 
+const SCOS_STAGES = [
+  {
+    step: '01',
+    label: 'PENDING',
+    owner: 'Citizen',
+    detail: 'Citizen files ticket with media proof; transactional DB write creates initial PENDING state.',
+  },
+  {
+    step: '02',
+    label: 'ASSIGNED',
+    owner: 'Admin',
+    detail: 'Admin claims and assigns complaint via compare-and-set transition guard to ASSIGNED.',
+  },
+  {
+    step: '03',
+    label: 'RESOLVED',
+    owner: 'Driver',
+    detail: 'Driver completes pickup and closes the ticket to RESOLVED with post-commit WebSocket broadcast.',
+  },
+];
+
+const SCOS_ROLES = [
+  {
+    id: 'Citizen',
+    desc: 'Submits civic reports with media attachments and tracks live post-commit ticket state transitions.',
+    stages: [0, 2],
+  },
+  {
+    id: 'Admin',
+    desc: 'Dispatches fleet workloads with strict compare-and-set transition rules preventing race conflicts.',
+    stages: [1, 2],
+  },
+  {
+    id: 'Driver',
+    desc: 'Mobile Ionic Android client executing assigned routes and updating ticket state to RESOLVED.',
+    stages: [1, 2],
+  },
+] as const;
+
 const DIRECTOR_WEIGHT_MODES = [
   {
     weight: 1,
@@ -284,6 +323,21 @@ const TabmlSection = React.memo(function TabmlSection() {
 });
 
 const SCOSSection = React.memo(function SCOSSection() {
+  const shouldReduceMotion = useReducedMotion();
+  const [scosRole, setScosRole] = useState<'Citizen' | 'Admin' | 'Driver'>('Citizen');
+  const [scosStageIdx, setScosStageIdx] = useState<number>(0);
+
+  const activeScosRole = SCOS_ROLES.find((r) => r.id === scosRole) ?? SCOS_ROLES[0];
+  const activeScosStage = SCOS_STAGES[scosStageIdx];
+
+  const handleStageSelect = (idx: number) => {
+    setScosStageIdx(idx);
+    // Keep role boundary indicator synchronized with selected transition step
+    if (idx === 0) setScosRole('Citizen');
+    else if (idx === 1) setScosRole('Admin');
+    else if (idx === 2) setScosRole('Driver');
+  };
+
   return (
     <ScrollDepthStage id="scos">
       <SpotlightBezel ariaLabel="SCOS: Smart Waste Collection and Management System">
@@ -298,16 +352,18 @@ const SCOSSection = React.memo(function SCOSSection() {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 items-stretch">
-            <div className={`${CARD_PAD} flex flex-col justify-between gap-6`}>
-              <div className="space-y-3">
-                <h3 className="font-headline text-2xl sm:text-3xl font-bold text-[#F4F2ED] tracking-tight">
-                  SCOS — Smart Waste Collection
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+            {/* Left Narrative + Tech Stack + Links */}
+            <div className="lg:col-span-5 p-6 md:p-8 border-b lg:border-b-0 lg:border-r border-white/[0.08] flex flex-col justify-between gap-6">
+              <div>
+                <h3 className="font-headline text-2xl sm:text-3xl font-bold text-[#F4F2ED] tracking-tight mb-3">
+                  SCOS — Smart Waste Collection and Management System (college project)
                 </h3>
-                <p className="text-sm sm:text-base text-[#B2B6C2] leading-relaxed">
+                <p className="text-sm sm:text-base text-[#B2B6C2] leading-relaxed mb-5">
                   {PROJECT_METRICS.scos.summary}
                 </p>
-                <div className="flex flex-wrap gap-2 pt-1">
+
+                <div className="flex flex-wrap gap-2 mb-6">
                   {[
                     'FastAPI',
                     'SQLAlchemy 2 Async',
@@ -326,7 +382,7 @@ const SCOSSection = React.memo(function SCOSSection() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-3 shrink-0">
+              <div className="flex flex-wrap gap-3">
                 <MagneticWrap strength={0.18}>
                   <a
                     href="https://scos-app.onrender.com/"
@@ -368,34 +424,140 @@ const SCOSSection = React.memo(function SCOSSection() {
               </div>
             </div>
 
-            <div className={`${CARD_PAD} bg-[#0C0E12] border-t lg:border-t-0 lg:border-l border-white/[0.08] flex flex-col justify-center gap-2.5`}>
-              <figure className="m-0">
-                <div className={MEDIA_FRAME_CLASS}>
-                  <div className="absolute inset-0 flex items-center justify-center gap-2 p-2">
-                    <img
-                      src={`${import.meta.env.BASE_URL}projects/scos-1.png`}
-                      alt="SCOS Citizen dashboard showing cleanliness score, eco points, and recent reports"
-                      loading="lazy"
-                      className="flex-1 min-w-0 h-full max-h-full object-contain block"
-                    />
-                    <img
-                      src={`${import.meta.env.BASE_URL}projects/scos-2.png`}
-                      alt="SCOS Admin waste heatmap showing ward-level waste density"
-                      loading="lazy"
-                      className="flex-1 min-w-0 h-full max-h-full object-contain block"
-                    />
-                    <img
-                      src={`${import.meta.env.BASE_URL}projects/scos-3.png`}
-                      alt="SCOS Driver dashboard showing assigned pickups, alerts, and route map"
-                      loading="lazy"
-                      className="flex-1 min-w-0 h-full max-h-full object-contain block"
-                    />
+            {/* Right Interactive Role Switcher, Animated State Bar & Live WebSocket Transition Feed */}
+            <div className="lg:col-span-7 p-6 md:p-8 bg-[#0C0E12] flex flex-col justify-between gap-5">
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <span className="text-xs font-mono font-semibold text-[#F4F2ED] tracking-[0.02em] flex items-center gap-2">
+                    <Server className="w-3.5 h-3.5 text-[#FF5526]" aria-hidden="true" />
+                    3-Role RBAC &amp; State Machine
+                  </span>
+
+                  <div className="inline-flex p-1 rounded-xl bg-[#07080A] border border-white/[0.1] gap-1">
+                    {SCOS_ROLES.map((r) => {
+                      const active = scosRole === r.id;
+                      return (
+                        <button
+                          key={r.id}
+                          type="button"
+                          onClick={() => {
+                            setScosRole(r.id);
+                            setScosStageIdx(r.stages[0]);
+                          }}
+                          aria-pressed={active}
+                          className={`relative px-3.5 py-2 sm:py-1.5 rounded-lg text-xs font-mono font-semibold active:scale-[0.96] transition-[color,transform] duration-100 cursor-pointer min-h-[44px] ${
+                            active ? 'text-white' : 'text-[#848A99] hover:text-[#F4F2ED]'
+                          }`}
+                        >
+                          {active && (
+                            <motion.span
+                              layoutId={shouldReduceMotion ? undefined : 'scosRolePill'}
+                              className="absolute inset-0 rounded-lg bg-[#D93814]"
+                              transition={{ type: 'spring', bounce: 0, duration: 0.28 }}
+                              aria-hidden="true"
+                            />
+                          )}
+                          <span className="relative z-10">{r.id}</span>
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
-                <figcaption className="mt-2.5 text-xs font-mono text-[#848A99]">
-                  Citizen, Admin heatmap, and Driver app views.
-                </figcaption>
-              </figure>
+
+                <p className="text-xs sm:text-sm text-[#B2B6C2] bg-[#101319] border border-white/[0.09] rounded-xl px-4 py-3 flex flex-wrap items-center gap-x-2">
+                  <strong className="text-[#FF5526] font-mono">{activeScosRole.id.toUpperCase()} BOUNDARY:</strong>
+                  <span>{activeScosRole.desc}</span>
+                </p>
+
+                {/* Animated Workflow Bar */}
+                <div className="space-y-2.5">
+                  <div className="hidden sm:block h-1.5 w-full rounded-full bg-[#07080A] border border-white/[0.1] overflow-hidden">
+                    <motion.div
+                      animate={{ scaleX: (scosStageIdx + 1) / SCOS_STAGES.length }}
+                      transition={
+                        shouldReduceMotion
+                          ? { duration: 0.14 }
+                          : { type: 'spring', bounce: 0, duration: 0.3 }
+                      }
+                      className="h-full w-full bg-[#D93814] origin-left"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    {SCOS_STAGES.map((s, idx) => {
+                      const isSelected = idx === scosStageIdx;
+                      const isOwned = (activeScosRole.stages as readonly number[]).includes(idx);
+                      return (
+                        <button
+                          key={s.step}
+                          type="button"
+                          onClick={() => handleStageSelect(idx)}
+                          aria-pressed={isSelected}
+                          className={`relative p-3 rounded-xl border text-left cursor-pointer active:scale-[0.97] transition-[border-color,background-color,transform] duration-100 ${
+                            isSelected
+                              ? 'border-[#FF5526]'
+                              : isOwned
+                                ? 'bg-[#101319] border-[#FF5526]/40 hover:border-[#FF5526]'
+                                : 'bg-[#0C0E12] border-white/[0.09] hover:border-white/[0.2]'
+                          }`}
+                        >
+                          {isSelected && (
+                            <motion.span
+                              layoutId={shouldReduceMotion ? undefined : 'scosStageBg'}
+                              className="absolute inset-0 rounded-xl bg-[#161A22]"
+                              transition={{ type: 'spring', bounce: 0, duration: 0.28 }}
+                              aria-hidden="true"
+                            />
+                          )}
+                          <div className="relative z-10 space-y-1">
+                            <div className="flex items-center justify-between text-xs font-mono">
+                              <span className={isSelected ? 'text-[#FF5526] font-bold' : 'text-[#848A99]'}>
+                                {s.step}
+                              </span>
+                              {isOwned && (
+                                <span
+                                  className="w-1.5 h-1.5 rounded-full bg-[#FF5526]"
+                                  title={`Permitted for ${activeScosRole.id}`}
+                                  aria-hidden="true"
+                                />
+                              )}
+                            </div>
+                            <div className="font-headline font-bold text-sm text-[#F4F2ED]">
+                              {s.label}
+                            </div>
+                            <div className="text-xs font-mono text-[#848A99]">
+                              {s.owner}
+                            </div>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div
+                  aria-live="polite"
+                  className="rounded-xl bg-[#101319] border border-white/[0.09] px-4 py-3 min-h-[60px] flex items-center text-xs sm:text-sm text-[#B2B6C2]"
+                >
+                  <motion.div
+                    key={activeScosStage.step}
+                    initial={shouldReduceMotion ? false : { opacity: 0.65, y: 3 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={
+                      shouldReduceMotion
+                        ? { duration: 0.12 }
+                        : { type: 'spring', bounce: 0, duration: 0.22 }
+                    }
+                  >
+                    <span className="font-mono font-semibold text-[#FF5526] mr-2">
+                      TRANSITION {activeScosStage.step} ({activeScosStage.label}):
+                    </span>
+                    {activeScosStage.detail}
+                  </motion.div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
