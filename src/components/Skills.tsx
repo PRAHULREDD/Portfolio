@@ -6,7 +6,7 @@ import SpotlightBezel from './motion/SpotlightBezel';
 import Tilt3DCard from './motion/Tilt3DCard';
 import { TextScramble } from './motion/TelemetryText';
 
-// Complete factual skill-to-deployed-system/credential trace across all 27 capabilities
+// Complete factual skill-to-deployed-system/credential trace across all capabilities
 const SKILL_PROJECT_MAP: Record<string, { label: string; href: string }[]> = {
   Python: [
     { label: 'CAMAI', href: '#camai' },
@@ -58,9 +58,13 @@ const SKILL_PROJECT_MAP: Record<string, { label: string; href: string }[]> = {
     { label: 'CAMAI', href: '#camai' },
     { label: 'RealMeds CV', href: '#experience' },
   ],
+  'RF-DETR': [{ label: 'RealMeds CV', href: '#experience' }],
   MediaPipe: [{ label: 'B.Tech AI & DS', href: '#education' }],
   'Raspberry Pi 5': [{ label: 'Edge Vision', href: '#edge-ai' }],
-  'ONNX Runtime': [{ label: 'tabml', href: '#tabml' }],
+  'ONNX Runtime': [
+    { label: 'tabml', href: '#tabml' },
+    { label: 'Edge Vision', href: '#edge-ai' },
+  ],
   Quantization: [{ label: 'B.Tech AI & DS', href: '#education' }],
   'Linux Embedded': [
     { label: 'Edge Vision', href: '#edge-ai' },
@@ -137,6 +141,7 @@ const SKILL_CATEGORIES: SkillCategory[] = [
       { name: 'OpenCV', level: 'expert' },
       { name: 'Face Recognition', level: 'expert' },
       { name: 'Object Detection', level: 'proficient' },
+      { name: 'RF-DETR', level: 'proficient' },
       { name: 'MediaPipe', level: 'familiar' },
     ],
   },

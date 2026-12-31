@@ -97,37 +97,37 @@ const SCOS_STAGES = [
     step: '01',
     label: 'PENDING',
     owner: 'Citizen',
-    detail: 'Citizen files ticket with media proof; transactional DB write creates initial PENDING state.',
+    detail: 'Citizen files complaint; transactional DB write creates initial PENDING state.',
   },
   {
     step: '02',
-    label: 'ASSIGNED',
+    label: 'IN_PROGRESS',
     owner: 'Admin',
-    detail: 'Admin claims and assigns complaint via compare-and-set transition guard to ASSIGNED.',
+    detail: 'Admin assigns complaint with a row lock (driver task = ASSIGNED) and sends a WebSocket notice to the driver.',
   },
   {
     step: '03',
     label: 'RESOLVED',
     owner: 'Driver',
-    detail: 'Driver completes pickup and closes the ticket to RESOLVED with post-commit WebSocket broadcast.',
+    detail: 'Driver completes pickup and marks the ticket RESOLVED via a compare-and-set guard on the task (no WebSocket).',
   },
 ];
 
 const SCOS_ROLES = [
   {
     id: 'Citizen',
-    desc: 'Submits civic reports with media attachments and tracks live post-commit ticket state transitions.',
-    stages: [0, 2],
+    desc: 'Submits waste complaints with media proof.',
+    stages: [0],
   },
   {
     id: 'Admin',
-    desc: 'Dispatches fleet workloads with strict compare-and-set transition rules preventing race conflicts.',
-    stages: [1, 2],
+    desc: 'Assigns complaints with a row lock (driver task = ASSIGNED), sending a WebSocket notice to the driver.',
+    stages: [1],
   },
   {
     id: 'Driver',
-    desc: 'Mobile Ionic Android client executing assigned routes and updating ticket state to RESOLVED.',
-    stages: [1, 2],
+    desc: 'Mobile Ionic Android client receiving assigned tasks over WebSocket and marking them RESOLVED with a compare-and-set guard (no WebSocket).',
+    stages: [2],
   },
 ] as const;
 
@@ -424,7 +424,7 @@ const SCOSSection = React.memo(function SCOSSection() {
               </div>
             </div>
 
-            {/* Right Interactive Role Switcher, Animated State Bar & Live WebSocket Transition Feed */}
+            {/* Right Interactive Role Switcher, Animated State Bar & Transition Detail */}
             <div className="lg:col-span-7 p-6 md:p-8 bg-[#0C0E12] flex flex-col justify-between gap-5">
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">

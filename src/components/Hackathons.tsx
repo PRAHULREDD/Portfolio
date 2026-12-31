@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Award, Download, Eye, Calendar, Compass } from 'lucide-react';
+import { Award, Download, Eye, Calendar } from 'lucide-react';
 import { CertificateModal, CertificateData } from './CertificateComponents';
 import Reveal, { MaskedHeading, ScrollDepthStage, SectionRule } from './motion/Reveal';
 import SpotlightBezel from './motion/SpotlightBezel';
@@ -15,10 +15,8 @@ const HACKATHON_DATA: CertificateData = {
   previewUrl: `${import.meta.env.BASE_URL}certifications/ISRO Bharatiya Antariksh Hackathon 2025.webp`,
   pdfUrl: `${import.meta.env.BASE_URL}certifications/ISRO Bharatiya Antariksh Hackathon 2025.pdf`,
   achievement: 'National Level Idea Submission',
-  role: 'Innovator',
   description:
-    'Submitted an innovative idea addressing real-world challenges in space technology, satellites, and remote sensing applications for the national-level Bharatiya Antariksh Hackathon 2025 organized by ISRO.',
-  tech: ['Edge AI', 'Computer Vision', 'Space Tech Research', 'Analytical Problem Solving'],
+    'Submitted an idea to the Bharatiya Antariksh Hackathon 2025 (ISRO and Hack2Skill).',
 };
 
 export default function Hackathons() {
@@ -30,30 +28,18 @@ export default function Hackathons() {
       className="bg-[#07080A] optical-grid-dark text-[#F4F2ED] py-20 md:py-24 border-b border-white/[0.08]"
     >
       <div className="container-studio">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-10">
-          <div className="lg:col-span-7">
-            <Reveal direction="up" distance={16}>
-              <TextScramble
-                text="06 · National Competitions"
-                className="text-xs font-mono font-semibold text-[#FF5526] tracking-[0.04em] mb-3 inline-block"
-              />
-            </Reveal>
-            <MaskedHeading delay={0.05}>
-              <h2 className="font-headline font-bold text-3xl sm:text-5xl text-[#F4F2ED] tracking-tight">
-                Hackathons &amp;{' '}
-                <span className="font-editorial italic font-normal text-[#B2B6C2]">
-                  Applied Research
-                </span>
-              </h2>
-            </MaskedHeading>
-          </div>
-          <div className="lg:col-span-5 lg:text-right">
-            <Reveal direction="up" delay={0.1} distance={16}>
-              <p className="text-sm sm:text-base text-[#B2B6C2] max-w-md lg:ml-auto leading-relaxed">
-                Developing applied computer vision and edge intelligence concepts for real-world space challenges.
-              </p>
-            </Reveal>
-          </div>
+        <div className="pb-10">
+          <Reveal direction="up" distance={16}>
+            <TextScramble
+              text="06 · Hackathon"
+              className="text-xs font-mono font-semibold text-[#FF5526] tracking-[0.04em] mb-3 inline-block"
+            />
+          </Reveal>
+          <MaskedHeading delay={0.05}>
+            <h2 className="font-headline font-bold text-3xl sm:text-5xl text-[#F4F2ED] tracking-tight">
+              Hackathon
+            </h2>
+          </MaskedHeading>
         </div>
         <SectionRule className="mb-12" />
 
@@ -109,25 +95,9 @@ export default function Hackathons() {
                   {HACKATHON_DATA.title}
                 </h3>
 
-                <div className="flex items-center gap-2 text-xs font-mono font-semibold text-[#848A99] tracking-[0.02em] mb-2">
-                  <Compass className="w-3.5 h-3.5 text-[#FF5526]" aria-hidden="true" />
-                  <span>Project Focus &amp; Impact</span>
-                </div>
-
                 <p className="text-sm sm:text-base text-[#B2B6C2] leading-relaxed mb-6">
                   {HACKATHON_DATA.description}
                 </p>
-
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {HACKATHON_DATA.tech?.map((t) => (
-                    <span
-                      key={t}
-                      className="text-xs font-mono font-medium text-[#B2B6C2] bg-[#161A22] border border-white/[0.08] px-3 py-1 rounded-md"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
               </div>
 
               <div className="pt-5 border-t border-white/[0.08] flex flex-wrap items-center gap-3">

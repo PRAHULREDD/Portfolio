@@ -45,7 +45,7 @@ const PIPELINE_STAGES: PipelineStage[] = [
     spec: 'TF-IDF · SMOTE',
     desc: 'Synthetic minority oversampling balancing the training split',
     detail:
-      'Dense unigram/bigram TF-IDF vectors balanced with SMOTE on the training split only.',
+      'Unigram/bigram TF-IDF vectors balanced with SMOTE on the training split only.',
     icon: <Layers className="w-4 h-4" aria-hidden="true" />,
   },
   {

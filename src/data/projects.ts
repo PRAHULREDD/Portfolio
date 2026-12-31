@@ -48,7 +48,7 @@ export const PROJECT_METRICS = {
     repoUrl: 'https://github.com/PRAHULREDD/fraud-job-detection-ml',
   },
   scos: {
-    summary: 'College project. Waste complaint app for web and Android, three roles, live updates.',
+    summary: 'College project. Waste complaint app for web and Android with three roles; drivers get new tasks over WebSocket.',
     demoUrl: 'https://scos-app.onrender.com/',
     apiDocsUrl: 'https://scos-app.onrender.com/docs',
     repoUrl: 'https://github.com/PRAHULREDD/SCOS-App',
