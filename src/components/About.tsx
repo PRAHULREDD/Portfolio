@@ -57,7 +57,7 @@ export default function About() {
             <Reveal direction="up" delay={0.08} distance={16}>
               <div className="space-y-5 text-base sm:text-lg text-[#B2B6C2] leading-relaxed max-w-2xl">
                 <p className="text-lg sm:text-xl text-[#F4F2ED] font-medium leading-relaxed">
-                  I build <span className="text-[#FF5526] font-semibold">Applied AI/ML systems, async FastAPI backends, and Raspberry Pi computer vision workflows</span> focused on explicit trade-offs and honest engineering.
+                  I build <span className="text-[#FF5526] font-semibold">AI/ML systems, async FastAPI backends, and Raspberry Pi computer vision workflows</span> focused on explicit trade-offs and honest engineering.
                 </p>
                 <p>
                   Across industry internships at RealMeds Technologies (car and number plate detection) and Pipra Solutions (face detection under company policy), alongside projects like CAMAI, tabml, JobSpark AI, and SCOS, I focus on reliable end-to-end execution rather than fragile demos.

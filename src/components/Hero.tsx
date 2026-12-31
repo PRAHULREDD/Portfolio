@@ -6,6 +6,7 @@ import MagneticWrap from './motion/MagneticWrap';
 import SpotlightBezel from './motion/SpotlightBezel';
 import { CountUp, TextScramble } from './motion/TelemetryText';
 import { usePortal } from '../context/PortalContext';
+import { PROJECT_METRICS } from '../data/projects';
 
 interface BenchmarkSpec {
   index: string;
@@ -22,29 +23,29 @@ interface BenchmarkSpec {
 const BENCHMARKS: BenchmarkSpec[] = [
   {
     index: '01',
-    metric: '1.2 km/h',
-    countVal: 1.2,
+    metric: PROJECT_METRICS.camai.meanDiffLabel,
+    countVal: PROJECT_METRICS.camai.meanDiffKmh,
     countDecimals: 1,
     countSuffix: ' km/h',
     fillPercent: 90,
     title: 'CAMAI',
-    detail: '1.1% mean difference · 6 vehicles, one clip',
+    detail: `${PROJECT_METRICS.camai.meanDiffPct} mean difference · ${PROJECT_METRICS.camai.vehicles} vehicles, ${PROJECT_METRICS.camai.clips}`,
     targetId: 'camai',
   },
   {
     index: '02',
-    metric: '0.9940',
+    metric: PROJECT_METRICS.tabml.cvRocAuc,
     fillPercent: 99,
     title: 'tabml',
-    detail: 'ROC AUC CV · breast cancer data · ONNX export',
+    detail: `ROC AUC CV · ${PROJECT_METRICS.tabml.dataset} · ONNX export`,
     targetId: 'tabml',
   },
   {
     index: '03',
-    metric: '90.4%',
-    fillPercent: 90.4,
+    metric: PROJECT_METRICS.jobspark.precision,
+    fillPercent: PROJECT_METRICS.jobspark.precisionVal,
     title: 'JobSpark AI Fraud Engine',
-    detail: 'Precision · 82.1% recall · F1 0.86 · one split',
+    detail: `Precision · ${PROJECT_METRICS.jobspark.recall} recall · F1 ${PROJECT_METRICS.jobspark.f1} · one split`,
     targetId: 'jobspark',
   },
   {
@@ -373,7 +374,7 @@ export default function Hero() {
             <div>
               <div className="font-headline font-bold text-4xl sm:text-5xl text-[#F4F2ED] group-hover:text-[#FF5526] transition-colors metric-nums tracking-tight">
                 <CountUp
-                  end={BENCHMARKS[0].countVal ?? 1.2}
+                  end={BENCHMARKS[0].countVal ?? PROJECT_METRICS.camai.meanDiffKmh}
                   decimals={BENCHMARKS[0].countDecimals ?? 1}
                   suffix={BENCHMARKS[0].countSuffix ?? ' km/h'}
                 />

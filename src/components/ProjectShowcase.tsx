@@ -9,14 +9,16 @@ import {
   Layers,
   Layout,
   Server,
-  ShieldCheck,
   Terminal,
 } from 'lucide-react';
-import Reveal, { ScrollDepthStage } from './motion/Reveal';
+import { ScrollDepthStage } from './motion/Reveal';
 import SpotlightBezel from './motion/SpotlightBezel';
 import MagneticWrap from './motion/MagneticWrap';
 import { CountUp } from './motion/TelemetryText';
 import JobSparkManifold3D from './three/JobSparkManifold3D';
+import { PROJECT_METRICS } from '../data/projects';
+
+const M = PROJECT_METRICS.jobspark;
 
 interface PipelineStage {
   num: string;
@@ -31,10 +33,10 @@ const PIPELINE_STAGES: PipelineStage[] = [
   {
     num: '01',
     title: 'Input Stream',
-    spec: '17,880 Rows',
+    spec: `${M.totalPostings} Rows`,
     desc: 'Raw employment listings & descriptions ingested',
     detail:
-      'Structured titles, company attributes, and posting text parsed across 17,880 annotated records (17,014 legit / 866 fraud).',
+      `Structured titles, company attributes, and posting text parsed across ${M.totalPostings} annotated records (${M.legitPostings} legit / ${M.fraudPostings} fraud).`,
     icon: <Database className="w-4 h-4" aria-hidden="true" />,
   },
   {
@@ -65,43 +67,20 @@ const PIPELINE_STAGES: PipelineStage[] = [
   {
     num: '05',
     title: 'Result Dispatch',
-    spec: '90.4% P · 0.86 F1',
+    spec: `${M.precision} P · ${M.f1} F1`,
     desc: 'Held-out split classification & confidence breakdown',
     detail:
-      'One held-out split achieved 90.4% precision, 82.1% recall, F1 0.86, ROC-AUC 0.982 (98.7% accuracy vs 95.2% baseline). One split, model also chosen on it, so scores likely optimistic.',
+      `One held-out split achieved ${M.precision} precision, ${M.recall} recall, F1 ${M.f1}, ROC-AUC ${M.rocAuc} (${M.accuracy} accuracy vs ${M.baselineAccuracy} baseline). ${M.limitNote}`,
     icon: <Layout className="w-4 h-4" aria-hidden="true" />,
   },
 ];
 
 const METRIC_BARS = [
-  { label: 'Fraud Precision', value: '90.4%', pct: 0.904 },
-  { label: 'Fraud Recall', value: '82.1%', pct: 0.821 },
-  { label: 'F1 Score', value: '0.86', pct: 0.86 },
-  { label: 'ROC-AUC', value: '0.982', pct: 0.982 },
-  { label: 'Accuracy (95.2% baseline)', value: '98.7%', pct: 0.987 },
-];
-
-const EVIDENCE_ITEMS = [
-  {
-    label: 'Corpus Dataset Scale',
-    headline: '17,880 Annotated Postings',
-    body: '17,014 legitimate vs 866 fraudulent listings vectorized via unigram and bigram TF-IDF.',
-  },
-  {
-    label: 'Positive Class Sparsity',
-    headline: '4.84% Fraud Minority',
-    body: 'Prevented majority-class collapse where naive classifiers falsely score 95.2% by predicting all legitimate.',
-  },
-  {
-    label: 'Train-Split SMOTE',
-    headline: 'One Held-Out Split',
-    body: 'Resampled minority TF-IDF vectors on the training split after partitioning into train and held-out sets.',
-  },
-  {
-    label: 'FastAPI Inference',
-    headline: 'RBF SVC Serving',
-    body: 'Serialized TF-IDF + RBF SVC artifact evaluated in real time via a deployed asynchronous microservice.',
-  },
+  { label: 'Fraud Precision', value: M.precision },
+  { label: 'Fraud Recall', value: M.recall },
+  { label: 'F1 Score', value: M.f1 },
+  { label: 'ROC-AUC', value: M.rocAuc },
+  { label: `Accuracy (${M.baselineAccuracy} baseline)`, value: M.accuracy },
 ];
 
 const TRACE_SAMPLES = [
@@ -155,7 +134,7 @@ function ProjectShowcaseBase() {
               Applied ML &amp; Class Imbalance Serving
             </span>
             <span className="text-[#B2B6C2]">
-              17,880 Postings · One Held-Out Split · RBF SVC
+              {M.totalPostings} Postings · One Held-Out Split · RBF SVC
             </span>
           </div>
 
@@ -169,7 +148,7 @@ function ProjectShowcaseBase() {
                 </span>
               </h3>
               <p className="text-base sm:text-lg text-[#B2B6C2] leading-relaxed max-w-2xl mb-5">
-                Flags fake job posts with TF-IDF, SMOTE and SVM, served by FastAPI. 90.4% precision, 82.1% recall on 3,576 held-out posts.
+                {M.summary}
               </p>
 
               <div className="flex flex-wrap gap-2 mb-6">
@@ -233,7 +212,7 @@ function ProjectShowcaseBase() {
                   </div>
                   <div className="flex items-baseline justify-between gap-2">
                     <div className="font-headline font-bold text-5xl sm:text-6xl text-[#F4F2ED] metric-nums tracking-tight">
-                      <CountUp end={90.4} decimals={1} />
+                      <CountUp end={M.precisionVal} decimals={1} />
                       <span className="text-[#FF5526]">%</span>
                     </div>
                     <span className="font-mono text-xs px-2.5 py-1 rounded-md bg-[#161A22] border border-white/[0.09] text-[#FF5526]">
@@ -252,14 +231,14 @@ function ProjectShowcaseBase() {
                   ))}
                 </div>
                 <p className="text-xs text-[#848A99] leading-relaxed pt-2 border-t border-white/[0.08]">
-                  One split, model also chosen on it, so scores likely optimistic.
+                  {M.limitNote}
                 </p>
               </div>
             </div>
           </div>
 
           {/* Row 2: 3D SVM Decision Manifold (persistent mount) + Sliding 5-Stage Pipeline */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-white/[0.08]">
+          <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* Left: Interactive 3D / 2D Decision Boundary */}
             <div className="lg:col-span-5 p-6 md:p-8 border-b lg:border-b-0 lg:border-r border-white/[0.08] bg-[#0C0E12]">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -454,7 +433,7 @@ function ProjectShowcaseBase() {
                     )}
                   </div>
                   <span className={boundaryMode === 'smote' ? 'text-[#FF5526] font-semibold' : 'text-[#B2B6C2]'}>
-                    {boundaryMode === 'smote' ? 'F1: 0.86' : 'Majority-class bias'}
+                    {boundaryMode === 'smote' ? `F1: ${M.f1}` : 'Majority-class bias'}
                   </span>
                 </div>
               </div>
@@ -604,43 +583,6 @@ function ProjectShowcaseBase() {
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-
-          {/* Row 3: Empirical Proof */}
-          <div className="p-6 md:p-8">
-            <div className="flex items-center gap-2 text-xs font-mono font-semibold text-[#FF5526] tracking-[0.02em] mb-4">
-              <ShieldCheck className="w-4 h-4" aria-hidden="true" />
-              <span>Empirical Proof &amp; Class-Imbalance Mitigation</span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {EVIDENCE_ITEMS.map((item, idx) => (
-                <motion.div
-                  key={item.label}
-                  initial={shouldReduceMotion ? false : { opacity: 0.15, y: 20, scale: 0.93 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true, amount: 'some' }}
-                  whileHover={shouldReduceMotion ? undefined : { y: -2 }}
-                  transition={{
-                    type: 'spring',
-                    bounce: 0,
-                    duration: 0.42,
-                    delay: shouldReduceMotion ? 0 : idx * 0.06,
-                  }}
-                  className="p-4 rounded-xl bg-[#0C0E12] border border-white/[0.1] hover:border-white/[0.22] hover:bg-[#101319] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors"
-                >
-                  <div className="text-xs font-mono font-semibold text-[#FF5526] mb-1.5">
-                    {item.label}
-                  </div>
-                  <div className="text-base font-headline font-bold text-[#F4F2ED] mb-1.5">
-                    {item.headline}
-                  </div>
-                  <p className="text-xs sm:text-sm text-[#B2B6C2] leading-relaxed">
-                    {item.body}
-                  </p>
-                </motion.div>
-              ))}
             </div>
           </div>
         </div>

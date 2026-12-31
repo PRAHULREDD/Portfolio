@@ -21,17 +21,17 @@ Deployed at **[https://rahulreddyp.me/](https://rahulreddyp.me/)** via GitHub Pa
 
 ---
 
-## Shipped Systems, Experience & Verified Metrics
+## Projects, Internships & Metrics
 
 | Area | Details | Stack / Credential |
 | :--- | :--- | :--- |
-| **CAMAI** | Vehicle speed from video: `1.2 km/h` (`1.1%`) mean difference across `6` vehicles in one clip | [CAMAI](https://github.com/PRAHULREDD/CAMAI) |
-| **tabml** | Tabular data to ranked ONNX models: `ROC AUC 0.9940 CV` on breast cancer data | [tabml](https://github.com/PRAHULREDD/tabml) |
-| **System 01 — JobSpark AI** | Fraudulent job posting detection (`17,880` postings, `4.84%` minority, `TF-IDF + SMOTE + RBF SVC`, one held-out split: `90.4%` precision, `82.1%` recall, `0.86` F1, `98.7%` accuracy) + illustrative 3D manifold (`JobSparkManifold3D.tsx`) | Python, FastAPI, Scikit-learn, TF-IDF, SMOTE, RBF SVC, React |
-| **System 02 — Raspberry Pi Edge Vision** | Illustrative Raspberry Pi 5 hardware/face detection visualization (`EdgeVision3D.tsx`); no model names or accuracy disclosed under company policy | Raspberry Pi 5, Computer Vision |
-| **System 03 — SCOS** | **Smart Waste Collection and Management System (college project)** uniting Web Client, Admin, and Ionic Android Driver apps behind compare-and-set transition guards & post-commit WebSockets | FastAPI, SQLAlchemy 2 Async, Alembic, WebSockets, JWT + bcrypt, Ionic Capacitor |
-| **System 04 — MovieRecSys** | Content-based recommendation prototype using normalized `CountVectorizer(ngram_range=(1, 2), max_features=15000)` and cosine similarity neighborhood illustration | Python, Scikit-learn, Cosine Similarity |
-| **Industry Internships** | **RealMeds Technologies Pvt. Ltd.** (30 Oct – 30 Dec 2025, car and number plate detection) · **Pipra Solutions Pvt. Ltd.** (28 Jul – 28 Oct 2025, face detection; no model names or accuracy disclosed) | Verified Internship Certificates + PDFs |
+| **CAMAI** | Vehicle speed from traffic video (`YOLO, ByteTrack, homography`): `1.2 km/h` (`1.1%`) mean difference from hand timing across `6` vehicles in one clip | [CAMAI](https://github.com/PRAHULREDD/CAMAI) |
+| **tabml** | Tabular data to ranked ONNX models: `0.9940` CV ROC-AUC on breast cancer data (small benchmark; `~0.01` is noise) | [tabml](https://github.com/PRAHULREDD/tabml) |
+| **JobSpark AI** | Fake job post detection (`17,880` postings, `TF-IDF + SMOTE + SVM`, one held-out split of `3,576` posts: `90.4%` precision, `82.1%` recall, `0.86` F1, `0.982` ROC-AUC, `98.7%` accuracy vs `95.2%` baseline) + illustrative 3D manifold (`JobSparkManifold3D.tsx`) | Python, FastAPI, Scikit-learn, TF-IDF, SMOTE, RBF SVC, React |
+| **Raspberry Pi Edge Vision** | Illustrative Raspberry Pi 5 hardware/face detection visualization (`EdgeVision3D.tsx`); no model names or accuracy disclosed under company policy | Raspberry Pi 5, Computer Vision |
+| **SCOS** | **Smart Waste Collection and Management System (college project)** — waste complaint app for web and Android, three roles (`PENDING`, `ASSIGNED`, `RESOLVED`), live updates | FastAPI, SQLAlchemy 2 Async, Alembic, WebSockets, JWT + bcrypt, Ionic Capacitor |
+| **MovieRecSys** | Content-based movie recommender using cosine similarity over `45,000+` movies (first ML project) | Python, Scikit-learn, Cosine Similarity |
+| **Internships** | **RealMeds Technologies Pvt. Ltd.** (30 Oct – 30 Dec 2025, car and number plate detection) · **Pipra Solutions Pvt. Ltd.** (28 Jul – 28 Oct 2025, face detection; no model names or accuracy disclosed) | Internship Certificates + PDFs |
 | **Education & Credentials** | **B.Tech AI & Data Science**, Saveetha School of Engineering, Chennai (`2023–2027`, `8.5 CGPA`) · **NPTEL IIT Kharagpur IoT Elite** (`NPTEL25CS44S243303391`) · **Oracle Database SQL Certified Specialist** (`100914473OCSSQL12C`) · **ISRO Bharatiya Antariksh Hackathon 2025** (`2025H2S06BAH25-P06739`) | Certified Credentials & Previews |
 
 ---
@@ -61,13 +61,13 @@ Portfolio/
 │   ├── robots.txt
 │   └── sitemap.xml
 ├── src/
-│   ├── assets/                       # Hardware bench visual (npu-macro.webp)
+│   ├── data/projects.ts              # Shared project metrics, summaries, and links
 │   ├── components/
 │   │   ├── motion/                   # Reveal, MagneticWrap, SpotlightBezel, Tilt3DCard, TelemetryText
 │   │   ├── three/                    # HeroSpatialScene, EdgeVision3D, JobSparkManifold3D
 │   │   ├── Hero.tsx                  # Floating full-page 3D RPi 5 showcase + #overview-bento
 │   │   ├── Projects.tsx              # CAMAI, tabml, Edge Vision, SCOS, MovieRecSys
-│   │   ├── ProjectShowcase.tsx       # System 01 (JobSpark AI 3D manifold + pipeline)
+│   │   ├── ProjectShowcase.tsx       # JobSpark AI (3D manifold + pipeline)
 │   │   ├── Experience.tsx            # RealMeds & Pipra Solutions timeline
 │   │   ├── Skills.tsx                # Interactive 6-domain bento matrix with system trace links
 │   │   ├── About.tsx                 # Engineering monograph & profile dossier

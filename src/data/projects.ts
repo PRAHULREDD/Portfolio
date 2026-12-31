@@ -1,0 +1,52 @@
+export const PROJECT_METRICS = {
+  camai: {
+    meanDiffKmh: 1.2,
+    meanDiffLabel: '1.2 km/h',
+    meanDiffPct: '1.1%',
+    vehicles: 6,
+    clips: 'one clip',
+    handTypedDiffKmh: '13.0 km/h',
+    summary:
+      'Vehicle speed from traffic video with YOLO, ByteTrack and homography. 1.2 km/h mean difference from hand timing (6 vehicles, one clip).',
+    limitNote: 'Compared with hand timing, not radar; 13.0 km/h with hand-typed road length.',
+    repoUrl: 'https://github.com/PRAHULREDD/CAMAI',
+  },
+  tabml: {
+    cvRocAuc: '0.9940',
+    holdoutRocAuc: '0.9950',
+    dataset: 'breast cancer data',
+    summary: 'Tabular data to ranked ONNX models. 0.9940 CV ROC-AUC on breast cancer data.',
+    limitNote: 'Small benchmark; ~0.01 is noise.',
+    repoUrl: 'https://github.com/PRAHULREDD/tabml',
+  },
+  jobspark: {
+    totalPostings: '17,880',
+    legitPostings: '17,014',
+    fraudPostings: '866',
+    heldOutPosts: '3,576',
+    precisionVal: 90.4,
+    precision: '90.4%',
+    recall: '82.1%',
+    f1: '0.86',
+    rocAuc: '0.982',
+    accuracy: '98.7%',
+    baselineAccuracy: '95.2%',
+    summary:
+      'Flags fake job posts with TF-IDF, SMOTE and SVM, served by FastAPI. 90.4% precision, 82.1% recall on 3,576 held-out posts.',
+    limitNote: 'One split, model also chosen on it, so scores likely optimistic.',
+    demoUrl: 'https://fraud-job-detection-ml.vercel.app',
+    apiDocsUrl: 'https://fraud-job-detection-ml-osbp.onrender.com/docs',
+    repoUrl: 'https://github.com/PRAHULREDD/fraud-job-detection-ml',
+  },
+  scos: {
+    summary: 'College project. Waste complaint app for web and Android, three roles, live updates.',
+    demoUrl: 'https://scos-app.onrender.com/',
+    apiDocsUrl: 'https://scos-app.onrender.com/docs',
+    repoUrl: 'https://github.com/PRAHULREDD/SCOS-App',
+  },
+  movie: {
+    movieCount: '45,000+',
+    summary: 'Movie recommender using cosine similarity over 45,000+ movies. My first ML project.',
+    repoUrl: 'https://github.com/PRAHULREDD/MovieRecommendationSystem-Using-ML',
+  },
+} as const;

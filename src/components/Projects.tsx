@@ -11,7 +11,6 @@ import {
   Radio,
   Server,
   Table2,
-  Terminal,
 } from 'lucide-react';
 import Reveal, { MaskedHeading, ScrollDepthStage, SectionRule } from './motion/Reveal';
 import SpotlightBezel from './motion/SpotlightBezel';
@@ -19,27 +18,25 @@ import MagneticWrap from './motion/MagneticWrap';
 import { TextScramble } from './motion/TelemetryText';
 import ProjectShowcase from './ProjectShowcase';
 import EdgeVision3D from './three/EdgeVision3D';
+import { PROJECT_METRICS } from '../data/projects';
 
 const SCOS_STAGES = [
   {
     step: '01',
     label: 'PENDING',
     owner: 'Citizen',
-    wsEvent: '{ guard: "TX_OPEN", state: "PENDING", ws: "ticket.created" }',
     detail: 'Citizen files ticket with media proof; transactional DB write creates initial PENDING state.',
   },
   {
     step: '02',
     label: 'ASSIGNED',
     owner: 'Admin',
-    wsEvent: '{ guard: "CAS_OK", state: "PENDING->ASSIGNED", ws: "fleet.dispatch" }',
     detail: 'Admin claims and assigns complaint via compare-and-set transition guard to ASSIGNED.',
   },
   {
     step: '03',
     label: 'RESOLVED',
     owner: 'Driver',
-    wsEvent: '{ guard: "CAS_OK", state: "ASSIGNED->RESOLVED", ws: "ticket.resolved" }',
     detail: 'Driver completes pickup and closes the ticket to RESOLVED with post-commit WebSocket broadcast.',
   },
 ];
@@ -67,36 +64,33 @@ const DIRECTOR_WEIGHT_MODES = [
     weight: 1,
     label: '1× Equal',
     thetaDeg: 38,
-    similarity: 0.58,
     note: 'Flat tag bag weighting across cast, genre, keywords, and director.',
     ranked: [
-      { id: 'c1', title: 'Action / Ensemble Cluster', score: 0.58, tag: 'Genre + Cast Overlap' },
-      { id: 'c2', title: 'Shared Keyword Sci-Fi', score: 0.54, tag: 'Keyword Bigrams' },
-      { id: 'c3', title: 'Same-Director Feature', score: 0.49, tag: '1× Director Token' },
+      { id: 'c1', title: 'Action / Ensemble Cluster', tag: 'Genre + Cast Overlap' },
+      { id: 'c2', title: 'Shared Keyword Sci-Fi', tag: 'Keyword Bigrams' },
+      { id: 'c3', title: 'Same-Director Feature', tag: '1× Director Token' },
     ],
   },
   {
     weight: 2,
     label: '2× Balanced',
     thetaDeg: 18,
-    similarity: 0.81,
     note: 'Moderate director token emphasis sharpening director style grouping.',
     ranked: [
-      { id: 'c3', title: 'Same-Director Feature', score: 0.81, tag: '2× Director Token' },
-      { id: 'c1', title: 'Action / Ensemble Cluster', score: 0.61, tag: 'Genre + Cast Overlap' },
-      { id: 'c2', title: 'Shared Keyword Sci-Fi', score: 0.52, tag: 'Keyword Bigrams' },
+      { id: 'c3', title: 'Same-Director Feature', tag: '2× Director Token' },
+      { id: 'c1', title: 'Action / Ensemble Cluster', tag: 'Genre + Cast Overlap' },
+      { id: 'c2', title: 'Shared Keyword Sci-Fi', tag: 'Keyword Bigrams' },
     ],
   },
   {
     weight: 3,
-    label: '3× Author Focus',
+    label: '3× Director Focus',
     thetaDeg: 8,
-    similarity: 0.94,
     note: 'Strong director token weighting aligns top neighbors along director axis.',
     ranked: [
-      { id: 'c3', title: 'Same-Director Feature', score: 0.94, tag: '3× Director Priority' },
-      { id: 'c2', title: 'Shared Keyword Sci-Fi', score: 0.64, tag: 'Same Genre + Tone' },
-      { id: 'c1', title: 'Action / Ensemble Cluster', score: 0.51, tag: 'Ensemble Fallback' },
+      { id: 'c3', title: 'Same-Director Feature', tag: '3× Director Priority' },
+      { id: 'c2', title: 'Shared Keyword Sci-Fi', tag: 'Same Genre + Tone' },
+      { id: 'c1', title: 'Action / Ensemble Cluster', tag: 'Ensemble Fallback' },
     ],
   },
 ] as const;
@@ -122,10 +116,10 @@ const CAMAISection = React.memo(function CAMAISection() {
                 CAMAI
               </h3>
               <p className="text-sm sm:text-base text-[#B2B6C2] leading-relaxed">
-                Vehicle speed from traffic video with YOLO, ByteTrack and homography. 1.2 km/h mean difference from hand timing (6 vehicles, one clip).
+                {PROJECT_METRICS.camai.summary}
               </p>
               <p className="text-xs font-mono text-[#848A99]">
-                Compared with hand timing, not radar; 13.0 km/h with hand-typed road length.
+                {PROJECT_METRICS.camai.limitNote}
               </p>
               <div className="flex flex-wrap gap-2 pt-1">
                 {['YOLO11n / YOLO26s', 'OpenVINO', 'ByteTrack', 'Homography'].map((tech) => (
@@ -173,7 +167,7 @@ const TabmlSection = React.memo(function TabmlSection() {
               tabml // Tabular Data to Ranked ONNX Models
             </span>
             <span className="text-[#B2B6C2]">
-              ROC AUC 0.9940 CV · Breast Cancer Data
+              ROC AUC {PROJECT_METRICS.tabml.cvRocAuc} CV · Breast Cancer Data
             </span>
           </div>
 
@@ -184,13 +178,13 @@ const TabmlSection = React.memo(function TabmlSection() {
                   tabml
                 </h3>
                 <p className="text-sm sm:text-base text-[#B2B6C2] leading-relaxed">
-                  Tabular data to ranked ONNX models. 0.9940 CV ROC-AUC on breast cancer data.
+                  {PROJECT_METRICS.tabml.summary}
                 </p>
                 <p className="text-xs font-mono text-[#848A99]">
-                  Small benchmark; ~0.01 is noise.
+                  {PROJECT_METRICS.tabml.limitNote}
                 </p>
                 <div className="flex flex-wrap gap-2 pt-1">
-                  {['Tabular ML', 'ONNX Export', 'ROC AUC 0.9940 CV'].map((tech) => (
+                  {['Tabular ML', 'ONNX Export', `ROC AUC ${PROJECT_METRICS.tabml.cvRocAuc} CV`].map((tech) => (
                     <span
                       key={tech}
                       className="text-xs font-mono text-[#B2B6C2] bg-[#161A22] border border-white/[0.08] px-3 py-1 rounded-md hover:border-white/[0.2] transition-colors"
@@ -223,7 +217,7 @@ const TabmlSection = React.memo(function TabmlSection() {
               <div className="rounded-xl overflow-hidden border border-white/[0.1] bg-[#F8F9FA]">
                 <img
                   src={`${import.meta.env.BASE_URL}work/tabml.png`}
-                  alt="tabml leaderboard screenshot on breast cancer data showing SVM ranked first with CV ROC AUC 0.9940 and holdout 0.9950"
+                  alt={`tabml leaderboard screenshot on breast cancer data showing SVM ranked first with CV ROC AUC ${PROJECT_METRICS.tabml.cvRocAuc} and holdout ${PROJECT_METRICS.tabml.holdoutRocAuc}`}
                   width={1020}
                   height={870}
                   loading="lazy"
@@ -276,7 +270,7 @@ const SCOSSection = React.memo(function SCOSSection() {
                   SCOS — Smart Waste Collection and Management System (college project)
                 </h3>
                 <p className="text-sm sm:text-base text-[#B2B6C2] leading-relaxed mb-5">
-                  College project. Waste complaint app for web and Android, three roles, live updates.
+                  {PROJECT_METRICS.scos.summary}
                 </p>
 
                 <div className="flex flex-wrap gap-2 mb-6">
@@ -452,7 +446,7 @@ const SCOSSection = React.memo(function SCOSSection() {
                 </div>
               </div>
 
-              <div className="space-y-2">
+              <div>
                 <div
                   aria-live="polite"
                   className="rounded-xl bg-[#101319] border border-white/[0.09] px-4 py-3 min-h-[60px] flex items-center text-xs sm:text-sm text-[#B2B6C2]"
@@ -472,22 +466,6 @@ const SCOSSection = React.memo(function SCOSSection() {
                     </span>
                     {activeScosStage.detail}
                   </motion.div>
-                </div>
-
-                <div
-                  aria-live="polite"
-                  className="rounded-lg bg-[#07080A] border border-white/[0.09] px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#848A99]"
-                >
-                  <div className="flex flex-wrap items-center gap-2 min-w-0">
-                    <span className="inline-flex items-center gap-1.5 text-[#FF5526] shrink-0">
-                      <Terminal className="w-3.5 h-3.5" aria-hidden="true" />
-                      Illustration:
-                    </span>
-                    <span className="text-[#F4F2ED] break-all sm:break-normal">{activeScosStage.wsEvent}</span>
-                  </div>
-                  <span className="text-xs px-2 py-0.5 rounded bg-[#161A22] border border-white/[0.08] text-[#B2B6C2] shrink-0">
-                    GUARD: CAS
-                  </span>
                 </div>
               </div>
             </div>
@@ -619,7 +597,7 @@ const MovieRecSysSection = React.memo(function MovieRecSysSection() {
                 Movie Recommendation System
               </h3>
               <p className="text-sm sm:text-base text-[#B2B6C2] leading-relaxed">
-                Movie recommender using cosine similarity over 45,000+ movies. My first ML project.
+                {PROJECT_METRICS.movie.summary}
               </p>
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <MagneticWrap strength={0.16}>
@@ -703,22 +681,8 @@ const MovieRecSysSection = React.memo(function MovieRecSysSection() {
                   </svg>
                 </div>
                 <div className="sm:col-span-7 space-y-2.5">
-                  <div className="flex justify-between gap-2 text-xs font-mono">
-                    <span className="text-[#848A99]">Top Neighbor Cosine Score (Illustration)</span>
-                    <span className="text-[#FF5526] font-bold metric-nums shrink-0">
-                      {Math.round(activeRec.similarity * 100)}%
-                    </span>
-                  </div>
-                  <div className="h-2 w-full rounded-full bg-white/[0.07] overflow-hidden">
-                    <motion.div
-                      animate={{ scaleX: activeRec.similarity }}
-                      transition={
-                        shouldReduceMotion
-                          ? { duration: 0.14 }
-                          : { type: 'spring', bounce: 0, duration: 0.32 }
-                      }
-                      className="h-full w-full bg-[#D93814] origin-left"
-                    />
+                  <div className="text-xs font-mono text-[#848A99]">
+                    Illustration · Qualitative Direction Shift
                   </div>
                   <p className="text-xs text-[#B2B6C2] leading-relaxed">{activeRec.note}</p>
                 </div>
@@ -727,7 +691,7 @@ const MovieRecSysSection = React.memo(function MovieRecSysSection() {
               {/* Smooth Position-Only Layout Reordering List (prevents text squish on mobile) */}
               <div className="pt-3 border-t border-white/[0.08] space-y-1.5">
                 <div className="text-xs font-mono text-[#848A99] tracking-[0.02em]">
-                  Illustration · Sample Neighborhood Ranking
+                  Illustration · Sample Ranking Order
                 </div>
                 <div className="space-y-1.5">
                   {activeRec.ranked.map((row, rIdx) => (
@@ -748,7 +712,7 @@ const MovieRecSysSection = React.memo(function MovieRecSysSection() {
                         <span className="font-semibold">{row.title}</span>
                       </span>
                       <span className="text-xs text-[#848A99] pl-6 sm:pl-0 shrink-0">
-                        {row.tag} · {row.score.toFixed(2)}
+                        {row.tag}
                       </span>
                     </motion.div>
                   ))}

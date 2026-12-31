@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { useReducedMotion } from 'motion/react';
+import { PROJECT_METRICS } from '../../data/projects';
 import { hasWebGLSupport } from './webglSupport';
 
 interface JobSparkManifold3DProps {
@@ -444,7 +445,7 @@ function JobSparkManifold3DBase({ mode, paused = false }: JobSparkManifold3DProp
     return (
       <div className="h-[224px] rounded-xl bg-[#07080A] border border-white/[0.09] flex items-center justify-center px-4 text-center text-xs font-mono text-[#B2B6C2]">
         {mode === 'smote'
-          ? 'SMOTE + RBF SVC (F1: 0.86)'
+          ? `SMOTE + RBF SVC (F1: ${PROJECT_METRICS.jobspark.f1})`
           : 'Illustration · Naive Skewed 5:95 Bias'}
       </div>
     );
