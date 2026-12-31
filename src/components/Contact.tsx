@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { Mail, Github, Linkedin, Code2, ArrowUpRight, Copy, Check } from 'lucide-react';
+import { Mail, Github, Linkedin, Code2, ArrowUpRight, Copy, Check, FileText } from 'lucide-react';
 import Reveal, { MaskedHeading } from './motion/Reveal';
 import SpotlightBezel from './motion/SpotlightBezel';
 import Tilt3DCard from './motion/Tilt3DCard';
@@ -108,6 +108,19 @@ export default function Contact() {
                       )}
                     </span>
                   </button>
+                </MagneticWrap>
+
+                <MagneticWrap strength={0.14}>
+                  <a
+                    href={`${import.meta.env.BASE_URL}resume/Rahul_Reddy_Resume.pdf`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="chamber-btn-secondary rounded-full py-2.5 px-5 min-h-[52px] group"
+                  >
+                    <FileText className="w-4 h-4 text-[#FF5526] shrink-0" aria-hidden="true" />
+                    <span>Resume</span>
+                    <ArrowUpRight className="w-4 h-4 text-[#848A99] group-hover:text-[#FF5526] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" aria-hidden="true" />
+                  </a>
                 </MagneticWrap>
               </div>
             </Reveal>

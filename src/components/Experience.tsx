@@ -29,11 +29,12 @@ const EXPERIENCES: ExperienceItem[] = [
     monogram: 'RM',
     accentStyle: 'bg-[#181C24] text-[#F4F2ED] border-white/[0.14]',
     role: 'AI/ML Intern',
-    domain: 'Car & Number Plate Detection',
+    domain: 'Object Detection & Computer Vision',
     duration: '30 Oct 2025 – 30 Dec 2025 · 2 months',
     location: 'Thiruvananthapuram, Kerala',
-    tags: ['Python', 'Computer Vision'],
+    tags: ['RF-DETR', 'PyTorch', 'OpenCV', 'Python', 'Computer Vision'],
     achievements: [
+      'Trained an RF-DETR 5-class detector on a custom construction-safety dataset for helmet and vest compliance, using PyTorch and OpenCV.',
       'Worked on car and number plate detection in an engineering team.',
     ],
     certificate: {

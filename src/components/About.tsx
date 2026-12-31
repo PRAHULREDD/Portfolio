@@ -18,7 +18,7 @@ const PROFILE_LEDGER = [
   {
     label: 'Internships',
     value: 'Pipra Solutions · RealMeds',
-    note: '28 Jul – 28 Oct 2025 (Face Recognition) · 30 Oct – 30 Dec 2025 (Car & Number Plate Detection)',
+    note: '28 Jul – 28 Oct 2025 (Face Recognition) · 30 Oct – 30 Dec 2025 (Construction Safety & Vehicle Detection)',
   },
   {
     label: 'Availability',
@@ -57,7 +57,7 @@ export default function About() {
                   I build ML, computer vision and NLP systems, with FastAPI backends.
                 </p>
                 <p>
-                  Across industry internships at RealMeds Technologies (car and number plate detection) and Pipra Solutions (face recognition), alongside projects like CAMAI, tabml, JobSpark AI, and SCOS, I focus on reliable end-to-end execution.
+                  Across industry internships at RealMeds Technologies (construction-safety RF-DETR detector and car/number plate detection) and Pipra Solutions (face recognition), alongside projects like CAMAI, tabml, JobSpark AI, and SCOS, I focus on reliable end-to-end execution.
                 </p>
                 <p>
                   That discipline covers held-out split evaluation on skewed datasets, transactional state guards for multi-user fleet apps, and testing vision inference pipelines within low-power hardware envelopes.

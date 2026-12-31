@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react';
-import { ArrowDown, ArrowRight, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
 import HeroSpatialScene from './three/HeroSpatialScene';
 import MagneticWrap from './motion/MagneticWrap';
 import SpotlightBezel from './motion/SpotlightBezel';
@@ -252,6 +252,17 @@ export default function Hero() {
                         <span className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                           <ArrowRight className="w-4 h-4" aria-hidden="true" />
                         </span>
+                      </a>
+                    </MagneticWrap>
+                    <MagneticWrap strength={0.14}>
+                      <a
+                        href={`${import.meta.env.BASE_URL}resume/Rahul_Reddy_Resume.pdf`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="chamber-btn-secondary group px-6 py-2.5 min-h-[52px]"
+                      >
+                        <span>Resume</span>
+                        <ArrowUpRight className="w-4 h-4 text-[#FF5526] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                       </a>
                     </MagneticWrap>
                   </motion.div>

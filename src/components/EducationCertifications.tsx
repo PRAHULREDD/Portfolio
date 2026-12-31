@@ -9,6 +9,14 @@ import { CertificateCard, CertificateModal, CertificateData } from './Certificat
 
 const CERTIFICATIONS: CertificateData[] = [
   {
+    title: 'Agentic AI Certified Foundations Associate',
+    issuer: 'Oracle University',
+    date: 'September 2026',
+    credentialId: '100914473AAI26OFA',
+    previewUrl: `${import.meta.env.BASE_URL}certifications/Oracle Agentic AI Foundations Associate.webp`,
+    pdfUrl: `${import.meta.env.BASE_URL}certifications/Oracle Agentic AI Foundations Associate.pdf`,
+  },
+  {
     title: 'Introduction to Internet of Things (IoT)',
     issuer: 'NPTEL — IIT Kharagpur',
     date: 'Jan – Apr 2025',
@@ -64,15 +72,15 @@ export default function EducationCertifications() {
           <div className="lg:col-span-5 lg:text-right">
             <Reveal direction="up" delay={0.1} distance={16}>
               <p className="text-sm sm:text-base text-[#B2B6C2] max-w-md lg:ml-auto leading-relaxed">
-                Undergraduate degree in AI &amp; Data Science paired with verified IoT and database credentials.
+                B.Tech in AI &amp; Data Science, with certifications in agentic AI, IoT and databases.
               </p>
             </Reveal>
           </div>
         </div>
         <SectionRule className="mb-12" />
 
-        {/* 3-Column Credentials Trio */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+        {/* 4-Column Credentials Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
           {/* Card 01: Formal Degree */}
           <Reveal direction="up" distance={18} className="h-full">
             <Tilt3DCard maxDeg={4} glareTone="dark" className="h-full rounded-[1.5rem]">
