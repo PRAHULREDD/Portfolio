@@ -139,7 +139,7 @@ function ProjectShowcaseBase() {
           </div>
 
           {/* Row 1: Case Study Identity & Tabular Benchmark Breakdown */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 md:p-8 lg:p-10 border-b border-white/[0.08] items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 md:p-8 border-b border-white/[0.08] items-center">
             <div className="lg:col-span-7">
               <h3 className="font-headline text-3xl sm:text-4xl lg:text-5xl font-bold text-[#F4F2ED] tracking-tight mb-2">
                 JobSpark AI{' '}
