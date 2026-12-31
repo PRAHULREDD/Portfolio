@@ -315,7 +315,7 @@ export default function Skills() {
                     type="button"
                     onClick={() => setActiveLevelFilter(filter.id)}
                     aria-pressed={active}
-                    className={`relative px-4 py-2 min-h-[40px] rounded-lg text-xs font-mono font-semibold active:scale-[0.96] transition-[color,transform] duration-100 cursor-pointer ${
+                    className={`relative px-4 py-2 min-h-[44px] sm:min-h-[40px] rounded-lg text-xs font-mono font-semibold active:scale-[0.96] transition-[color,transform] duration-100 cursor-pointer ${
                       active ? 'text-white' : 'text-[#B2B6C2] hover:text-[#F4F2ED]'
                     }`}
                   >

@@ -90,7 +90,7 @@ export default function Navbar() {
               navigateToSection('home');
               setIsOpen(false);
             }}
-            className="flex items-center gap-3 py-1.5 shrink-0 group active:scale-[0.97] transition-transform duration-100"
+            className="flex items-center gap-3 py-1.5 min-h-[44px] shrink-0 group active:scale-[0.97] transition-transform duration-100"
           >
             <span
               aria-hidden="true"

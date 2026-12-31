@@ -38,7 +38,7 @@ export default function Footer() {
                   e.preventDefault();
                   navigateToSection('home');
                 }}
-                className="font-headline text-lg font-bold text-[#F4F2ED] hover:text-[#FF5526] transition-colors inline-block mb-2"
+                className="font-headline text-lg font-bold text-[#F4F2ED] hover:text-[#FF5526] transition-colors inline-flex items-center min-h-[44px] sm:min-h-0 mb-1 sm:mb-2"
               >
               P. Rahul Reddy
             </a>
@@ -62,7 +62,7 @@ export default function Footer() {
                   e.preventDefault();
                   navigateToSection('projects');
                 }}
-                className="text-sm text-[#B2B6C2] hover:text-[#FF5526] transition-colors w-fit py-1.5 min-h-[44px] sm:min-h-[34px] inline-flex items-center"
+                className="text-sm text-[#B2B6C2] hover:text-[#FF5526] transition-colors w-fit py-1.5 min-h-[44px] min-w-[44px] sm:min-h-[34px] sm:min-w-0 inline-flex items-center"
               >
                 Systems &amp; Projects
               </a>
@@ -72,7 +72,7 @@ export default function Footer() {
                   e.preventDefault();
                   navigateToSection('experience');
                 }}
-                className="text-sm text-[#B2B6C2] hover:text-[#FF5526] transition-colors w-fit py-1.5 min-h-[44px] sm:min-h-[34px] inline-flex items-center"
+                className="text-sm text-[#B2B6C2] hover:text-[#FF5526] transition-colors w-fit py-1.5 min-h-[44px] min-w-[44px] sm:min-h-[34px] sm:min-w-0 inline-flex items-center"
               >
                 Experience
               </a>
@@ -82,7 +82,7 @@ export default function Footer() {
                   e.preventDefault();
                   navigateToSection('skills');
                 }}
-                className="text-sm text-[#B2B6C2] hover:text-[#FF5526] transition-colors w-fit py-1.5 min-h-[44px] sm:min-h-[34px] inline-flex items-center"
+                className="text-sm text-[#B2B6C2] hover:text-[#FF5526] transition-colors w-fit py-1.5 min-h-[44px] min-w-[44px] sm:min-h-[34px] sm:min-w-0 inline-flex items-center"
               >
                 Capabilities
               </a>
@@ -92,7 +92,7 @@ export default function Footer() {
                   e.preventDefault();
                   navigateToSection('about');
                 }}
-                className="text-sm text-[#B2B6C2] hover:text-[#FF5526] transition-colors w-fit py-1.5 min-h-[44px] sm:min-h-[34px] inline-flex items-center"
+                className="text-sm text-[#B2B6C2] hover:text-[#FF5526] transition-colors w-fit py-1.5 min-h-[44px] min-w-[44px] sm:min-h-[34px] sm:min-w-0 inline-flex items-center"
               >
                 Profile
               </a>
@@ -102,7 +102,7 @@ export default function Footer() {
                   e.preventDefault();
                   navigateToSection('education');
                 }}
-                className="text-sm text-[#B2B6C2] hover:text-[#FF5526] transition-colors w-fit py-1.5 min-h-[44px] sm:min-h-[34px] inline-flex items-center"
+                className="text-sm text-[#B2B6C2] hover:text-[#FF5526] transition-colors w-fit py-1.5 min-h-[44px] min-w-[44px] sm:min-h-[34px] sm:min-w-0 inline-flex items-center"
               >
                 Credentials
               </a>
@@ -112,7 +112,7 @@ export default function Footer() {
                   e.preventDefault();
                   navigateToSection('contact');
                 }}
-                className="text-sm text-[#B2B6C2] hover:text-[#FF5526] transition-colors w-fit py-1.5 min-h-[44px] sm:min-h-[34px] inline-flex items-center"
+                className="text-sm text-[#B2B6C2] hover:text-[#FF5526] transition-colors w-fit py-1.5 min-h-[44px] min-w-[44px] sm:min-h-[34px] sm:min-w-0 inline-flex items-center"
               >
                 Contact
               </a>

@@ -127,6 +127,7 @@ export default function PortalSlide({ index, children }: PortalSlideProps) {
       }}
       data-portal-page={pageMeta.id}
       aria-hidden={!visible}
+      inert={!visible}
       style={{
         visibility: visible ? 'visible' : 'hidden',
         zIndex: isTransitionParticipant ? undefined : isActive ? 5 : 1,
