@@ -4,7 +4,7 @@ import { usePortal } from '../context/PortalContext';
 
 const NAV_LINKS = [
   { name: 'Systems', href: '#projects', matchIds: ['projects', 'camai', 'tabml', 'jobspark', 'scos', 'edge-ai', 'recsys'] },
-  { name: 'Experience', href: '#experience', matchIds: ['experience'] },
+  { name: 'Experience', href: '#experience', matchIds: ['experience', 'pipra-experience'] },
   { name: 'Capabilities', href: '#skills', matchIds: ['skills'] },
   { name: 'Profile', href: '#about', matchIds: ['about'] },
   { name: 'Credentials', href: '#education', matchIds: ['education', 'hackathons'] },

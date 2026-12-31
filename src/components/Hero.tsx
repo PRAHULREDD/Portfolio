@@ -175,7 +175,7 @@ export default function Hero() {
                   >
                     <span className="inline-flex rounded-full h-1.5 w-1.5 bg-[#FF5526] shrink-0" aria-hidden="true" />
                     <TextScramble
-                      text="AI/ML Engineer · B.Tech AI & DS, 2027"
+                      text="AI/ML Engineer · CV · NLP · B.Tech 2027"
                       className="font-mono text-xs font-medium tracking-[0.02em] text-[#F4F2ED]/95 sm:whitespace-nowrap"
                     />
                   </motion.div>
@@ -232,7 +232,7 @@ export default function Hero() {
                     transition={{ delay: 0.21, duration: 0.44, ease: [0.22, 1, 0.36, 1] }}
                     className="text-sm sm:text-lg text-[#B2B6C2] leading-relaxed max-w-xl mb-6 sm:mb-8"
                   >
-                    <strong className="text-[#F4F2ED] font-semibold">P. Rahul Reddy</strong> — I build ML pipelines, FastAPI backends and computer vision projects. Looking for applied ML and computer vision roles.
+                    <strong className="text-[#F4F2ED] font-semibold">P. Rahul Reddy</strong> — I build ML, computer vision and NLP systems. Looking for full-time AI/ML, computer vision and NLP roles.
                   </motion.p>
 
                   {/* Primary & Secondary Magnetic Pill Actions */}

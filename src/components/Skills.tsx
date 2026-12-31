@@ -53,7 +53,7 @@ const SKILL_PROJECT_MAP: Record<string, { label: string; href: string }[]> = {
     { label: 'CAMAI', href: '#camai' },
     { label: 'RealMeds CV', href: '#experience' },
   ],
-  'Face Detection': [{ label: 'Pipra Solutions', href: '#experience' }],
+  'Face Recognition': [{ label: 'Pipra Solutions', href: '#experience' }],
   'Object Detection': [
     { label: 'CAMAI', href: '#camai' },
     { label: 'RealMeds CV', href: '#experience' },
@@ -135,7 +135,7 @@ const SKILL_CATEGORIES: SkillCategory[] = [
     icon: <Eye className="w-4 h-4" aria-hidden="true" />,
     skills: [
       { name: 'OpenCV', level: 'expert' },
-      { name: 'Face Detection', level: 'expert' },
+      { name: 'Face Recognition', level: 'expert' },
       { name: 'Object Detection', level: 'proficient' },
       { name: 'MediaPipe', level: 'familiar' },
     ],

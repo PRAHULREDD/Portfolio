@@ -18,12 +18,12 @@ const PROFILE_LEDGER = [
   {
     label: 'Internships',
     value: 'Pipra Solutions · RealMeds',
-    note: '28 Jul – 28 Oct 2025 (Face Detection) · 30 Oct – 30 Dec 2025 (Car & Number Plate Detection)',
+    note: '28 Jul – 28 Oct 2025 (Face Recognition) · 30 Oct – 30 Dec 2025 (Car & Number Plate Detection)',
   },
   {
     label: 'Availability',
-    value: 'Software, ML & Edge AI Roles',
-    note: 'Full-stack FastAPI systems · Applied ML · Computer Vision',
+    value: 'AI/ML, Computer Vision & NLP Roles',
+    note: 'Full-time AI/ML · Computer Vision · NLP',
   },
 ];
 
@@ -60,13 +60,13 @@ export default function About() {
                   I build <span className="text-[#FF5526] font-semibold">AI/ML systems, async FastAPI backends, and Raspberry Pi computer vision workflows</span> focused on explicit trade-offs and honest engineering.
                 </p>
                 <p>
-                  Across industry internships at RealMeds Technologies (car and number plate detection) and Pipra Solutions (face detection under company policy), alongside projects like CAMAI, tabml, JobSpark AI, and SCOS, I focus on reliable end-to-end execution rather than fragile demos.
+                  Across industry internships at RealMeds Technologies (car and number plate detection) and Pipra Solutions (face recognition), alongside projects like CAMAI, tabml, JobSpark AI, and SCOS, I focus on reliable end-to-end execution rather than fragile demos.
                 </p>
                 <p>
                   That discipline covers held-out split evaluation on skewed datasets, transactional state guards for multi-user fleet apps, and testing vision inference pipelines within low-power hardware envelopes.
                 </p>
                 <p className="pt-4 border-t border-white/[0.08] text-base">
-                  Currently pursuing <strong className="text-[#F4F2ED] font-semibold">B.Tech in AI &amp; Data Science</strong> at Saveetha School of Engineering (<strong className="text-[#FF5526] font-semibold">8.5 CGPA</strong>), open to software engineering, applied ML, and computer vision roles.
+                  Currently pursuing <strong className="text-[#F4F2ED] font-semibold">B.Tech in AI &amp; Data Science</strong> at Saveetha School of Engineering (<strong className="text-[#FF5526] font-semibold">8.5 CGPA</strong>), looking for full-time AI/ML, computer vision, and NLP roles.
                 </p>
               </div>
             </Reveal>

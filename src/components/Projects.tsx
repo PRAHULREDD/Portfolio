@@ -7,7 +7,6 @@ import {
   Compass,
   Film,
   Github,
-  Lock,
   Radio,
   Server,
   Table2,
@@ -19,6 +18,7 @@ import { TextScramble } from './motion/TelemetryText';
 import ProjectShowcase from './ProjectShowcase';
 import EdgeVision3D from './three/EdgeVision3D';
 import { PROJECT_METRICS } from '../data/projects';
+import { usePortal } from '../context/PortalContext';
 
 const SCOS_STAGES = [
   {
@@ -477,21 +477,29 @@ const SCOSSection = React.memo(function SCOSSection() {
 });
 
 const EdgeVisionSection = React.memo(function EdgeVisionSection() {
+  const { navigateToSection } = usePortal();
   const [distanceMeters, setDistanceMeters] = useState<number>(3.5);
 
   return (
     <ScrollDepthStage id="edge-ai">
-      <SpotlightBezel ariaLabel="Raspberry Pi Edge Vision & Optical Calibration">
+      <SpotlightBezel ariaLabel="Face Recognition on Raspberry Pi 5">
         <div className="overflow-hidden rounded-[calc(1.5rem-6px)]">
           <div className="px-6 py-3.5 bg-[#161A22] border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
             <span className="text-[#F4F2ED] font-semibold tracking-[0.02em] flex items-center gap-1.5">
               <CircuitBoard className="w-3.5 h-3.5 text-[#FF5526]" aria-hidden="true" />
-              Raspberry Pi Edge Computer Vision R&amp;D
+              Raspberry Pi 5 Edge Vision
             </span>
-            <span className="inline-flex items-center gap-1.5 text-[#B2B6C2] bg-[#07080A] px-2.5 py-1 rounded border border-white/[0.1]">
-              <Lock className="w-3 h-3 text-[#FF5526]" aria-hidden="true" />
-              Details Under Company Policy
-            </span>
+            <a
+              href="#pipra-experience"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToSection('pipra-experience');
+              }}
+              className="inline-flex items-center gap-1.5 text-[#B2B6C2] bg-[#07080A] px-2.5 py-1 rounded border border-white/[0.1] hover:border-[#FF5526] hover:text-[#F4F2ED] active:scale-[0.97] transition-[border-color,color,transform] duration-100 min-h-[44px] sm:min-h-[28px]"
+            >
+              <span>Internship project · PIPRA Solutions · Jul-Oct 2025</span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#FF5526] shrink-0" aria-hidden="true" />
+            </a>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12">
@@ -504,6 +512,9 @@ const EdgeVisionSection = React.memo(function EdgeVisionSection() {
                   detectorMode="modern"
                   precisionMode="int8"
                 />
+                <div className="text-xs font-mono text-[#848A99] mb-3">
+                  Illustration · 3D Raspberry Pi 5 scene
+                </div>
 
                 <div>
                   <div className="flex items-center justify-between text-xs font-mono text-[#B2B6C2] mb-1">
@@ -546,15 +557,15 @@ const EdgeVisionSection = React.memo(function EdgeVisionSection() {
             <div className="lg:col-span-7 p-6 md:p-8 lg:p-10 flex flex-col justify-center gap-6">
               <div>
                 <h3 className="font-headline text-2xl sm:text-3xl font-bold text-[#F4F2ED] tracking-tight mb-4">
-                  Raspberry Pi Edge Vision &amp; Face Detection
+                  Face Recognition on Raspberry Pi 5
                 </h3>
 
                 <p className="text-sm sm:text-base text-[#B2B6C2] leading-relaxed mb-5">
-                  Illustrative Raspberry Pi hardware visualization for face detection work. Specific model names, accuracy metrics, and internal architecture are withheld under company policy.
+                  My internship work. Code belongs to the company.
                 </p>
 
                 <div className="flex flex-wrap gap-2">
-                  {['Raspberry Pi 5', 'Computer Vision', 'Face Detection'].map((tech) => (
+                  {['SCRFD + FaceNet', 'ONNX Runtime', '93% accuracy at 6 m'].map((tech) => (
                     <span
                       key={tech}
                       className="text-xs font-mono text-[#B2B6C2] bg-[#161A22] border border-white/[0.08] px-3 py-1 rounded-md"

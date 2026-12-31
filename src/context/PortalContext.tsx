@@ -18,7 +18,7 @@ export const PORTAL_PAGES: readonly PortalPageMeta[] = [
     accent: '#FF5526',
     matchIds: ['projects', 'camai', 'tabml', 'jobspark', 'edge-ai', 'scos', 'recsys'],
   },
-  { id: 'experience', code: '02', label: 'Experience', accent: '#E8B86D', matchIds: ['experience'] },
+  { id: 'experience', code: '02', label: 'Experience', accent: '#E8B86D', matchIds: ['experience', 'pipra-experience'] },
   { id: 'skills', code: '03', label: 'Capabilities', accent: '#F4F2ED', matchIds: ['skills'] },
   { id: 'about', code: '04', label: 'Monograph', accent: '#B2B6C2', matchIds: ['about'] },
   { id: 'education', code: '05', label: 'Credentials', accent: '#FF5526', matchIds: ['education', 'hackathons'] },
@@ -201,6 +201,17 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
     scrollHostsRef.current[index] = el;
   }, []);
 
+  const getOffsetTopWithin = (el: HTMLElement, host: HTMLElement) => {
+    let top = 0;
+    let cur: HTMLElement | null = el;
+    while (cur && cur !== host) {
+      top += cur.offsetTop;
+      cur = cur.offsetParent as HTMLElement | null;
+    }
+    if (cur === host) return top;
+    return host.scrollTop + (el.getBoundingClientRect().top - host.getBoundingClientRect().top);
+  };
+
   const scrollTargetWithinHost = useCallback((pageIdx: number, anchorId?: string) => {
     const host = scrollHostsRef.current[pageIdx];
     if (!host) return;
@@ -210,9 +221,7 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
     }
     const el = document.getElementById(anchorId);
     if (el) {
-      const hostRect = host.getBoundingClientRect();
-      const elRect = el.getBoundingClientRect();
-      const targetTop = host.scrollTop + (elRect.top - hostRect.top) - 88;
+      const targetTop = getOffsetTopWithin(el, host) - 96;
       host.scrollTop = Math.max(0, targetTop);
     }
   }, []);

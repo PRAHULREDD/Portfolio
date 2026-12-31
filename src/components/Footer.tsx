@@ -43,7 +43,7 @@ export default function Footer() {
               P. Rahul Reddy
             </a>
             <p className="text-sm text-[#B2B6C2]">
-              AI/ML Engineer · B.Tech AI &amp; DS, 2027
+              AI/ML Engineer
             </p>
             <p className="text-xs text-[#848A99] mt-2 leading-relaxed max-w-xs">
               Shipping ML pipelines, async FastAPI backends, and Raspberry Pi computer vision software.

@@ -69,7 +69,7 @@ export default function Contact() {
 
             <Reveal direction="up" delay={0.08} distance={16}>
               <p className="text-base sm:text-lg text-[#B2B6C2] max-w-xl leading-relaxed mb-6">
-                Open to software engineering, applied ML, and computer vision roles. Based in Chennai, India — open to relocation and remote teams.
+                Looking for full-time AI/ML, computer vision, and NLP roles. Based in Chennai, India — open to relocation and remote teams.
               </p>
             </Reveal>
 
